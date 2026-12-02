@@ -15,6 +15,8 @@ A Next.js dashboard for NYC taxi-demand research, official subway arrivals/servi
 | Prepare data, train models or serve an external model | `ml/mobility/` |
 | Configure services and verify credentials | [Setup guide](docs/SETUP.md) and `npm run check:setup` |
 
+On the overview, drag the city to rotate it or adjust the camera tilt. Select a benchmark model and a tower in **Forecast horizons** to inspect its saved error.
+
 In **Research**, choose a benchmark model to follow its error across all five forecast horizons. The table uses the metric and evaluation subset selected in Model comparison.
 
 ## Run the dashboard

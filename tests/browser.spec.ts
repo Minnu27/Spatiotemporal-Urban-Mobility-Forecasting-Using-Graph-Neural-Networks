@@ -1,3 +1,4 @@
+import research from '../data/research.json';
 import { test, expect } from '@playwright/test';
 import { installStaticBuild } from './static-build';
 const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
@@ -170,4 +171,20 @@ test('quick planner prevents an identical route and keeps mobile controls within
  await page.getByRole('button',{name:'Research',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Graph diagnostics'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
+
+test('forecast towers display the selected model and horizon benchmark', async ({page}) => {
+
+ await page.goto(baseUrl);
+ const gallery = page.getByRole('region', {name:'Forecast horizons'});
+ const model = 'GRU (no graph)';
+ const score = research.results.rows.find(row => row.model === model && row.subset === 'all' && row.horizon === 12)!.mae.toFixed(3);
+ await gallery.getByLabel('Compare a model').selectOption(model);
+ const tower = gallery.getByRole('button', {name:`Inspect +12h, MAE ${score}`});
+ await tower.focus();
+ await tower.press('Enter');
+ await expect(tower).toHaveAttribute('aria-pressed','true');
+ await expect(gallery.locator('.gallery-reading strong')).toHaveText(score);
+ await gallery.getByRole('button', {name:'Explore the full benchmark'}).click();
+ await expect(page.getByRole('heading', {name:'Model comparison'})).toBeVisible();
 });
