@@ -9,7 +9,10 @@ export function errorResponse(error:unknown) {
 }
 export function requireOrigin(request:Request) {
   const origin=request.headers.get('origin');
-  if(!origin||origin!==new URL(request.url).origin)throw new AppError(403,'A same-origin request is required.');
+  const url=new URL(request.url);
+  // Next.js can construct request.url with the server's bind address.
+  const authority=request.headers.get('host') ?? url.host;
+  if(origin!==url.protocol+'//'+authority)throw new AppError(403,'A same-origin request is required.');
 }
 export async function boundedText(request:Request,maxBytes:number) {
   if(Number(request.headers.get('content-length'))>maxBytes)throw new AppError(413,'Request too large.');

@@ -15,6 +15,7 @@ const buildings = [
 
 export default function CityScene({ selected, onSelect }: { selected: number; onSelect: (zone: number) => void }) {
   const [rotation, setRotation] = useState(-29);
+  const [tilt, setTilt] = useState(56);
   const [paused, setPaused] = useState(false);
   const drag = useRef<{ x: number; rotation: number } | null>(null);
   function start(event: PointerEvent<HTMLDivElement>) {
@@ -30,7 +31,7 @@ export default function CityScene({ selected, onSelect }: { selected: number; on
   return <div className={`city-experience ${paused ? 'city-paused' : ''}`}>
     <div className="city-stage" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
       <div className="city-coordinates" aria-hidden="true"><span>40°45′ N</span><span>73°59′ W</span></div>
-      <div className="city-world" style={{ '--city-rotation': `${rotation}deg` } as CSSProperties} aria-hidden="true">
+      <div className="city-world" style={{ '--city-tilt': `${tilt}deg`, '--city-rotation': `${rotation}deg` } as CSSProperties} aria-hidden="true">
         <svg className="city-ground" viewBox="0 0 450 340">
           <defs><pattern id="city-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="#47675c" strokeWidth=".5"/></pattern></defs>
           <rect x="2" y="2" width="446" height="336" rx="30" fill="#153f35" stroke="#44695c"/>
@@ -54,10 +55,11 @@ export default function CityScene({ selected, onSelect }: { selected: number; on
     </div>
     <div className="city-tools"><div role="group" aria-label="Rotate illustrative city">
       <button type="button" aria-label="Rotate city left" onClick={()=>setRotation(value=>Math.max(-65,value-10))}><ArrowLeft size={16}/></button>
-      <button type="button" aria-label="Reset city view" onClick={()=>setRotation(-29)}><LocateFixed size={16}/></button>
+      <button type="button" aria-label="Reset city view" onClick={()=>{setRotation(-29);setTilt(56);}}><LocateFixed size={16}/></button>
       <button type="button" aria-label="Rotate city right" onClick={()=>setRotation(value=>Math.min(15,value+10))}><ArrowRight size={16}/></button>
       <button type="button" aria-label={paused?'Play city animation':'Pause city animation'} onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>
     </div><span>Illustrative 3D city · not a traffic map</span></div>
+    <label className="city-camera">Camera tilt<input type="range" min="28" max="66" value={tilt} onChange={event=>setTilt(Number(event.target.value))}/><output>{tilt}°</output></label>
     <div className="city-destinations" role="group" aria-label="Explore a taxi zone">
       {[{id:161,name:'Midtown'},{id:33,name:'Brooklyn Heights'},{id:132,name:'JFK Airport'}].map(zone=><button type="button" key={zone.id} aria-pressed={selected===zone.id} onClick={()=>onSelect(zone.id)}><span/>{zone.name}<ArrowRight size={13}/></button>)}
     </div>

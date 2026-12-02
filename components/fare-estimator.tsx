@@ -84,7 +84,7 @@ export default function FareEstimator({ initialTrip }: { initialTrip?: TripSelec
         {pickup&&forecast&&<aside className="trip-demand" aria-label="Pickup demand context"><h3>{forecast.mode==='estimate'?'Current-demand estimate':forecast.mode==='historical'?'Historical demand replay':forecast.mode==='live'?'Observed-input demand forecast':'Demand estimate unavailable'}</h3>
           {demand&&<p><b>{Math.round(demand.value).toLocaleString('en-US')} estimated pickups</b> in the selected pickup zone for the hour starting {nyTime.format(new Date(Date.parse(forecast.issuedAt)+(horizon||1)*3600000))}.</p>}
           <p>{forecast.message}</p><p>Demand context does not add a surcharge to regulated taxi fares.</p>
-          <details><summary>Demand source and timing</summary><p>{forecast.historySource}</p><p>Model origin: {nyTime.format(new Date(forecast.issuedAt))}. The estimate includes an assumed pickup count for the current input hour. Horizons predict individual target hours; trip departure uses the current time plus your selection.</p></details>
+          {forecast.mode!=='unavailable' && <details><summary>Demand source and timing</summary><p>{forecast.historySource}</p><p>Model origin: {nyTime.format(new Date(forecast.issuedAt))}. The estimate includes an assumed pickup count for the current input hour. Horizons predict individual target hours; trip departure uses the current time plus your selection.</p></details>}
         </aside>}
       </div>
       <div className="fare-total trip-total" aria-live="polite" aria-busy={loading}>

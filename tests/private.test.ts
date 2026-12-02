@@ -41,6 +41,15 @@ test('private operations and public retrieval fail closed without configuration'
   assert.equal((await maintenance(new Request('https://urbanflow.example/api/maintenance',{method:'POST'}))).status,401);
  }finally{names.forEach((name,i)=>{if(previous[i]===undefined)delete process.env[name];else process.env[name]=previous[i];});}
 });
+test('same-origin requests use the browser-facing host and port',()=>{
+ const request=(origin:string)=>new Request('http://0.0.0.0:3000/api/chat',{
+  headers:{host:'localhost:3000',origin}
+ });
+ requireOrigin(request('http://localhost:3000'));
+ assert.throws(()=>requireOrigin(request('http://localhost:3001')),/same-origin/);
+ assert.throws(()=>requireOrigin(request('https://localhost:3000')),/same-origin/);
+});
+
 test('mutations reject missing Origin and oversized streams',async()=>{
  assert.throws(()=>requireOrigin(new Request('https://urbanflow.example/api/chat')),/same-origin/);
  await assert.rejects(boundedText(new Request('https://urbanflow.example',{method:'POST',body:'a'.repeat(200)}),100),/too large/);

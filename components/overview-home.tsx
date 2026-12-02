@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, ArrowUpDown, Clock3, Compass, GitBranch, MapPin, MessageSquare, Route, ShieldCheck } from 'lucide-react';
+import ForecastGallery from './forecast-gallery';
 import CityScene from './city-scene';
 import TaxiZoneOptions, { type TripSelection } from './taxi-zone-options';
 
@@ -17,15 +18,15 @@ export default function OverviewHome({ selected, onSelect, onPlan, onNavigate, o
   return <>
     <section className="home-hero" aria-labelledby="home-title">
       <div className="hero-explore">
-        <div className="hero-kicker"><span className="hero-badge"><Compass size={13}/>YOUR CITY. IN PERSPECTIVE.</span><span>NYC / 01</span></div>
+        <div className="hero-kicker"><span className="hero-badge"><Compass size={13}/>NYC MOBILITY ATLAS</span></div>
         <h1 id="home-title">A smarter way<br/>to <em>move through NYC.</em></h1>
-        <p className="hero-description">Find your route. See what’s changing.<br/>Make your next move with a clearer picture.</p>
+        <p className="hero-description">Explore taxi demand across 263 zones, plan a trip, and check transit conditions.</p>
         <CityScene selected={selected} onSelect={onSelect}/>
         <a className="hero-map-link" href="#city-explorer">Explore the zone map <ArrowDown size={15}/></a>
       </div>
       <div className="quick-planner">
         <div className="planner-heading"><span className="planner-icon"><Route size={22}/></span><span className="planner-step">01 / PLAN AHEAD</span></div>
-        <h2>Where are you headed?</h2><p>A little planning. A better trip.</p>
+        <h2>Where are you headed?</h2><p>Choose two taxi zones to estimate your fare.</p>
         <form onSubmit={event=>{event.preventDefault();if(pickup&&dropoff&&!same)onPlan({pickup:Number(pickup),dropoff:Number(dropoff),horizon:1});}}>
           <div className="quick-route-fields">
             <label htmlFor="quick-pickup"><span className="route-dot"/>Pickup zone</label>
@@ -42,6 +43,7 @@ export default function OverviewHome({ selected, onSelect, onPlan, onNavigate, o
         <div className="planner-bottom"><span>Made for your next move</span><span>NYC <ArrowUpRight size={13}/></span></div>
       </div>
     </section>
+    <ForecastGallery openResearch={()=>onNavigate('Research')}/>
     <div className="home-shortcuts" aria-label="Explore UrbanFlow">
       <button onClick={()=>onNavigate('Disruptions')}><span className="shortcut-icon"><Compass size={21}/></span><span><b>Check the network</b><small>Official transit & road reports</small></span><ArrowUpRight size={17}/></button>
       <button onClick={onAsk}><span className="shortcut-icon"><MessageSquare size={21}/></span><span><b>Ask UrbanFlow</b><small>Your mobility questions, answered</small></span><ArrowUpRight size={17}/></button>

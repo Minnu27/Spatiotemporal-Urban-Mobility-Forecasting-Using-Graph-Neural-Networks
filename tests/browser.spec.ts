@@ -1,3 +1,4 @@
+import research from '../data/research.json';
 import { test, expect } from '@playwright/test';
 import { installStaticBuild } from './static-build';
 const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
@@ -98,6 +99,10 @@ test('Research filters actual five-horizon metrics and exposes event weaknesses'
  await expect(page.locator('.research-selection')).toContainText('Persistence (last hour)');
  await page.getByLabel('Error metric',{exact:true}).selectOption('wmape');
  await expect(page.locator('.research-selection')).toContainText('%');
+ await page.getByLabel('Benchmark model').selectOption('GRU (no graph)');
+ const profile=page.getByRole('region',{name:'Explore a model across forecast horizons'});
+ await expect(profile.locator('tbody tr')).toHaveCount(5);
+ await expect(profile.locator('caption')).toHaveText('GRU (no graph) · events · WMAPE');
 });
 
 test('opening planner carries the route into Trip costs, where departure controls update the request',async({page})=>{
@@ -107,11 +112,12 @@ test('opening planner carries the route into Trip costs, where departure control
  await page.route('**/api/fare',route=>{requests.push(route.request().postDataJSON());return route.fulfill({status:503,json:{error:'Test routing service unavailable'}});});
  await page.goto(baseUrl);
  const world=page.locator('.city-world');
- const original=await world.getAttribute('style');
+ const rotation=()=>world.evaluate(node=>getComputedStyle(node).getPropertyValue('--city-rotation').trim());
+ const original=await rotation();
  await page.getByRole('button',{name:'Rotate city right',exact:true}).click();
- await expect(world).not.toHaveAttribute('style',original!);
+ await expect.poll(rotation).not.toBe(original);
  await page.getByRole('button',{name:'Reset city view',exact:true}).click();
- await expect(world).toHaveAttribute('style',original!);
+ await expect.poll(rotation).toBe(original);
  await page.getByRole('button',{name:'Pause city animation',exact:true}).click();
  await expect(page.getByRole('button',{name:'Play city animation',exact:true})).toBeVisible();
  await page.getByLabel('Pickup zone',{exact:true}).selectOption('132');
@@ -153,7 +159,7 @@ test('quick planner prevents an identical route and keeps mobile controls within
  await page.goto(baseUrl);
  await page.getByLabel('Drop-off zone',{exact:true}).selectOption('161');
  await expect(page.getByRole('button',{name:'See trip estimate',exact:true})).toBeDisabled();
- await expect(page.getByRole('alert')).toContainText('Choose a different drop-off zone');
+ await expect(page.getByRole('alert').filter({hasText:'Choose a different drop-off zone'})).toBeVisible();
  await page.getByLabel('Drop-off zone',{exact:true}).selectOption('132');
  await page.getByRole('button',{name:'Swap pickup and drop-off',exact:true}).click();
  await expect(page.getByLabel('Pickup zone',{exact:true})).toHaveValue('132');
@@ -165,4 +171,20 @@ test('quick planner prevents an identical route and keeps mobile controls within
  await page.getByRole('button',{name:'Research',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Graph diagnostics'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
+
+test('forecast towers display the selected model and horizon benchmark', async ({page}) => {
+
+ await page.goto(baseUrl);
+ const gallery = page.getByRole('region', {name:'Forecast horizons'});
+ const model = 'GRU (no graph)';
+ const score = research.results.rows.find(row => row.model === model && row.subset === 'all' && row.horizon === 12)!.mae.toFixed(3);
+ await gallery.getByLabel('Compare a model').selectOption(model);
+ const tower = gallery.getByRole('button', {name:`Inspect +12h, MAE ${score}`});
+ await tower.focus();
+ await tower.press('Enter');
+ await expect(tower).toHaveAttribute('aria-pressed','true');
+ await expect(gallery.locator('.gallery-reading strong')).toHaveText(score);
+ await gallery.getByRole('button', {name:'Explore the full benchmark'}).click();
+ await expect(page.getByRole('heading', {name:'Model comparison'})).toBeVisible();
 });
