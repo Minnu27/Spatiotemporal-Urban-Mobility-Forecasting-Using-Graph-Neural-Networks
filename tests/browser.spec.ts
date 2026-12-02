@@ -98,6 +98,10 @@ test('Research filters actual five-horizon metrics and exposes event weaknesses'
  await expect(page.locator('.research-selection')).toContainText('Persistence (last hour)');
  await page.getByLabel('Error metric',{exact:true}).selectOption('wmape');
  await expect(page.locator('.research-selection')).toContainText('%');
+ await page.getByLabel('Benchmark model').selectOption('GRU (no graph)');
+ const profile=page.getByRole('region',{name:'Explore a model across forecast horizons'});
+ await expect(profile.locator('tbody tr')).toHaveCount(5);
+ await expect(profile.locator('caption')).toHaveText('GRU (no graph) · events · WMAPE');
 });
 
 test('opening planner carries the route into Trip costs, where departure controls update the request',async({page})=>{
@@ -107,11 +111,12 @@ test('opening planner carries the route into Trip costs, where departure control
  await page.route('**/api/fare',route=>{requests.push(route.request().postDataJSON());return route.fulfill({status:503,json:{error:'Test routing service unavailable'}});});
  await page.goto(baseUrl);
  const world=page.locator('.city-world');
- const original=await world.getAttribute('style');
+ const rotation=()=>world.evaluate(node=>getComputedStyle(node).getPropertyValue('--city-rotation').trim());
+ const original=await rotation();
  await page.getByRole('button',{name:'Rotate city right',exact:true}).click();
- await expect(world).not.toHaveAttribute('style',original!);
+ await expect.poll(rotation).not.toBe(original);
  await page.getByRole('button',{name:'Reset city view',exact:true}).click();
- await expect(world).toHaveAttribute('style',original!);
+ await expect.poll(rotation).toBe(original);
  await page.getByRole('button',{name:'Pause city animation',exact:true}).click();
  await expect(page.getByRole('button',{name:'Play city animation',exact:true})).toBeVisible();
  await page.getByLabel('Pickup zone',{exact:true}).selectOption('132');
@@ -153,7 +158,7 @@ test('quick planner prevents an identical route and keeps mobile controls within
  await page.goto(baseUrl);
  await page.getByLabel('Drop-off zone',{exact:true}).selectOption('161');
  await expect(page.getByRole('button',{name:'See trip estimate',exact:true})).toBeDisabled();
- await expect(page.getByRole('alert')).toContainText('Choose a different drop-off zone');
+ await expect(page.getByRole('alert').filter({hasText:'Choose a different drop-off zone'})).toBeVisible();
  await page.getByLabel('Drop-off zone',{exact:true}).selectOption('132');
  await page.getByRole('button',{name:'Swap pickup and drop-off',exact:true}).click();
  await expect(page.getByLabel('Pickup zone',{exact:true})).toHaveValue('132');

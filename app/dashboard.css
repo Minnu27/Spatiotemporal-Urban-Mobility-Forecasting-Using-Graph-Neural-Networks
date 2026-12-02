@@ -46,7 +46,7 @@
 .hero-map-link { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #42614d; padding-top:16px; margin-top:20px; color:#d8e9ca; font-size:12px; }
 .hero-map-link:hover { color:#fff; }
 .city-experience { margin-top:-5px; }
-.city-stage { height:287px; position:relative; perspective:900px; cursor:grab; touch-action:pan-y; user-select:none; }
+.city-stage { isolation:isolate; overflow:clip; height:287px; position:relative; perspective:900px; cursor:grab; touch-action:pan-y; user-select:none; }
 .city-stage:active { cursor:grabbing; }
 .city-world { width:450px; height:340px; position:absolute; top:-7px; left:50%; margin-left:-225px; transform-style:preserve-3d; transform:scale(.91) rotateX(56deg) rotateZ(var(--city-rotation)); }
 .city-ground { position:absolute; inset:0; width:450px; height:340px; overflow:visible; box-shadow:18px 25px 0 #092d26; border-radius:30px; }

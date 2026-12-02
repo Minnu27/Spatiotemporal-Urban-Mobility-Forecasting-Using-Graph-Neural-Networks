@@ -4,6 +4,19 @@ A Next.js dashboard for NYC taxi-demand research, official subway arrivals/servi
 
 **Research status:** the newly supplied Colab notebook includes saved five-horizon results using seeded held-out months of 2025. Residual Graph (OD + correlation) is the notebook’s validation-selected GNN. Its reported all-zone MAE is lower than spatial LightGBM and GRU at all five horizons, while distance + OD leads the 12/24-hour test MAE. These are saved outputs, not an independent rerun or current-demand accuracy. See [the research provenance](docs/RESEARCH.md).
 
+## Find your way through the project
+
+| To explore | Start here |
+| --- | --- |
+| Forecasts, fares and transit in the dashboard | `components/` and `app/api/` |
+| Forecast preprocessing, provider requests and fare calculations | `lib/` |
+| The model used for website inference | `model/` |
+| Saved research results and their provenance | [Research guide](docs/RESEARCH.md) and `data/research.json` |
+| Prepare data, train models or serve an external model | `ml/mobility/` |
+| Configure services and verify credentials | [Setup guide](docs/SETUP.md) and `npm run check:setup` |
+
+In **Research**, choose a benchmark model to follow its error across all five forecast horizons. The table uses the metric and evaluation subset selected in Model comparison.
+
 ## Run the dashboard
 
 Requires Node 24. Full activation and Windows instructions: [docs/SETUP.md](docs/SETUP.md).

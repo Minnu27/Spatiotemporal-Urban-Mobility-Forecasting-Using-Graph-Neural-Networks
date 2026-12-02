@@ -10,6 +10,7 @@ type Metric='mae'|'rmse'|'wmape';
 const format=(value:number,metric:Metric)=>metric==='wmape'?`${(value*100).toFixed(1)}%`:value.toFixed(3);
 export default function Research(){
  const [horizon,setHorizon]=useState(1),[subset,setSubset]=useState('all'),[metric,setMetric]=useState<Metric>('mae'),[allModels,setAllModels]=useState(false),[archiveHorizon,setArchiveHorizon]=useState(1);
+ const [focusModel,setFocusModel]=useState(research.results.selectedGnn);
  const rows=research.results.rows.filter(row=>row.horizon===horizon&&row.subset===subset).sort((a,b)=>a[metric]-b[metric]);
  const referenceModels=new Set([research.results.selectedGnn,'Residual Graph (distance + OD)',research.results.selectedBaseline,'LightGBM + spatial lags','GRU (no graph)','Graph WaveNet (adaptive only)',rows[0]?.model]);
  const chart=allModels?rows:rows.filter(row=>referenceModels.has(row.model));
@@ -26,12 +27,28 @@ export default function Research(){
   ['Evaluated horizons',research.experiment.evaluationHorizons.map(h=>`${h}h`).join(' / '),'Held-out-month benchmark, not live accuracy']
  ].map(([label,value,detail])=><section key={label} className="stat-card"><span>{label}</span><strong>{value}</strong><p>{detail}</p></section>)}</div>
  <section className="panel research-card"><div className="panel-heading"><div><h2>Model comparison</h2><p>Reported test results · lower is better</p></div><div className="segmented" role="group" aria-label="Research evaluation horizon">{research.experiment.evaluationHorizons.map(h=><button key={h} aria-pressed={horizon===h} className={horizon===h?'active':''} onClick={()=>setHorizon(h)}>+{h}h</button>)}</div></div>
- <div className="research-controls"><label>Evaluation subset<select value={subset} onChange={e=>setSubset(e.target.value)}><option value="all">All valid zone-hours</option><option value="active">Active zones</option><option value="events">Event cells</option></select></label><label>Error metric<select value={metric} onChange={e=>setMetric(e.target.value as Metric)}><option value="mae">MAE · pickups per zone-hour</option><option value="rmse">RMSE · pickups per zone-hour</option><option value="wmape">WMAPE · percent</option></select></label><label className="workspace-check"><input type="checkbox" checked={allModels} onChange={e=>setAllModels(e.target.checked)}/>Show all {rows.length} models</label></div>
+ <div className="research-controls"><label>Evaluation subset<select aria-label="Evaluation subset" value={subset} onChange={e=>setSubset(e.target.value)}><option value="all">All valid zone-hours</option><option value="active">Active zones</option><option value="events">Event cells</option></select></label><label>Error metric<select aria-label="Error metric" value={metric} onChange={e=>setMetric(e.target.value as Metric)}><option value="mae">MAE · pickups per zone-hour</option><option value="rmse">RMSE · pickups per zone-hour</option><option value="wmape">WMAPE · percent</option></select></label><label className="workspace-check"><input type="checkbox" checked={allModels} onChange={e=>setAllModels(e.target.checked)}/>Show all {rows.length} models</label></div>
  <div className="research-selection"><span>Validation-selected GNN</span><b>{research.results.selectedGnn}</b><p>+{horizon}h {metric.toUpperCase()}: {format(selected[metric],metric)} · {subset==='all'?'all valid zone-hours':subset==='active'?'active zones':'event cells'}</p><p>Lowest test {metric.toUpperCase()} in this view: <b>{rows[0].model}</b> ({format(rows[0][metric],metric)}). Validation selection and test ranking are different comparisons.</p></div>
  <div className="bar-chart">{chart.map(row=><div key={row.model} className="bar-row"><div><span>{row.model}</span><b>{format(row[metric],metric)}</b></div><div className="bar-track"><i style={{width:`${row[metric]/maximum*100}%`,background:row.model===research.results.selectedGnn?'#26745b':'#98b9a4'}}/></div></div>)}</div>
  <p className="chart-note">{allModels?'All reported models.':'Reference models plus the lowest-error model in this view.'} Values are rounded as saved in the notebook. WMAPE is displayed as a percentage; source ratios remain in the CSV.</p>
  <details className="research-details"><summary>All {rows.length} model results at +{horizon}h</summary><div className="table-scroll"><table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>WMAPE</th></tr></thead><tbody>{rows.map(row=><tr key={row.model}><td>{row.model}</td><td>{row.mae.toFixed(3)}</td><td>{row.rmse.toFixed(3)}</td><td>{format(row.wmape,'wmape')}</td></tr>)}</tbody></table></div></details>
  <div className="research-downloads"><a className="text-link" href="/research/benchmark.csv" download><Download size={14}/> Download all benchmark rows</a><button className="text-link" onClick={download}><Download size={14}/> Download research snapshot</button></div>
+ </section>
+ <section className="panel research-card" aria-labelledby="model-profile">
+  <div className="panel-heading"><div><h2 id="model-profile">Explore a model across forecast horizons</h2>
+  <p>Compare the same model from one hour to one day ahead using the evaluation subset and metric selected above.</p></div></div>
+  <div className="research-controls"><label>Benchmark model<select aria-label="Benchmark model" value={focusModel} onChange={event=>setFocusModel(event.target.value)}>
+   {[...new Set(research.results.rows.map(row=>row.model))].sort().map(model=><option key={model}>{model}</option>)}
+  </select></label></div>
+  <div className="table-scroll"><table><caption>{focusModel} · {subset} · {metric.toUpperCase()}</caption>
+   <thead><tr><th scope="col">Forecast horizon</th><th scope="col">{metric.toUpperCase()}</th></tr></thead>
+   <tbody>{research.results.rows.filter(row=>row.model===focusModel && row.subset===subset).sort((a,b)=>a.horizon-b.horizon).map(row=>
+    <tr key={row.horizon}><th scope="row">+{row.horizon}h</th><td>{format(row[metric],metric)}</td></tr>)}</tbody>
+  </table></div>
+  <details className="research-details"><summary>Which model runs on the website?</summary>
+   <p className="research-copy">The notebook reports results for {research.experiment.models.length} models. The dashboard bundles one ONNX export, {research.deployment.model}. Its default estimate combines a historical weekly pickup profile with recent Open-Meteo weather. Observed pickups require a separately configured live model service.</p>
+   <a className="text-link" href={repository}>Project repository</a>
+  </details>
  </section>
  <section className="panel research-card"><div className="panel-heading"><div><h2>What the reported results show</h2><p>Across all valid test zone-hours</p></div></div>
  <p className="research-copy">The validation-selected OD + correlation residual model has lower reported MAE than spatial LightGBM and the no-graph GRU at all five horizons. It leads the all-zone test MAE at 1, 3 and 6 hours. The distance + OD residual model is lower at 12 and 24 hours. Event cells, holidays and quiet zones have different error patterns.</p>
