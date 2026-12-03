@@ -34,15 +34,15 @@ export default function CityScene({ selected, onSelect }: { selected: number; on
       <div className="city-world" style={{ '--city-tilt': `${tilt}deg`, '--city-rotation': `${rotation}deg` } as CSSProperties} aria-hidden="true">
         <svg className="city-ground" viewBox="0 0 450 340">
           <defs><pattern id="city-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="#47675c" strokeWidth=".5"/></pattern></defs>
-          <rect x="2" y="2" width="446" height="336" rx="30" fill="#153f35" stroke="#44695c"/>
+          <rect x="2" y="2" width="446" height="336" rx="30" fill="#8eb9c0" stroke="#92b9de"/>
           <rect x="2" y="2" width="446" height="336" rx="30" fill="url(#city-grid)"/>
-          <path d="M31 52H222V246L193 281H31Z M268 140H410V306H268Z" fill="#31584a" stroke="#607f65"/>
-          <path d="M244 10L241 117L246 255L222 332" fill="none" stroke="#285b56" strokeWidth="30"/>
-          <path d="M90 52V246M128 52V246M170 52V246M31 107H222M31 151H222M31 194H222M268 194H410M268 235H410M318 140V306M359 140V306" fill="none" stroke="#94ab85" strokeWidth="2" opacity=".6"/>
-          <path d="M50 151H246L283 194H395" fill="none" stroke="#dce8a4" strokeWidth="3"/>
-          <path d="M50 151H246L283 194H395" fill="none" stroke="#f1fac7" strokeWidth="6" strokeDasharray="2 75" className="city-flow"/>
-          <rect x="51" y="237" width="77" height="24" rx="4" fill="#759565"/>
-          <circle cx="384" cy="98" r="25" fill="#204b40" stroke="#60806a"/>
+          <path d="M31 52H222V246L193 281H31Z M268 140H410V306H268Z" fill="#ced4c6" stroke="#7c9187"/>
+          <path d="M244 10L241 117L246 255L222 332" fill="none" stroke="#72a7b2" strokeWidth="30"/>
+          <path d="M90 52V246M128 52V246M170 52V246M31 107H222M31 151H222M31 194H222M268 194H410M268 235H410M318 140V306M359 140V306" fill="none" stroke="#fff6da" strokeWidth="2" opacity=".6"/>
+          <path d="M50 151H246L283 194H395" fill="none" stroke="#bd7c33" strokeWidth="3"/>
+          <path d="M50 151H246L283 194H395" fill="none" stroke="#fff9cb" strokeWidth="6" strokeDasharray="2 75" className="city-flow"/>
+          <rect x="51" y="237" width="77" height="24" rx="4" fill="#77bfa0"/>
+          <circle cx="384" cy="98" r="25" fill="#badfee" stroke="#60806a"/>
           <path d="M372 98H396M384 86V110" stroke="#a8c189"/>
         </svg>
         {buildings.map(([x,y,width,depth,height], index) => <div key={index} className={`city-building building-${index % 4}`} style={{ left:x,top:y,'--w':`${width}px`,'--d':`${depth}px`,'--h':`${height}px` } as CSSProperties}>

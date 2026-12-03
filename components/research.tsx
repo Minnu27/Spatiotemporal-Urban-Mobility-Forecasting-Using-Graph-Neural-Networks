@@ -1,4 +1,7 @@
 'use client';
+import type { FeedStatus } from '@/lib/types';
+import SystemArchitecture from './system-architecture';
+import ExperimentCalendar from './experiment-calendar';
 import {useState} from 'react';
 import {Download,ExternalLink,GitBranch,ShieldCheck} from 'lucide-react';
 import research from '@/data/research.json';
@@ -8,7 +11,7 @@ const notebookUrl=`${repository}/blob/${research.notebook.commit}/${encodeURICom
 const originalUrl=`${repository}/blob/${research.notebook.commit}/${research.notebook.archivePath}`;
 type Metric='mae'|'rmse'|'wmape';
 const format=(value:number,metric:Metric)=>metric==='wmape'?`${(value*100).toFixed(1)}%`:value.toFixed(3);
-export default function Research(){
+export default function Research({feeds,feedsFailed}:{feeds:FeedStatus[];feedsFailed:boolean}){
  const [horizon,setHorizon]=useState(1),[subset,setSubset]=useState('all'),[metric,setMetric]=useState<Metric>('mae'),[allModels,setAllModels]=useState(false),[archiveHorizon,setArchiveHorizon]=useState(1);
  const [focusModel,setFocusModel]=useState(research.results.selectedGnn);
  const rows=research.results.rows.filter(row=>row.horizon===horizon&&row.subset===subset).sort((a,b)=>a[metric]-b[metric]);
@@ -20,6 +23,7 @@ export default function Research(){
  function download(){const url=URL.createObjectURL(new Blob([JSON.stringify({current:research,archive},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='urbanflow-research-snapshot.json';link.click();URL.revokeObjectURL(url);}
  return <div className="research-content">
  <div className="research-notice"><ShieldCheck size={22}/><div><b>Saved notebook benchmark · February and September 2025 test months</b><p>{research.experiment.models.length} models · all five horizons · {research.results.rows.length} reported metric rows. Results are extracted from the supplied notebook; training has not been independently rerun.</p></div><a className="text-link" href={notebookUrl} target="_blank" rel="noreferrer">Read notebook <ExternalLink size={14}/></a></div>
+ <SystemArchitecture feeds={feeds} feedsFailed={feedsFailed}/>
  <div className="research-facts">{[
   ['Cleaned matrix total',`${(research.dataset.reportedCleanedMatrixTotal/1e6).toFixed(2)}M`,'Reported sum after gap/DST processing'],
   ['Geographic scope',String(research.dataset.geographicZones),'2025 NYC taxi zones, including EWR'],
@@ -57,7 +61,7 @@ export default function Research(){
  return <tr key={h}><td>+{h}h</td><td>{get(research.results.selectedGnn)}</td><td>{get('LightGBM + spatial lags')}</td><td>{get('GRU (no graph)')}</td><td>{research.results.winnerByHorizon.find(row=>row.horizon===h)!.model}</td></tr>;
  })}</tbody></table></div></section>
  <section className="panel research-card"><div className="panel-heading"><div><h2>Experiment design</h2><p>All twelve months assigned once · split seed {research.experiment.splitSeed}</p></div></div>
- <div className="research-splits">{research.experiment.splits.map(split=><div key={split.name}><b>{split.name}</b><p>{split.period}</p><p>{split.origins.toLocaleString()} eligible forecast origins</p></div>)}</div>
+ <ExperimentCalendar/>
  <p className="research-copy">{research.experiment.monthBoundaryRule} Training uses eight months, validation two, and test February/September. Later months appear in training, so this measures held-out-month generalization within 2025, rather than forward-only deployment performance.</p>
  <div className="research-grid"><div><h3>Inputs and evaluation</h3><p className="research-copy">The base GRU/GCN window is {research.experiment.inputHours} hours. The selected residual architecture declares {research.experiment.selectedModelInputHours} hours for daily and weekly anchors. Both use {research.experiment.contextFeatures.length} calendar/weather features.</p><ul>{research.experiment.subsets.map(item=><li key={item}>{item}</li>)}</ul><p className="research-copy">MAE and RMSE use pickup counts per zone-hour. WMAPE is total absolute error divided by target demand, with a small denominator floor in the notebook.</p></div><div><h3>Selection and robustness</h3><p className="research-copy">{research.experiment.selection}</p><p className="research-copy">Best baseline reported by validation: {research.results.selectedBaseline}.</p><p className="research-copy">{research.experiment.robustnessMessage} Saved outputs are evidence of this supplied run, not an independent reproduction.</p></div></div>
  <h3>How the residual model works</h3><p className="research-copy">It learns a correction to training hour-of-week demand profiles, using recent deviations, daily/weekly anchors, graph neighbors, quantile-bucket weather embeddings and attention over feature tokens. The notebook adapts ideas from <a className="text-link" href="https://www.uber.com/us/en/blog/deepeta-how-uber-predicts-arrival-times/" target="_blank" rel="noreferrer">Uber’s DeepETA article</a> to hourly pickup counts. It is a demand experiment, with a different target and serving system from Uber’s ETA model.</p>

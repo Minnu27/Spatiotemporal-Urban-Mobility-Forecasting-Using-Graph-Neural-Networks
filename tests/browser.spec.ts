@@ -41,7 +41,7 @@ test('departure choices appear in Trip costs and refresh the selected route, pri
 
 test('dashboard navigation, map selection, research, fares and source chat',async({page})=>{
  await page.route('**/api/chat',route=>route.fulfill({json:{mode:'sources',answer:'Archived model comparison [1].',citations:[{index:1,title:'Model comparison: best saved results',url:'https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks'}]}}));
- await page.goto((process.env.TEST_BASE_URL || 'http://127.0.0.1:3000'));await expect(page.getByRole('heading',{name:'A smarter way to move through NYC.'})).toBeVisible();
+ await page.goto((process.env.TEST_BASE_URL || 'http://127.0.0.1:3000'));await expect(page.getByRole('heading',{name:'New York, your way.'})).toBeVisible();
  await page.getByLabel('Choose taxi zone').selectOption('132');await expect(page.getByText('Queens',{exact:true}).last()).toBeVisible();
  await page.getByRole('button',{name:'Research',exact:true}).click();await expect(page.getByRole('heading',{name:'Model comparison'})).toBeVisible();await expect(page.getByText('3.528',{exact:true})).not.toBeVisible();await page.getByText('Earlier results before preprocessing corrections',{exact:true}).click();await expect(page.getByText('3.528',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Trip costs',exact:true}).click();await page.getByLabel('Pickup location').selectOption('132');
@@ -187,4 +187,63 @@ test('forecast towers display the selected model and horizon benchmark', async (
  await expect(gallery.locator('.gallery-reading strong')).toHaveText(score);
  await gallery.getByRole('button', {name:'Explore the full benchmark'}).click();
  await expect(page.getByRole('heading', {name:'Model comparison'})).toBeVisible();
+});
+
+test('route presets fill both zones and keep manual choices editable', async ({page}) => {
+ await page.goto(baseUrl);
+ const shortcut=page.getByRole('button',{name:'Midtown → Brooklyn Heights'});
+ await shortcut.click();
+ await expect(page.getByLabel('Pickup zone',{exact:true})).toHaveValue('161');
+ await expect(page.getByLabel('Drop-off zone',{exact:true})).toHaveValue('33');
+ await expect(shortcut).toHaveAttribute('aria-pressed','true');
+ await page.getByLabel('Pickup zone',{exact:true}).selectOption('132');
+ await expect(shortcut).toHaveAttribute('aria-pressed','false');
+});
+
+test('Research traces directed connections and distinguishes feed results from design paths', async ({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route('**/api/forecast',route=>route.fulfill({json:{mode:'live',rows:[]}}));
+ await page.route('**/api/alerts',route=>route.fulfill({json:{
+   incidents:[],fetchedAt:'2026-12-01T15:00:00Z',
+   feeds:[{source:'MTA',state:'live',fetchedAt:'2026-12-01T15:00:00Z'},
+          {source:'NYC DOT',state:'unavailable',fetchedAt:'2026-12-01T15:00:00Z'}]
+ }}));
+ await page.goto(baseUrl);
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ const region=page.getByRole('region',{name:'System architecture'});
+ await region.getByRole('button',{name:'Inspect Forecast service'}).click();
+ await region.getByRole('button',{name:'Trace Forecasting'}).click();
+ await expect(region.getByRole('button',{name:'Inspect External provider'})).toBeVisible();
+ await expect(region).toContainText('Observed-input forecast');
+ await region.getByRole('button',{name:'Transit & roads',exact:true}).click();
+ await expect(region.locator('.architecture-wire.verified')).toHaveCount(1);
+ await expect(region.locator('.architecture-wire.down')).toHaveCount(1);
+ await expect(region.locator('.architecture-readings')).toContainText('NYC DOT Feed unavailable');
+ const alerts=region.getByRole('button',{name:'Inspect Alerts API'});
+ await alerts.focus();
+ await page.keyboard.press('Enter');
+ const edges=region.getByRole('list',{name:'Connections for Alerts API'});
+ for(const text of ['From MTA alerts','From NYC DOT','To Dashboard'])await expect(edges).toContainText(text);
+ await expect(region.locator('.architecture-pulse')).toHaveCSS('animation-name','none');
+ await page.setViewportSize({width:390,height:844});
+ await region.getByRole('button',{name:'Private workspace',exact:true}).click();
+ await region.getByRole('button',{name:'Inspect PostgreSQL'}).click();
+ await expect(region.getByRole('list',{name:'Connections for PostgreSQL'})).toContainText('To Hybrid retrieval');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
+
+test('Research presents the paper architecture and experiment months', async ({page})=>{
+ await page.goto(baseUrl);
+ await expect(page.getByRole('heading',{name:'Inside the forecast'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ const architecture=page.getByRole('region',{name:'System architecture'});
+ await expect.poll(()=>architecture.locator('img').evaluate(image=>image instanceof HTMLImageElement && image.naturalWidth)).toBe(1670);
+ await architecture.getByText('Online forecasting, mobility APIs and assistant',{exact:true}).click();
+ await expect(architecture.getByText('Routes and fares.',{exact:true})).toBeVisible();
+ const calendar=page.getByRole('region',{name:'2025 experiment calendar'});
+ await calendar.getByRole('button',{name:'May 2025, Validation'}).focus();
+ await page.keyboard.press('Enter');
+ await expect(calendar.getByRole('heading')).toHaveText('May · Validation');
+ await expect(calendar).toContainText('May, Nov 2025');
+ await expect(calendar).toContainText('1,082');
 });

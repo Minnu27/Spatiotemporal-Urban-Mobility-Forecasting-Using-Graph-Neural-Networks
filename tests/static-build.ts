@@ -27,6 +27,9 @@ export async function installStaticBuild(page: Page, origin: string) {
       }
       return route.fulfill({status:503,json:{error:'Not configured in this browser test'}});
     }
+    if (url.pathname === '/research/system-architecture.webp') {
+      return route.fulfill({path:resolve('public/research/system-architecture.webp'),contentType:'image/webp'});
+    }
     const relative = url.pathname.startsWith('/_next/static/')
       ? url.pathname.replace('/_next/','')
       : url.pathname === '/' ? 'server/app/index.html'
