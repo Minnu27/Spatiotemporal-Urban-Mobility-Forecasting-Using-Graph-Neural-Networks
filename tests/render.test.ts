@@ -12,7 +12,7 @@ test('the map renders valid title text without React server-render warnings', co
   assert.equal(errors.length,0);
   assert.ok(html.includes('<title>Midtown Center · Manhattan</title>'));
   assert.ok(!html.includes('Forecast taxi zone'));
-  assert.ok(html.includes('A smarter way'));
+  assert.ok(html.includes('New York,'));
   assert.ok(html.includes('Illustrative 3D city'));
   assert.ok(!html.includes('1 hour ahead'));
 });

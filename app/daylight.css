@@ -1,0 +1,57 @@
+.app-shell {
+  --ink:#282140; --muted:#675f79; --line:#e6dff0; --bg:#faf8ff;
+  --violet:#5832b4; background:var(--bg); color:var(--ink);
+}
+.app-shell .sidebar { background:#f5f0ff; border-right:1px solid var(--line); color:var(--ink); }
+.app-shell .brand,.app-shell .sidebar-note h3,.app-shell .profile { color:var(--ink); }
+.app-shell .brand>span:not(.brand-mark),.app-shell .sidebar-note button { color:var(--violet); }
+.app-shell .brand-mark,.app-shell nav button.active { background:#5429a6; color:white; }
+.app-shell .brand i { background:#c3ffac; }
+.app-shell .workspace-tag,.app-shell .sidebar-note { background:white; border-color:var(--line); color:var(--ink); }
+.app-shell .nyc-box,.app-shell .sidebar-orbit,.app-shell .nav-count { background:#e9dcff; color:#503780; border-color:#cbb8ed; }
+.app-shell :is(.workspace-tag small,.nav-label,.sidebar-note p,.profile small,.sidebar-bottom>a) { color:#685b79; }
+.app-shell nav button { color:#47375e; border-radius:18px; }
+.app-shell nav button:hover:not(.active) { background:#e9ddfa; color:#302043; }
+.app-shell .topbar { background:#fff; border-bottom:1px solid var(--line); }
+.app-shell .home-hero { gap:14px; background:transparent; box-shadow:none; overflow:visible; }
+.hero-explore,.quick-planner { border-radius:26px; border:1px solid #d9ccef; }
+.hero-explore { background:radial-gradient(ellipse at 90% 30%,#ffcfe6,transparent 52%),linear-gradient(150deg,#f1ddff,#dfdafd 55%,#d7efff); color:#25183c; }
+.hero-explore h1 { font-weight:850; font-size:clamp(42px,5.7vw,88px); line-height:.94; letter-spacing:-.065em; }
+.hero-explore h1 em { color:#6032b2; }
+.hero-badge,.city-floating-label { background:#fff9; border-color:#baa7d6; color:#50376e; }
+.hero-description,.city-coordinates,.city-camera,.city-tools>span,.city-drag-hint { color:#55436a; }
+.hero-map-link,.hero-map-link:hover { color:#472272; border-color:#beb1d3; }
+.city-ground { box-shadow:12px 18px 0 #ad9ed0; }
+.city-building { --roof:#f7eaff; --front:#cbb2ef; --side:#9c82c4; }
+.building-1 { --roof:#fff1c1; --front:#f2bf86; --side:#d89573; }
+.building-2 { --roof:#e0ffef; --front:#a0dec9; --side:#78b0ac; }
+.building-3 { --roof:#ffdbed; --front:#e9a9c9; --side:#c181a8; }
+.city-camera input { accent-color:#6536b1; }
+.city-tools button,.city-destinations button { border-radius:20px; background:#fff9; border-color:#bcadd6; color:#402b60; }
+.city-tools button:hover,.city-destinations button:hover { background:white; border-color:#6539ad; }
+.city-destinations button[aria-pressed=true] { background:#4c2a80; color:white; border-color:#4c2a80; }
+.quick-planner { background:#fffdf8; padding-bottom:14px; }
+.planner-icon,.planner-schedule { background:#ffeacd; color:#74442c; border-color:#f2d9ba; }
+.route-presets { border:0; padding:0; margin:0 0 16px; }
+.route-presets legend { font-size:12px; font-weight:650; margin-bottom:6px; }
+.route-presets button { background:white; color:#523678; border:1px solid #d4c5e6; border-radius:50px; font:inherit; font-size:12px; padding:8px 10px; margin:2px 5px 2px 0; cursor:pointer; }
+.route-presets button:is(:hover,[aria-pressed=true]) { background:#ede3ff; border-color:#9161c7; }
+.plan-trip-button,.plan-trip-button:hover { background:#6036b5; color:white; border:0; border-radius:24px; }
+.plan-trip-button:disabled { opacity:.6; }
+.home-shortcuts>button { border-radius:20px; border-color:#d9d0e6; }
+.home-shortcuts>button:nth-child(1) { background:#dbf5e2; }
+.home-shortcuts>button:nth-child(2) { background:#ffe5ed; }
+.home-shortcuts>button:nth-child(3) { background:#deebff; }
+.shortcut-icon { border:0; background:#ffffffaf; color:#493664; }
+.home-shortcuts small { color:#554c62; }
+.forecast-gallery { background:#eeebff; border-color:#d4cceb; color:#302340; border-radius:24px; }
+.gallery-display { background:linear-gradient(150deg,#e5eaff,#f9e9ff); }
+.gallery-intro p,.gallery-scale,.gallery-plot button { color:#514462; }
+.gallery-link,.gallery-intro>svg { color:#5832a9; }
+.gallery-reading strong { font-family:inherit; font-weight:800; }
+.app-shell :focus-visible { outline:3px solid #7752d2; outline-offset:3px; }
+@media(max-width:740px) {
+  .app-shell .home-hero { gap:12px; }
+  .hero-explore,.quick-planner { border-radius:22px; }
+  .home-shortcuts>button { min-height:55px; }
+}
