@@ -200,12 +200,14 @@ test('route presets fill both zones and keep manual choices editable', async ({p
  await expect(shortcut).toHaveAttribute('aria-pressed','false');
 });
 
-test('model layers and experiment months explain their corresponding data', async ({page})=>{
+test('Research presents the paper architecture and experiment months', async ({page})=>{
  await page.goto(baseUrl);
- const model=page.getByRole('region',{name:'Inside the forecast'});
- await model.getByRole('button',{name:'Output'}).click();
- await expect(model).toContainText('5 horizons');
+ await expect(page.getByRole('heading',{name:'Inside the forecast'})).toHaveCount(0);
  await page.getByRole('button',{name:'Research',exact:true}).click();
+ const architecture=page.getByRole('region',{name:'System architecture'});
+ await expect.poll(()=>architecture.locator('img').evaluate(image=>image instanceof HTMLImageElement && image.naturalWidth)).toBe(1670);
+ await architecture.getByText('Online forecasting, mobility APIs and assistant',{exact:true}).click();
+ await expect(architecture.getByText('Routes and fares.',{exact:true})).toBeVisible();
  const calendar=page.getByRole('region',{name:'2025 experiment calendar'});
  await calendar.getByRole('button',{name:'May 2025, Validation'}).focus();
  await page.keyboard.press('Enter');
