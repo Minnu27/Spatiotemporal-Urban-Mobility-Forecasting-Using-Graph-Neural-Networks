@@ -1,4 +1,5 @@
 'use client';
+import type { FeedStatus } from '@/lib/types';
 import SystemArchitecture from './system-architecture';
 import ExperimentCalendar from './experiment-calendar';
 import {useState} from 'react';
@@ -10,7 +11,7 @@ const notebookUrl=`${repository}/blob/${research.notebook.commit}/${encodeURICom
 const originalUrl=`${repository}/blob/${research.notebook.commit}/${research.notebook.archivePath}`;
 type Metric='mae'|'rmse'|'wmape';
 const format=(value:number,metric:Metric)=>metric==='wmape'?`${(value*100).toFixed(1)}%`:value.toFixed(3);
-export default function Research(){
+export default function Research({feeds,feedsFailed}:{feeds:FeedStatus[];feedsFailed:boolean}){
  const [horizon,setHorizon]=useState(1),[subset,setSubset]=useState('all'),[metric,setMetric]=useState<Metric>('mae'),[allModels,setAllModels]=useState(false),[archiveHorizon,setArchiveHorizon]=useState(1);
  const [focusModel,setFocusModel]=useState(research.results.selectedGnn);
  const rows=research.results.rows.filter(row=>row.horizon===horizon&&row.subset===subset).sort((a,b)=>a[metric]-b[metric]);
@@ -22,7 +23,7 @@ export default function Research(){
  function download(){const url=URL.createObjectURL(new Blob([JSON.stringify({current:research,archive},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='urbanflow-research-snapshot.json';link.click();URL.revokeObjectURL(url);}
  return <div className="research-content">
  <div className="research-notice"><ShieldCheck size={22}/><div><b>Saved notebook benchmark · February and September 2025 test months</b><p>{research.experiment.models.length} models · all five horizons · {research.results.rows.length} reported metric rows. Results are extracted from the supplied notebook; training has not been independently rerun.</p></div><a className="text-link" href={notebookUrl} target="_blank" rel="noreferrer">Read notebook <ExternalLink size={14}/></a></div>
- <SystemArchitecture/>
+ <SystemArchitecture feeds={feeds} feedsFailed={feedsFailed}/>
  <div className="research-facts">{[
   ['Cleaned matrix total',`${(research.dataset.reportedCleanedMatrixTotal/1e6).toFixed(2)}M`,'Reported sum after gap/DST processing'],
   ['Geographic scope',String(research.dataset.geographicZones),'2025 NYC taxi zones, including EWR'],

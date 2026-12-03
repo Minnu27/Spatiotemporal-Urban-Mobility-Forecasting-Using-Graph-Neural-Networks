@@ -200,6 +200,38 @@ test('route presets fill both zones and keep manual choices editable', async ({p
  await expect(shortcut).toHaveAttribute('aria-pressed','false');
 });
 
+test('Research traces directed connections and distinguishes feed results from design paths', async ({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route('**/api/forecast',route=>route.fulfill({json:{mode:'live',rows:[]}}));
+ await page.route('**/api/alerts',route=>route.fulfill({json:{
+   incidents:[],fetchedAt:'2026-12-01T15:00:00Z',
+   feeds:[{source:'MTA',state:'live',fetchedAt:'2026-12-01T15:00:00Z'},
+          {source:'NYC DOT',state:'unavailable',fetchedAt:'2026-12-01T15:00:00Z'}]
+ }}));
+ await page.goto(baseUrl);
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ const region=page.getByRole('region',{name:'System architecture'});
+ await region.getByRole('button',{name:'Inspect Forecast service'}).click();
+ await region.getByRole('button',{name:'Trace Forecasting'}).click();
+ await expect(region.getByRole('button',{name:'Inspect External provider'})).toBeVisible();
+ await expect(region).toContainText('Observed-input forecast');
+ await region.getByRole('button',{name:'Transit & roads',exact:true}).click();
+ await expect(region.locator('.architecture-wire.verified')).toHaveCount(1);
+ await expect(region.locator('.architecture-wire.down')).toHaveCount(1);
+ await expect(region.locator('.architecture-readings')).toContainText('NYC DOT Feed unavailable');
+ const alerts=region.getByRole('button',{name:'Inspect Alerts API'});
+ await alerts.focus();
+ await page.keyboard.press('Enter');
+ const edges=region.getByRole('list',{name:'Connections for Alerts API'});
+ for(const text of ['From MTA alerts','From NYC DOT','To Dashboard'])await expect(edges).toContainText(text);
+ await expect(region.locator('.architecture-pulse')).toHaveCSS('animation-name','none');
+ await page.setViewportSize({width:390,height:844});
+ await region.getByRole('button',{name:'Private workspace',exact:true}).click();
+ await region.getByRole('button',{name:'Inspect PostgreSQL'}).click();
+ await expect(region.getByRole('list',{name:'Connections for PostgreSQL'})).toContainText('To Hybrid retrieval');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
+
 test('Research presents the paper architecture and experiment months', async ({page})=>{
  await page.goto(baseUrl);
  await expect(page.getByRole('heading',{name:'Inside the forecast'})).toHaveCount(0);

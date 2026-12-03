@@ -1,23 +1,29 @@
+import ArchitectureExplorer from './architecture-explorer';
+import type { FeedStatus } from '@/lib/types';
 import { ExternalLink } from 'lucide-react';
 
 const diagram = '/research/system-architecture.webp';
 
-export default function SystemArchitecture() {
+export default function SystemArchitecture({feeds,feedsFailed}:{feeds:FeedStatus[];feedsFailed:boolean}) {
   return <section className="panel research-card system-architecture" aria-labelledby="architecture-heading">
     <header className="panel-heading">
       <div>
         <h2 id="architecture-heading">System architecture</h2>
-        <p>From a year of taxi records to an hourly pickup estimate in UrbanFlow.</p>
+        <p>Choose a route and select a component to inspect its incoming and outgoing connections.</p>
       </div>
       <a className="text-link" href={diagram} target="_blank" rel="noreferrer">
         Open full-size diagram <ExternalLink size={15} aria-hidden="true"/>
       </a>
     </header>
+    <ArchitectureExplorer feeds={feeds} feedsFailed={feedsFailed}/>
+    <details className="research-details">
+      <summary>Original architecture diagram · Figure 1</summary>
     <figure>
       <img src={diagram} width={1670} height={941}
         alt="UrbanFlow architecture with three layers: offline research and ONNX export, online forecasting and mobility APIs, and the web dashboard and private workspace. Each layer is described below."/>
       <figcaption>Figure 1, page 3 of Team 8’s <cite>Spatiotemporal Urban Mobility Forecasting with Graph Neural Networks</cite>, Technical Draft 2.</figcaption>
     </figure>
+    </details>
     <details className="research-details">
       <summary>Offline research and model development</summary>
       <ol>
