@@ -199,3 +199,17 @@ test('route presets fill both zones and keep manual choices editable', async ({p
  await page.getByLabel('Pickup zone',{exact:true}).selectOption('132');
  await expect(shortcut).toHaveAttribute('aria-pressed','false');
 });
+
+test('model layers and experiment months explain their corresponding data', async ({page})=>{
+ await page.goto(baseUrl);
+ const model=page.getByRole('region',{name:'Inside the forecast'});
+ await model.getByRole('button',{name:'Output'}).click();
+ await expect(model).toContainText('5 horizons');
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ const calendar=page.getByRole('region',{name:'2025 experiment calendar'});
+ await calendar.getByRole('button',{name:'May 2025, Validation'}).focus();
+ await page.keyboard.press('Enter');
+ await expect(calendar.getByRole('heading')).toHaveText('May · Validation');
+ await expect(calendar).toContainText('May, Nov 2025');
+ await expect(calendar).toContainText('1,082');
+});

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, ArrowUpDown, Clock3, Compass, GitBranch, MapPin, MessageSquare, Route, ShieldCheck } from 'lucide-react';
 import ForecastGallery from './forecast-gallery';
+import ModelCutaway from './model-cutaway';
 import CityScene from './city-scene';
 import TaxiZoneOptions, { type TripSelection } from './taxi-zone-options';
 
@@ -46,6 +47,7 @@ export default function OverviewHome({ selected, onSelect, onPlan, onNavigate, o
           <button className="plan-trip-button" type="submit" disabled={!pickup||!dropoff||same}>See trip estimate <ArrowRight size={18}/></button>
           <p className="planner-footnote"><ShieldCheck size={14}/><span>Published taxi rates. Hourly weather.<br/>Clear assumptions with every estimate.</span></p>
         </form>
+        <ModelCutaway/>
 
       </div>
     </section>
