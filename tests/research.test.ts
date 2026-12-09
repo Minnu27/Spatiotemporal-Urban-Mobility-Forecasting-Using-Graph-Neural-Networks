@@ -41,6 +41,25 @@ test('month splits, graph counts and error breakdowns use the new saved run',()=
  const event=research.breakdowns.conditions.find(row=>row.condition==='Event cells')!;assert.equal(event.selected,73.563);assert.ok(event.selected>event.spatialLightgbm);
  const staten=research.breakdowns.borough.find(row=>row.borough==='Staten Island')!;assert.ok(staten.selected>staten.gru);
 });
+test('graph contribution uses the strong seasonal control and exposes capacity and deployment limits',()=>{
+ const comparison=research.graphContribution;
+ assert.equal(comparison.control,'Seasonal residual (no graph)');
+ assert.equal(comparison.selectedHiddenWidth,64);assert.equal(comparison.controlHiddenWidth,48);
+ assert.equal(comparison.causalGraphEffectEstablished,false);assert.equal(comparison.efficiencyRerunStatus,'not_executed');
+ assert.deepEqual(comparison.rows.map(row=>row.absoluteMaeReduction),[.099,.049,.066,.065,.022]);
+ for(const row of comparison.rows){
+  const selected=research.results.rows.find(r=>r.model===research.results.selectedGnn&&r.subset==='all'&&r.horizon===row.horizon)!;
+  const control=research.results.rows.find(r=>r.model===comparison.control&&r.subset==='all'&&r.horizon===row.horizon)!;
+  assert.equal(row.gnnMae,selected.mae);assert.equal(row.controlMae,control.mae);
+  assert.ok(Math.abs(row.relativeMaeReductionPercent-100*(control.mae-selected.mae)/control.mae)<1e-6);
+ }
+ const last=comparison.rows.at(-1)!;assert.ok(last.gnnRmse>last.controlRmse);
+ const html=renderToStaticMarkup(createElement(Research));
+ for(const text of ['Major limitation for future-demand prediction','Absolute MAE reduction','2.91%','0.61%','width-64','Current-date estimate accuracy not established'])assert.ok(html.includes(text),text);
+ const evidence=corpus({incidents:[],feeds:[],fetchedAt:''}).find(doc=>doc.id==='graph-contribution')!;
+ assert.ok(evidence.text.includes('different hidden widths')||evidence.text.includes('hidden width 64'));
+ assert.ok(evidence.text.includes('not_executed'));
+});
 test('Research renders reported current results and keeps the older run inside its archive',()=>{
  const html=renderToStaticMarkup(createElement(Research));const current=html.split('<details class="panel research-card research-archive"')[0];
  assert.ok(current.includes('Saved notebook benchmark'));assert.ok(current.includes('3.301'));assert.ok(!current.includes('rerun pending'));

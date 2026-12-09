@@ -47,6 +47,14 @@ npx playwright test
 
 Research now displays 270 saved test-metric rows for 18 models, five horizons and all/active/event subsets. Controls select horizon, subset and MAE/RMSE/WMAPE. It includes current graph diagnostics, +1-hour borough/condition breakdowns and the actual seeded month split. Base GRU/GCN windows use 12 hours; the selected residual model and website export use 168 hours. The matrix total of 48,629,564 is reported after the notebook's gap/DST processing, not a fresh raw-trip recount.
 
+The [professor feedback revision](docs/PROFESSOR_FEEDBACK.md) documents the major nonchronological
+evaluation limitation, the modest 0.61–2.91% MAE gain over the seasonal residual model and its
+hidden-width confound (64 versus 48). Research now shows those effects and separates the benchmark
+from unvalidated current-date estimates. A separate [chronological Colab follow-up](notebooks/Chronological_Forecasting_Professor_Revision.ipynb)
+uses Jan–Aug training / Sep–Oct validation / Nov–Dec testing, adds a width-64 graph-free residual
+control and records accuracy/cost tradeoffs. It is unexecuted; existing scores and deployed model
+artifacts remain the original saved run.
+
 The readable notebook preserves all code, logs and 78 result tables. The complete original (including figures/maps/widget state) is preserved losslessly in `notebooks/original/Spatiotemporal_Urban_Mobility_Forcasting_GNNs.ipynb.xz`, with hashes in `data/notebook-source.json`. Earlier pre-correction scores remain in `data/research-archive.json`. See [docs/RESEARCH.md](docs/RESEARCH.md).
 
 ```bash

@@ -43,7 +43,9 @@ export function corpus(alerts: AlertResult): Document[] {
     inputHours:research.experiment.inputHours,selectedModelInputHours:research.experiment.selectedModelInputHours,evaluationHorizons:research.experiment.evaluationHorizons,
     splitMethod:research.experiment.splitMethod,splitSeed:research.experiment.splitSeed,splits:research.experiment.splits,
     selectedGnn:research.results.selectedGnn,selectedBaseline:research.results.selectedBaseline,winnerByHorizon:research.results.winnerByHorizon,
-    rowCount:research.results.rows.length,limitations:research.limitations.slice(0,4)}),url:notebookUrl,kind:'research'},...researchResults,
+    rowCount:research.results.rows.length,limitations:research.limitations.slice(0,6)}),url:notebookUrl,kind:'research'},
+    {id:'graph-contribution',title:'Marginal graph gain, seasonal residual control and model complexity',kind:'research',url:notebookUrl,
+      text:JSON.stringify(research.graphContribution)},...researchResults,
     ...alerts.feeds.map((f,i)=>({id:`feed-${i}`,title:`${f.source} feed status`,text:`${f.state}. ${f.detail} Last fetched ${f.fetchedAt}.`,kind:'status',url:f.source==='MTA'?'https://www.mta.info/alerts':'https://data.cityofnewyork.us/'})),
     ...alerts.incidents.map(i=>({id:i.id,title:i.title,text:`Source: ${i.source}. ${i.description} Routes: ${i.routes.join(', ')}. Borough: ${i.borough}. Starts: ${i.start ?? 'not specified'}. Ends: ${i.end ?? 'not specified'}. Fetched: ${i.fetchedAt}.`,url:i.url,kind:'alert'}))];
 }

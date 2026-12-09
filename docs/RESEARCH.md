@@ -1,5 +1,11 @@
 # New notebook benchmark and source provenance
 
+Professor feedback follow-up: see [the review and proposed paper wording](PROFESSOR_FEEDBACK.md).
+The original random-month scores below are preserved. The separate
+`notebooks/Chronological_Forecasting_Professor_Revision.ipynb` is an unexecuted chronological
+experiment with an additional width-64 seasonal residual control and computational cost reporting.
+It does not supply new results or replace deployed weights.
+
 The supplied `Spatiotemporal_Urban_Mobility_Forcasting_GNNs (1).ipynb` contains saved results at 1, 3, 6, 12 and 24 hours. Its 52 cells include 39 code cells and 37 cells with saved outputs. Execution counters are cleared; saved outputs remain. No independent retraining was performed.
 
 ## Original and readable copies
