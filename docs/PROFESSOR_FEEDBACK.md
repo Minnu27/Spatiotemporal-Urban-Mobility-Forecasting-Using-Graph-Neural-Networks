@@ -35,6 +35,14 @@ distance + OD graph model also has lower all-zone MAE at 12h and 24h than the se
 
 ## Run the follow-up in Colab
 
+The requested random whole-month alternative is
+`notebooks/Random_Month_Forecasting_Professor_Revision.ipynb`.
+It uses seed 42 and 8/2/2 disjoint months, retains the stronger controls and cost reporting,
+and explicitly preserves the nonchronological limitation. Generate it with
+`python scripts/build-random-month-notebook.py` (`--check` verifies the saved copy).
+It does not resolve the need for a forward evaluation. Its results and checkpoints use a separate
+output directory from the original run and the chronological follow-up.
+
 Open `notebooks/Chronological_Forecasting_Professor_Revision.ipynb` in a fresh GPU runtime and run
 all cells in order using the original 2025 TLC files. All twelve months remain represented, with
 their assignment ordered in time. It uses a separate Drive output directory to prevent random-month

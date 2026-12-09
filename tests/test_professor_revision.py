@@ -79,5 +79,39 @@ class ChronologicalProtocol(unittest.TestCase):
         self.assertEqual(scope['best_gnn'], 'Residual Graph (distance + OD)')
 
 
+class RandomMonthProtocol(unittest.TestCase):
+    def test_requested_random_month_assignment_and_safe_windows(self):
+        path = ROOT / 'notebooks/Random_Month_Forecasting_Professor_Revision.ipynb'
+        notebook = json.loads(path.read_text())
+        code = ''.join(notebook['cells'][18]['source'])
+        scope = {'np': np, 'pd': pd}
+        exec(code[code.index('SPLIT_SEED ='):code.index('# Separate output directory')], scope)
+        self.assertEqual(scope['month_groups'], {'train': [1, 3, 4, 6, 7, 8, 10, 12], 'val': [5, 11], 'test': [2, 9]})
+        idx = pd.date_range('2025-01-01', '2026-01-01', freq='h', inclusive='left')
+        scope.update(idx=idx, T=len(idx))
+        code = ''.join(notebook['cells'][36]['source'])
+        exec(code[code.index('hour_split ='):code.index('def combine_predictions')], scope)
+        self.assertEqual(len(scope['full_o']), 6468)
+        for split, key in [('train', 'train_o'), ('val', 'val_o'), ('test', 'test_o')]:
+            origins = scope[key]
+            self.assertTrue(np.all(idx[origins - 167].month == idx[origins + 24].month))
+            self.assertTrue(np.all(scope['split_for_index'](idx[origins + 24]) == split))
+        self.assertGreater(idx[scope['train_o']].max(), idx[scope['test_o']].min())
+        self.assertFalse(notebook['metadata']['professor_revision']['prospective_accuracy_established'])
+
+    def test_random_notebook_is_reproducible_output_free_and_compiles(self):
+        spec = importlib.util.spec_from_file_location('random_revision', ROOT / 'scripts/build-random-month-notebook.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.TARGET.read_text(), module.build())
+        for i, cell in enumerate(json.loads(module.TARGET.read_text())['cells']):
+            if cell['cell_type'] == 'code':
+                self.assertEqual(cell['outputs'], [])
+                code = '\n'.join(line[:len(line) - len(line.lstrip())] + 'pass'
+                                 if line.lstrip().startswith(('!', '%')) else line
+                                 for line in ''.join(cell['source']).splitlines())
+                compile(code, f'random_notebook_cell_{i}', 'exec')
+
+
 if __name__ == '__main__':
     unittest.main()
