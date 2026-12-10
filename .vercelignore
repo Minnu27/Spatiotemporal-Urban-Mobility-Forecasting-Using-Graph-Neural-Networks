@@ -4,7 +4,8 @@ node_modules
 .env*
 !.env.example
 ml
-scripts
+scripts/*
+!scripts/import-evaluation.ts
 tests
 docs
 *.ipynb

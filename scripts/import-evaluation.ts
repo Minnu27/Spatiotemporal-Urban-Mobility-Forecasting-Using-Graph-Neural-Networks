@@ -23,7 +23,6 @@ async function readBundle(path:string){
  return {run,bytes};
 }
 async function main(){
- await access(join(root,forwardNotebook));
  const args=process.argv.slice(2);
  if(args.length===1&&args[0]==='--check'){
   const state=JSON.parse(await readFile(statePath,'utf8')) as ForwardSnapshot;
@@ -40,6 +39,7 @@ async function main(){
   console.log(`Verified forward run ${run.runId}: ${run.models.length} models, ${run.metrics.length} metric rows.`);return;
  }
  if(args.length!==1||args[0].startsWith('--'))throw Error('Usage: npm run research:import -- /path/to/website-run.json');
+ await access(join(root,forwardNotebook));
  const input=resolve(args[0]),{run,bytes}=await readBundle(input);
  await mkdir(destination,{recursive:true});
  // Copy only the allowlisted research tables. Models, raw inputs and credentials stay outside GitHub.
