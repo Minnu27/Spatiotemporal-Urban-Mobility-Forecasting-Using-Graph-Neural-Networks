@@ -61,5 +61,26 @@
     "text": "The supplied notebook ResidualGraph architecture declares 168 hours of history, while the base GRU/GCN input window is 12 hours. It corrects a training hour-of-week seasonal profile using recent demand anomalies, daily and weekly anchors, OD/correlation graph mixing, zone/time/horizon embeddings, quantile-bucket weather embeddings and multihead feature-token attention. The notebook adapts ideas from DeepETA for hourly taxi pickup counts; it is not a reproduction of Uber serving or an ETA/fare model. Only saved held-out-month benchmark results are available.",
     "kind": "methodology",
     "url": "https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks/blob/6e7d170e12b65632adc04714d63c6e9b7dfc76b7/Spatiotemporal_Urban_Mobility_Forecasting_System_using_Graph_Neural_Networks_(GNNs).ipynb"
+  },
+  {
+    "id": "professor-feedback-nonchronological_partition",
+    "title": "Professor feedback: Acknowledge the major limitation of nonchronological partitioning for future-demand prediction.",
+    "kind": "research",
+    "url": "https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks/blob/main/data/professor-feedback-review.json",
+    "text": "Published random-month study (2025; February/September test months): We chose a nonchronological whole-month split to expose training to seasonal and holiday conditions from different parts of 2025. This motivation does not demonstrate that holidays are balanced across the splits. Training includes months later than the February and September test periods, so seasonal profiles and learned OD/correlation graphs can incorporate later-year patterns. Keeping forecast windows within their assigned months does not remove this temporal limitation. We interpret the reported results as retrospective generalization across held-out months within 2025. Future-demand errors may be optimistic; the magnitude and direction of this effect have not been measured. These results do not establish prospective forecasting accuracy. Evidence status: Acknowledged; future-date performance remains unvalidated."
+  },
+  {
+    "id": "professor-feedback-marginal_graph_gain_and_complexity",
+    "title": "Professor feedback: Emphasize the small gain over the graph-free seasonal residual model and the effect of model complexity.",
+    "kind": "research",
+    "url": "https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks/blob/main/data/professor-feedback-review.json",
+    "text": "Published random-month study (2025; February/September test months): The graph-free seasonal residual model is the strongest relevant control. Across the five reported horizons, the selected GNN lowers all-zone MAE by only 0.022–0.099 pickups per zone-hour, or approximately 0.61–2.91%. At 24 hours, its RMSE is higher: 11.185 versus 11.080. The selected GNN has 73,641 trainable parameters compared with 46,057 for the residual control, approximately 59.89% more, and their hidden widths differ (64 versus 48). The comparison therefore changes capacity as well as graph support, so the improvement cannot be attributed solely to the graph. These modest gains must be weighed against graph preparation, fitting time, memory and inference cost. Aggregate rounded scores do not establish statistical significance or computational superiority. Evidence status: Quantified from the complete published benchmark; graph-only effects and computational advantage are not established."
+  },
+  {
+    "id": "professor-feedback-evaluated_model_vs_deployed_estimate",
+    "title": "Professor feedback: Clearly distinguish the evaluated forecasting model from the deployed application and its current-date estimates.",
+    "kind": "research",
+    "url": "https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks/blob/main/data/professor-feedback-review.json",
+    "text": "Published random-month study (2025; February/September test months): The benchmark evaluates historical hourly pickup forecasts using observed TLC histories, with the documented gap/DST processing and scoring masks. The deployed application currently supplies a historical weekly pickup profile mapped to the current date, combined with recent weather; it has no current observed-pickup feed. This is a different input regime, and its current-date accuracy has not been established. Matching architecture names, input lengths and horizons do not prove that the benchmark and deployed ONNX artifact contain the same weights. Historical benchmark scores are therefore reported separately from application estimates. Trip-cost calculations are a separate fare/weather calculation and are not evidence of demand-model accuracy. Evidence status: Input regimes and evidence boundaries are explicit; current-date accuracy and benchmark-to-serving weight identity remain unverified."
   }
 ]
