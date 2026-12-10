@@ -1,0 +1,6 @@
+horizonHours,subset,selectedGnnMae,seasonalResidualMae,absoluteMaeReduction,relativeMaeReductionPercent,selectedGnnRmse,seasonalResidualRmse,gnnRmseLower,selectedGnnParameters,seasonalResidualParameters,selectedGnnHiddenWidth,seasonalResidualHiddenWidth,sourceCellIndex,sourceOutputIndex
+1,all,3.301,3.4,0.099,2.911765,9.824,10.182,True,73641,46057,64,48,44,23
+3,all,3.466,3.515,0.049,1.394026,10.409,10.633,True,73641,46057,64,48,44,23
+6,all,3.518,3.584,0.066,1.841518,10.687,10.862,True,73641,46057,64,48,44,23
+12,all,3.593,3.658,0.065,1.776927,11.089,11.278,True,73641,46057,64,48,44,23
+24,all,3.59,3.612,0.022,0.609081,11.185,11.08,False,73641,46057,64,48,44,23
