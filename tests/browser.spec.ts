@@ -1,21 +1,32 @@
 import research from '../data/research.json';
+import forwardSnapshot from '../data/forward-evaluation.json';
+import type {ForwardSnapshot} from '../lib/research-evaluation';
 import { test, expect } from '@playwright/test';
 import { installStaticBuild } from './static-build';
 const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 test.beforeEach(async({page})=>{
  if(process.env.TEST_STATIC_BUILD==='1')await installStaticBuild(page,new URL(baseUrl).origin);
 });
-test('two notebook views preserve the random benchmark and never fill pending forward results',async({page})=>{
+test('two notebook views preserve their own result status and metrics',async({page})=>{
  await page.goto(baseUrl);
  await page.getByRole('button',{name:'Research',exact:true}).click();
  const region=page.getByRole('region',{name:'Two notebook evaluations'});
  await expect(region).toContainText('does not guarantee holiday balance');
- await expect(region).toContainText('Awaiting trained results');
+ const evidence=forwardSnapshot as ForwardSnapshot;
+ await expect(region).toContainText(evidence.status==='pending'?'Awaiting trained results':'Completed result bundle imported');
  const tabs=region.getByRole('group',{name:'Notebook evaluation'});
  await tabs.getByRole('button',{name:'Forward companion',exact:true}).click();
- await expect(region.getByRole('heading',{name:'Forward results are awaiting import'})).toBeVisible();
- await expect(region.getByRole('link',{name:'Open companion in Colab'})).toHaveAttribute('href',/Forward_Holiday_Validation\.ipynb$/);
- await expect(region).not.toContainText('3.301');
+ if(evidence.status==='pending'){
+  await expect(region.getByRole('heading',{name:'Forward results are awaiting import'})).toBeVisible();
+  await expect(region.getByRole('link',{name:'Open companion in Colab'})).toHaveAttribute('href',/Forward_Holiday_Validation\.ipynb$/);
+  await expect(region).not.toContainText('3.301');
+ }else{
+  await expect(region).toContainText(evidence.run.runId);
+  await region.getByLabel('Forward horizon',{exact:true}).selectOption('24');
+  await region.getByLabel('Forward subset',{exact:true}).selectOption('holiday');
+  const expected=evidence.run.metrics.find(r=>r.model===evidence.run.selectedGnn&&r.split==='test'&&r.subset==='holiday'&&r.horizon===24)!;
+  await expect(region.getByRole('table',{name:/Forward test errors/}).getByRole('row').filter({hasText:evidence.run.selectedGnn})).toContainText(expected.mae.toFixed(3));
+ }
  await tabs.getByRole('button',{name:'Random months · published',exact:true}).click();
  await expect(region.getByRole('heading',{name:'Published random-month evidence'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Model comparison',exact:true})).toBeVisible();
@@ -36,7 +47,7 @@ test('professor feedback remains visible across the overview, model metrics and 
  await page.getByRole('button',{name:'Research',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Major limitation for future-demand prediction'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Two notebook evaluations'})).toBeVisible();
- await expect(page.getByText('Awaiting trained results',{exact:true})).toBeVisible();
+ await expect(page.getByText(forwardSnapshot.status==='pending'?'Awaiting trained results':'Completed result bundle imported',{exact:true})).toBeVisible();
  const comparison=page.getByRole('region',{name:'How much does the graph add over a seasonal residual model?'});
  await expect(comparison).toContainText('73,641');await expect(comparison).toContainText('46,057');
  await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();
