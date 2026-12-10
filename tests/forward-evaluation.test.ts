@@ -33,7 +33,7 @@ test('forward import requires complete models, validation selection and consiste
 });
 
 test('pending and imported views keep notebook scores and application accuracy distinct',()=>{
- const pending=renderToStaticMarkup(createElement(NotebookEvaluations,{initialView:'forward'}));
+ const pending=renderToStaticMarkup(createElement(NotebookEvaluations,{initialView:'forward',evidence:{status:'pending',run:null,source:null}}));
  assert.match(pending,/Forward results are awaiting import/);assert.ok(!pending.includes('3.301'));
  const run=forwardFixture();
  const html=renderToStaticMarkup(createElement(NotebookEvaluations,{initialView:'forward',evidence:{status:'imported',run,source:{path:'fixture',sha256:'a'.repeat(64),importedAt:run.completedAt}}}));
@@ -41,7 +41,7 @@ test('pending and imported views keep notebook scores and application accuracy d
   assert.ok(html.includes(text),text);
  }
  assert.ok(!html.includes('3.301'));
- const docs=companionDocuments();assert.equal(docs.length,1);assert.match(docs[0].text,/No forward accuracy/);assert.match(docs[0].text,/Holiday balance is not guaranteed/);
+ const docs=companionDocuments({status:'pending',run:null,source:null});assert.equal(docs.length,1);assert.match(docs[0].text,/No forward accuracy/);assert.match(docs[0].text,/Holiday balance is not guaranteed/);
 });
 
 test('CLI verifies attachment hashes, preserves original results and weights, and detects stale imports',()=>{

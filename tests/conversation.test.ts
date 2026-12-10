@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {POST} from '../app/api/chat/route';
 import {answerFromEvidence} from '../lib/answer';
+import {companionDocuments} from '../lib/evaluation-documents';
 import {generateCompletion,ProviderError} from '../lib/provider';
 import {contextualQuery,needsLiveAlerts,corpus,retrieve} from '../lib/rag';
 import {recentHistory,streamLines,type ChatEvent} from '../lib/chat-protocol';
@@ -80,6 +81,21 @@ test('provider streams exclude internal reasoning and reject truncated answers',
 test('general knowledge is labeled and never gets fabricated evidence links',async context=>{
  const restore=environment();context.mock.method(globalThis,'fetch',async()=>Response.json({choices:[{message:{content:'GENERAL\r\nFour.'},finish_reason:'stop'}]}));
  try{const reply=await answerFromEvidence('What is 2 + 2?', [{id:'irrelevant',title:'Irrelevant',text:'Not arithmetic',url:'https://example.com',kind:'research'}]);assert.equal(reply.mode,'general');assert.equal(reply.answer,'Four.');assert.match(reply.notice!,/not verified/);}finally{restore();}
+});
+test('two-notebook questions send exact split ownership and pending results to generation',async context=>{
+ const restore=environment();
+ context.mock.method(globalThis,'fetch',async(_input:RequestInfo|URL,init?:RequestInit)=>{
+  const messages=JSON.parse(String(init?.body)).messages;
+  const evidence=JSON.parse(messages[1].content).CURRENT_EVIDENCE;
+  const protocols=JSON.parse(evidence.find((d:{id:string})=>d.id==='two-notebook-protocols').text).experiments;
+  assert.deepEqual(protocols.find((p:{id:string})=>p.id==='published-random-month').splitMonths.test,[2,9]);
+  assert.deepEqual(protocols.find((p:{id:string})=>p.id==='published-random-month').splitMonths.val,[5,11]);
+  const forward=protocols.find((p:{id:string})=>p.id==='forward-companion');
+  assert.deepEqual(forward.splitMonths.train,[1,2,3,4,5,6,7,8]);assert.deepEqual(forward.splitMonths.test,[11,12]);
+  assert.equal(forward.status,'pending');assert.match(forward.result,/No forward accuracy/);
+  return Response.json({choices:[{message:{content:'SOURCED\nThe published random-month study tests February and September. The separate forward companion tests November and December; its results are pending [1].'},finish_reason:'stop'}]});
+ });
+ try{const doc=companionDocuments({status:'pending',run:null,source:null})[0];const answer=await answerFromEvidence('Compare both notebooks',[doc]);assert.equal(answer.mode,'qwen');}finally{restore();}
 });
 test('stopping a response aborts the provider and does not commit a fallback answer',async context=>{
  const restore=environment(),stop=new AbortController();let aborted=false;

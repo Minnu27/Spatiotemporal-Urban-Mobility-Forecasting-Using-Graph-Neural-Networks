@@ -47,6 +47,13 @@ jobs:
       - run: npx playwright test --reporter=line
         env:
           TEST_STATIC_BUILD: '1'
+      - name: Exercise an imported result bundle in the disposable CI checkout
+        run: node --import tsx tests/prepare-forward-fixture.ts
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright test --reporter=line
+        env:
+          TEST_STATIC_BUILD: '1'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

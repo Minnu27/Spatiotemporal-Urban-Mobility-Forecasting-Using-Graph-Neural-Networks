@@ -28,6 +28,8 @@ The final cell downloads `forward-website-results.zip`, containing:
 
 Only the small research evidence package belongs in this import. Keep model checkpoints, parquet data, complete predictions and the executed notebook in Drive for reproducibility. No token or password is needed to export the bundle, and the notebook does not push to GitHub automatically.
 
+Keep the checked-in companion as a source template; do not overwrite it with an executed notebook. CI regenerates that template to check its embedded helpers. Link your retained executed copy in the results PR instead.
+
 ## 2. Import the completed bundle into your repository
 
 Unzip the downloaded package. Keep all files together; the importer verifies their hashes. In a terminal:
