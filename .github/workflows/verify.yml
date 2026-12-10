@@ -9,6 +9,19 @@ permissions:
   contents: read
 
 jobs:
+  companion-notebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scipy>=1.12,<2'
+      - run: pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - run: python scripts/create-forward-notebook.py
+      - run: git diff --exit-code -- notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb
+      - run: python -m unittest discover -s ml/tests -p 'test_*notebook*.py' -v
   dashboard:
     runs-on: ubuntu-latest
     timeout-minutes: 15

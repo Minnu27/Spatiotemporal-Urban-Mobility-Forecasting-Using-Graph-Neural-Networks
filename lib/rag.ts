@@ -1,5 +1,6 @@
 import knowledge from '@/data/knowledge.json';
 import research from '@/data/research.json';
+import {companionDocuments} from './evaluation-documents';
 import type { AlertResult, Document } from './types';
 const synonyms:Record<string,string>={cab:'taxi',cabs:'taxi',prices:'fare',price:'fare',pricing:'fare',fares:'fare',cost:'fare',costs:'fare',models:'model',predictions:'forecast',prediction:'forecast',predict:'forecast',forecasts:'forecast',forecasting:'forecast',horizons:'horizon',inputs:'input',observed:'observation',observations:'observation',hours:'hour',closures:'closure',closing:'closure',closed:'closure',trains:'train',subways:'subway',results:'result'};
 export const tokens=(s:string): string[] =>(s.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(t=>synonyms[t] ?? t);
@@ -39,7 +40,7 @@ export function corpus(alerts: AlertResult): Document[] {
       results:research.results.rows.filter(row=>row.model===model&&row.subset===subset).map(({horizon,mae,rmse,wmape})=>({horizon,mae,rmse,wmape})),
       qualification:'Historical seeded-month benchmark. WMAPE is a ratio. Not current observed demand or prospective deployment accuracy.'})
   })));
-  return [...knowledge,...liveSummary, {id:'research-status',title:'New notebook research run and selection status',text:JSON.stringify({status:research.status,dataset:research.dataset,
+  return [...knowledge,...companionDocuments(),...liveSummary, {id:'research-status',title:'New notebook research run and selection status',text:JSON.stringify({status:research.status,dataset:research.dataset,
     inputHours:research.experiment.inputHours,selectedModelInputHours:research.experiment.selectedModelInputHours,evaluationHorizons:research.experiment.evaluationHorizons,
     splitMethod:research.experiment.splitMethod,splitSeed:research.experiment.splitSeed,splits:research.experiment.splits,
     selectedGnn:research.results.selectedGnn,selectedBaseline:research.results.selectedBaseline,winnerByHorizon:research.results.winnerByHorizon,
