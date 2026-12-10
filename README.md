@@ -26,7 +26,7 @@ In **Research**, choose a benchmark model to follow its error across all five fo
 Requires Node 24. Full activation and Windows instructions: [docs/SETUP.md](docs/SETUP.md).
 
 ```bash
-npm ci
+ONNXRUNTIME_NODE_INSTALL=skip npm ci
 cp .env.example .env.local
 npm run dev
 ```
