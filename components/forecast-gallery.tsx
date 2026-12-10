@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight, Layers3 } from 'lucide-react';
 import research from '@/data/research.json';
+import {errorReduction} from '@/lib/forecast-evidence';
 
 export default function ForecastGallery({ openResearch }: { openResearch: () => void }) {
   const [model, setModel] = useState(research.results.selectedGnn);
@@ -12,12 +13,14 @@ export default function ForecastGallery({ openResearch }: { openResearch: () => 
     .sort((left, right) => left.horizon - right.horizon);
   const peak = Math.max(...results.map(row => row.mae));
   const selected = results.find(row => row.horizon === horizon)!;
+  const reference=research.results.rows.find(row=>row.model===research.graphContribution.control&&row.subset==='all'&&row.horizon===horizon)!;
+  const reduction=errorReduction(selected.mae,reference.mae);
 
   return <section className="forecast-gallery" aria-labelledby="gallery-heading">
     <div className="gallery-intro">
       <Layers3 size={27} aria-hidden="true"/>
       <h2 id="gallery-heading">Forecast horizons</h2>
-      <p>Explore how model error changes from the next hour to the next day. Each tower shows mean absolute error across NYC taxi zones in the held-out 2025 benchmark.</p>
+      <p>Saved historical error across NYC taxi zones at 1–24 hours. Randomly assigned 2025 months include training dates later than test dates; these scores do not establish future-demand accuracy.</p>
       <label>Compare a model
         <select value={model} onChange={event => setModel(event.target.value)}>
           {research.experiment.models.map(name => <option key={name}>{name}</option>)}
@@ -27,6 +30,7 @@ export default function ForecastGallery({ openResearch }: { openResearch: () => 
     </div>
     <div className="gallery-display">
       <div className="gallery-reading" aria-live="polite"><span>+{horizon}h forecast error</span><strong>{selected.mae.toFixed(3)}</strong><small>pickups per zone-hour</small></div>
+      <p className="gallery-comparison" aria-live="polite">Seasonal residual MAE: {reference.mae.toFixed(3)}. {reduction===null?'Relative change unavailable.':`This model has ${Math.abs(reduction).toFixed(2)}% ${reduction>=0?'lower':'higher'} MAE at +${horizon}h.`} Model capacity also differs between the published graph and residual control.</p>
       <div className="gallery-plot" role="group" aria-label="Inspect forecast horizon">
         {results.map(row => <button key={row.horizon} aria-pressed={row.horizon === horizon}
           aria-label={`Inspect +${row.horizon}h, MAE ${row.mae.toFixed(3)}`}

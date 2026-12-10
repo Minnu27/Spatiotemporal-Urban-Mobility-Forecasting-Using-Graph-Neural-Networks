@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, ArrowUpDown, Clock3, Compass, GitBranch, MapPin, MessageSquare, Route, ShieldCheck } from 'lucide-react';
 import ForecastGallery from './forecast-gallery';
+import ForecastStatus from './forecast-status';
 import CityScene from './city-scene';
 import TaxiZoneOptions, { type TripSelection } from './taxi-zone-options';
 
@@ -54,6 +55,7 @@ export default function OverviewHome({ selected, onSelect, onPlan, onNavigate, o
       <button onClick={onAsk}><span className="shortcut-icon"><MessageSquare size={21}/></span><span><b>Ask UrbanFlow</b><small>Your mobility questions, answered</small></span><ArrowUpRight size={17}/></button>
       <button onClick={()=>onNavigate('Research')}><span className="shortcut-icon"><GitBranch size={21}/></span><span><b>Explore the evidence</b><small>18 models. Five forecast horizons.</small></span><ArrowUpRight size={17}/></button>
     </div>
+    <ForecastStatus/>
     <ForecastGallery openResearch={()=>onNavigate('Research')}/>
   </>;
 }

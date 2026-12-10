@@ -5,6 +5,43 @@ const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 test.beforeEach(async({page})=>{
  if(process.env.TEST_STATIC_BUILD==='1')await installStaticBuild(page,new URL(baseUrl).origin);
 });
+test('professor feedback remains visible across the overview, model metrics and enhanced-run status',async({page})=>{
+ await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
+ await page.route('**/api/forecast',route=>route.fulfill({json:{mode:'estimate',model:'Website model',issuedAt:'2026-12-09T23:00:00Z',rows:[],historySource:'Historical weekly profile',message:'No current observed pickups.'}}));
+ const failures:string[]=[];page.on('pageerror',error=>failures.push(error.message));
+ await page.goto(baseUrl);
+ const status=page.getByRole('region',{name:'What the website is estimating'});
+ await expect(status).toContainText('Current-date demand estimate');await expect(status).toContainText('No current observed pickups');
+ const gallery=page.getByRole('region',{name:'Forecast horizons'});
+ await expect(gallery.locator('.gallery-comparison')).toContainText('2.91% lower');
+ await gallery.getByRole('button',{name:'Inspect +24h, MAE 3.590'}).click();
+ await expect(gallery.locator('.gallery-comparison')).toContainText('0.61% lower');
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Major limitation for future-demand prediction'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Which training results are published?'})).toBeVisible();
+ await expect(page.getByText('New results not imported',{exact:true})).toBeVisible();
+ const comparison=page.getByRole('region',{name:'How much does the graph add over a seasonal residual model?'});
+ await expect(comparison).toContainText('73,641');await expect(comparison).toContainText('46,057');
+ await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();
+ await page.getByLabel('Error metric',{exact:true}).selectOption('rmse');
+ await expect(page.locator('.control-comparison')).toContainText('higher');
+ await page.getByLabel('Evaluation subset',{exact:true}).selectOption('events');
+ await expect(page.locator('.control-comparison')).toContainText('Seasonal residual RMSE');
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ expect(failures).toEqual([]);
+});
+
+test('unavailable demand status can be retried without hiding the historical accuracy qualification',async({page})=>{
+ await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
+ let attempts=0;
+ await page.route('**/api/forecast',route=>++attempts===1?route.fulfill({status:503,json:{error:'Fixture failure'}}):route.fulfill({json:{mode:'historical',model:'Replay fixture',issuedAt:'2025-02-07T23:00:00-05:00',rows:[],historySource:'Historical observations',message:'Replay fixture'}}));
+ await page.goto(baseUrl);
+ const status=page.getByRole('region',{name:'What the website is estimating'});
+ await expect(status).toContainText('Demand status could not be checked');
+ await status.getByRole('button',{name:'Retry demand status'}).click();
+ await expect(status).toContainText('Historical demand replay');await expect(status).toContainText('not a current-date forecast');
+});
 test('departure choices appear in Trip costs and refresh the selected route, price and weather', async ({page}) => {
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
  const requests:number[]=[];

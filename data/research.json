@@ -185,6 +185,135 @@
       "outputIndex": 1
     }
   ],
+  "graphContribution": {
+    "control": "Seasonal residual (no graph)",
+    "subset": "all",
+    "rows": [
+      {
+        "horizon": 1,
+        "gnnMae": 3.301,
+        "controlMae": 3.4,
+        "absoluteMaeReduction": 0.099,
+        "relativeMaeReductionPercent": 2.911765,
+        "gnnRmse": 9.824,
+        "controlRmse": 10.182
+      },
+      {
+        "horizon": 3,
+        "gnnMae": 3.466,
+        "controlMae": 3.515,
+        "absoluteMaeReduction": 0.049,
+        "relativeMaeReductionPercent": 1.394026,
+        "gnnRmse": 10.409,
+        "controlRmse": 10.633
+      },
+      {
+        "horizon": 6,
+        "gnnMae": 3.518,
+        "controlMae": 3.584,
+        "absoluteMaeReduction": 0.066,
+        "relativeMaeReductionPercent": 1.841518,
+        "gnnRmse": 10.687,
+        "controlRmse": 10.862
+      },
+      {
+        "horizon": 12,
+        "gnnMae": 3.593,
+        "controlMae": 3.658,
+        "absoluteMaeReduction": 0.065,
+        "relativeMaeReductionPercent": 1.776927,
+        "gnnRmse": 11.089,
+        "controlRmse": 11.278
+      },
+      {
+        "horizon": 24,
+        "gnnMae": 3.59,
+        "controlMae": 3.612,
+        "absoluteMaeReduction": 0.022,
+        "relativeMaeReductionPercent": 0.609081,
+        "gnnRmse": 11.185,
+        "controlRmse": 11.08
+      }
+    ],
+    "sourcePrecisionDecimals": 3,
+    "selectedHiddenWidth": 64,
+    "controlHiddenWidth": 48,
+    "selectedParameters": 73641,
+    "controlParameters": 46057,
+    "parameterIncreasePercent": 59.891005,
+    "savedParameterCounts": [
+      {
+        "model": "GRU (no graph)",
+        "parameters": 53512,
+        "cellIndex": 42,
+        "outputIndex": 0
+      },
+      {
+        "model": "GCN-GRU (contiguity graph)",
+        "parameters": 86728,
+        "cellIndex": 44,
+        "outputIndex": 0
+      },
+      {
+        "model": "GCN-GRU (distance graph)",
+        "parameters": 86728,
+        "cellIndex": 44,
+        "outputIndex": 2
+      },
+      {
+        "model": "GCN-GRU (OD flow graph)",
+        "parameters": 86728,
+        "cellIndex": 44,
+        "outputIndex": 4
+      },
+      {
+        "model": "GCN-GRU (correlation graph)",
+        "parameters": 86728,
+        "cellIndex": 44,
+        "outputIndex": 6
+      },
+      {
+        "model": "GCN-GRU (random (control) graph)",
+        "parameters": 86728,
+        "cellIndex": 44,
+        "outputIndex": 8
+      },
+      {
+        "model": "Graph WaveNet (adaptive only)",
+        "parameters": 142100,
+        "cellIndex": 44,
+        "outputIndex": 10
+      },
+      {
+        "model": "Graph WaveNet (distance + adaptive)",
+        "parameters": 158484,
+        "cellIndex": 44,
+        "outputIndex": 12
+      },
+      {
+        "model": "Seasonal residual (no graph)",
+        "parameters": 46057,
+        "cellIndex": 44,
+        "outputIndex": 14
+      },
+      {
+        "model": "Residual Graph (distance + OD)",
+        "parameters": 50665,
+        "cellIndex": 44,
+        "outputIndex": 16
+      },
+      {
+        "model": "Residual Graph (OD + correlation)",
+        "parameters": 73641,
+        "cellIndex": 44,
+        "outputIndex": 18
+      }
+    ],
+    "causalGraphEffectEstablished": false,
+    "efficiencyRerunStatus": "not_imported",
+    "followupNotebook": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb",
+    "interpretation": "MAE reductions are modest and derived from rounded saved scores. The selected graph model uses hidden width 64; the graph-free residual control uses 48. This comparison changes capacity as well as graph support. At 24h the selected GNN has higher RMSE than the graph-free residual control. No current-date accuracy or statistical significance follows from these aggregate differences."
+  },
   "results": {
     "rows": [
       {
@@ -3496,11 +3625,35 @@
     "benchmarkWeightsCryptographicallyLinked": false,
     "message": "The selected notebook model and deployed export share the reported architecture, 168-hour input and five horizons. The uploaded notebook contains no weight-file hash linking its benchmark scores to the currently deployed ONNX bytes. Current-date estimates still lack observed current pickups."
   },
+  "followup": {
+    "status": "results_not_imported",
+    "path": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb",
+    "sha256": "3ddb33416e6e0c1f7e8bc0d55c151d40e6257d8b3f61301ba55d7f04192538b5",
+    "modelOutputCells": 0,
+    "horizons": [
+      1,
+      3,
+      6
+    ],
+    "baseInputHours": 12,
+    "residualInputHours": 168,
+    "modelCount": 18,
+    "splitMethod": "seeded_whole_month",
+    "trainingMonths": 9,
+    "validationMonths": 1,
+    "testMonths": 2,
+    "splitSeed": 42,
+    "maximumEpochs": 100,
+    "residualHiddenWidth": 64,
+    "message": "The enhanced notebook code is available, but its executed results, cost measurements and trained artifacts have not been imported into this website. Its 1/3/6h protocol differs from the published five-horizon benchmark. Existing benchmark scores and ONNX weights are retained."
+  },
   "limitations": [
     "Saved output snapshot supplied by the project owner; no independent retraining or raw-data recount was performed.",
-    "Training months include dates later than the held-out months. This tests held-out-month generalization within 2025, not forward-only deployment performance.",
+    "Nonchronological partitioning is a major forecasting limitation: training includes dates later than validation/test, so learned seasonal profiles and OD/correlation graphs can encode later-year patterns. This can yield optimistic future-demand estimates; the size and direction of the bias are not measured. Month-contained windows do not resolve this.",
     "The selected GNN is not the lowest-MAE test model at every horizon or subset; distance + OD is lower at 12/24 hours, and event/holiday errors need separate review.",
     "The notebook imputes suspected zero-count gaps using training profiles and excludes gap/DST target cells; metrics reflect those masks.",
+    "The selected graph model reduces saved all-zone MAE by only about 0.6–2.9% versus the seasonal residual control, with different hidden widths (64 versus 48); the gain cannot be attributed solely to graph structure. Additional graph construction, training and serving costs must be weighed against it.",
+    "Current-date profile-based estimates use a different input regime from the evaluated observed-history model. Their accuracy has not been established, and benchmark weights are not cryptographically linked to the deployed ONNX artifact.",
     "All cell execution counters are cleared although outputs remain. Full-precision result CSVs, checkpoints and repeated-seed results are not attached.",
     "The paper display repeats the seasonal residual row. Its duplicate values were cross-checked against the complete benchmark table."
   ],

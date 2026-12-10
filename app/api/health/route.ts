@@ -8,5 +8,5 @@ export async function GET(){const forecast=await getForecast();const workspace=s
   privateWorkspaceConfigured:workspace,archiveConfigured:admin,maintenanceConfigured:admin&&!!process.env.MAINTENANCE_TOKEN,
   sharedRateLimitConfigured:(!!process.env.UPSTASH_REDIS_REST_URL&&!!process.env.UPSTASH_REDIS_REST_TOKEN)||(admin&&(process.env.RATE_LIMIT_SALT?.length??0)>=32),
   modelConfigured:forecast.mode!=='unavailable',forecastMode:forecast.mode,forecastOrigin:forecast.issuedAt,forecastMessage:forecast.message,
-  observedCurrentPickups:forecast.mode==='live',routingConfigured:!!routingProvider(),citizenConfigured:!!process.env.CITIZEN_FEED_URL},
+  observedCurrentPickups:forecast.mode==='live',forecastEvidence:forecast.evidence,routingConfigured:!!routingProvider(),citizenConfigured:!!process.env.CITIZEN_FEED_URL},
   {headers:{'Cache-Control':'no-store'}});}
