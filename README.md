@@ -2,7 +2,9 @@
 
 A Next.js dashboard for NYC taxi-demand research, official subway arrivals/service alerts, construction permits, transparent taxi-fare estimation, and a Qwen RAG assistant. Vercel hosts the web frontend and API routes; the bundled Colab model runs current-date demand estimates through ONNX Runtime using a historical reference profile and recent weather. No observed current pickups are connected. A separate trusted service can supply observed live forecasts.
 
-**Research status:** the newly supplied Colab notebook includes saved five-horizon results using seeded held-out months of 2025. Residual Graph (OD + correlation) is the notebook’s validation-selected GNN. Its reported all-zone MAE is lower than spatial LightGBM and GRU at all five horizons, while distance + OD leads the 12/24-hour test MAE. These are saved outputs, not an independent rerun or current-demand accuracy. See [the research provenance](docs/RESEARCH.md).
+**Research status:** the published benchmark contains saved five-horizon results using random held-out months of 2025. Training includes dates later than test dates, a major limitation for future-demand prediction. The selected GNN improves all-zone MAE by only 0.6–2.9% over the seasonal residual control, with 73,641 versus 46,057 parameters and different hidden widths. These results do not establish computational superiority or current-date accuracy. See [the research provenance](docs/RESEARCH.md).
+
+The [enhanced Colab notebook](notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb) retains all 18 models, adds equal-width residual controls and cost measurements, and uses a different 9/1/2 random-month split at 1/3/6 hours. Its executed results and artifacts have not been imported into this website. The existing five-horizon scores and serving weights remain in use. Open it in Colab, run every cell in order, and retain the result tables, split manifest, graphs, preprocessing and checkpoints together before updating published results.
 
 ## Find your way through the project
 

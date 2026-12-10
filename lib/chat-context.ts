@@ -26,7 +26,7 @@ export async function chatContext(question:string,history:{role:string;body:stri
    const forecast=await getForecast(),row=forecast.rows.find(row=>row.zoneId===demand!.zoneId&&row.horizon===demand!.horizon);
    structured.push({id:'demand-context',title:'Current structured demand context',kind:'forecast',url:'/api/forecast',
     text:JSON.stringify({zone:zones.find(zone=>zone.id===demand!.zoneId)?.name,horizon:demand!.horizon,mode:forecast.mode,origin:forecast.issuedAt,
-     target:new Date(Date.parse(forecast.issuedAt)+demand!.horizon*3600000).toISOString(),pickups:row?.value??null,source:forecast.historySource,message:forecast.message})});
+     target:new Date(Date.parse(forecast.issuedAt)+demand!.horizon*3600000).toISOString(),pickups:row?.value??null,source:forecast.historySource,message:forecast.message,evidence:forecast.evidence})});
   })():Promise.resolve(),
  ] as const;
  const [alerts]=await Promise.all(tasks);

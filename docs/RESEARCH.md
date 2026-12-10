@@ -1,4 +1,4 @@
-# New notebook benchmark and source provenance
+# Published benchmark and source provenance
 
 The supplied `Spatiotemporal_Urban_Mobility_Forcasting_GNNs (1).ipynb` contains saved results at 1, 3, 6, 12 and 24 hours. Its 52 cells include 39 code cells and 37 cells with saved outputs. Execution counters are cleared; saved outputs remain. No independent retraining was performed.
 
@@ -35,7 +35,19 @@ The notebook summary selects **Residual Graph (OD + correlation)** by mean valid
 
 For +1h, saved analysis reports 152 of 156 active zones improving over GRU, median change −7.2%. Staten Island is worse than GRU, and event/holiday errors are higher than spatial LightGBM. These breakdowns are labeled +1h and do not silently follow the main horizon selector. Use the event-subset control to inspect the other event horizons.
 
-Graph output reports: contiguity 672 edges / 0 isolated; distance 1,254 / 0; OD 2,320 / 3; correlation 2,421 / 3. These are the new run's saved graph diagnostics. Earlier OD/correlation counts remain only in the old archive.
+Graph output reports: contiguity 672 edges / 0 isolated; distance 1,254 / 0; OD 2,320 / 3; correlation 2,421 / 3. These are the published benchmark's saved graph diagnostics. Earlier OD/correlation counts remain only in the old archive.
+
+## Professor feedback and the enhanced notebook
+
+Nonchronological partitioning is a major limitation for forecasting. Seasonal profiles and OD/correlation graphs are fitted using the assigned training months, which include dates later than validation/test. Month-contained windows prevent a window crossing split boundaries, but cannot establish prospective accuracy. Future-demand errors may be optimistic; the magnitude and direction of that bias were not measured. A forward evaluation needs earlier training dates followed by later validation and untouched test periods.
+
+The nearest no-graph control is the seasonal residual model. The selected GNN reduces its all-zone MAE by 2.91%, 1.39%, 1.84%, 1.78% and 0.61% at 1/3/6/12/24 hours. At 24 hours its RMSE is worse (11.185 versus 11.080). Saved training logs show 73,641 trainable parameters for the selected GNN and 46,057 for the control, about 59.89% more. Hidden widths also differ (64 versus 48), so this is not a controlled estimate of the graph's contribution. Graph preparation, memory, training cost and serving latency matter alongside accuracy. No computational advantage is claimed without matched measurements. The downloadable `public/research/graph-contribution.csv` is derived from the same saved metric rows and logged parameter counts.
+
+`notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb` is a separate training template, preserving all 18 models with equal-width residual controls, train-only graph checks, validation-based stopping and CPU latency measurements. It uses 9/1/2 random months at 1/3/6 hours; the published benchmark uses 8/2/2 months at 1/3/6/12/24 hours. Random splitting still has the forecasting limitation above. Equal width does not imply identical parameter count.
+
+The user reported completing training, but the corresponding executed tables, checkpoints and artifacts could not be identified in the repository during this update. The checked-in enhanced template has no saved model outputs. Its website status is therefore **results not imported**, rather than a claim about whether training happened elsewhere. Do not attach the original five-horizon scores to this different run. Import a clearly identified result set with its split, masks, graph/node order, preprocessing, selected checkpoint and artifact hashes; verify export parity before changing serving weights. The extraction check intentionally fails if model outputs are added without updating this status and provenance.
+
+Overview, Research, Trip costs, the forecast API, health response and assistant context distinguish historical replay, profile-based current-date estimates and external service-declared observed inputs. The API adds its own evidence labels so an external response cannot assert verified benchmark weights or established current accuracy. Existing forecast weights, service credentials and database schema are unchanged.
 
 ## Residual-model design
 

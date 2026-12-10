@@ -149,6 +149,24 @@ def build_report(verify_archive=False):
     baseline = re.search(r'Best baseline \(selected on validation\): (.+)', summary).group(1).strip()
     total = int(re.search(r'Data: ([\d,]+) cleaned pickups', summary).group(1).replace(',', ''))
     assert selected == 'Residual Graph (OD + correlation)'
+    parameter_counts = []
+    for cell_index in (42, 44):
+        for output_index, output in enumerate(cells[cell_index].get('outputs', [])):
+            for name, count in re.findall(r'^Training (.+) \(([\d,]+) parameters\)$', ''.join(output.get('text', [])), re.MULTILINE):
+                parameter_counts.append({'model':name,'parameters':int(count.replace(',','')),
+                                         'cellIndex':cell_index,'outputIndex':output_index})
+    parameter_map = {row['model']:row['parameters'] for row in parameter_counts}
+    assert parameter_map[selected] == 73641 and parameter_map['Seasonal residual (no graph)'] == 46057
+    # Derive effect sizes from the same saved cells; never manufacture new backtest scores.
+    control = 'Seasonal residual (no graph)'
+    marginal = []
+    for h in HORIZONS:
+        graph = next(r for r in metrics if r['model'] == selected and r['subset'] == 'all' and r['horizon'] == h)
+        reference = next(r for r in metrics if r['model'] == control and r['subset'] == 'all' and r['horizon'] == h)
+        marginal.append({'horizon': h, 'gnnMae': graph['mae'], 'controlMae': reference['mae'],
+                         'absoluteMaeReduction': round(reference['mae'] - graph['mae'], 6),
+                         'relativeMaeReductionPercent': round(100 * (1 - graph['mae'] / reference['mae']), 6),
+                         'gnnRmse': graph['rmse'], 'controlRmse': reference['rmse']})
     assert re.search(r'history_hours\s*=\s*MIN_HISTORY', source(cells[44]))
     validation = {}
     for cell_index, output in [(41, 1), (42, 3), (44, 29)]:
@@ -165,6 +183,14 @@ def build_report(verify_archive=False):
     borough = [{'borough':r[0], 'selected':number(r[1]), 'gru':number(r[2]), 'spatialLightgbm':number(r[3]), 'changeVsGruPercent':float(r[4])} for r in borough_rows]
     conditions = [{'condition':r[0], 'selected':number(r[1]), 'gru':number(r[2]), 'spatialLightgbm':number(r[3])} for r in condition_rows]
     metadata = json.loads((ROOT / 'model/metadata.json').read_text())
+    followup_path = 'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb'
+    followup_bytes = (ROOT / followup_path).read_bytes()
+    followup_cells = json.loads(followup_bytes)['cells']
+    followup_config = assignments(source(followup_cells[36]))
+    # This is a training template, not a source of replacement accuracy scores.
+    assert followup_config['EVAL_H'] == [1, 3, 6]
+    assert not any(cell.get('outputs') for cell in followup_cells[32:])
+    assert 'shuffled_months[:9]' in source(followup_cells[18])
     commit = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', manifest['notebookPath']], cwd=ROOT, text=True).strip()
     return {
         'status':'saved_notebook_benchmark', 'independentlyReproduced':False,
@@ -172,10 +198,25 @@ def build_report(verify_archive=False):
         'dataset':{'year':2025,'period':'January–December 2025','expectedLocalClockHours':8760,'geographicZones':263,'reportedCleanedMatrixTotal':total,'activeZones':156,'source':'Original NYC TLC yellow taxi monthly parquet files','countsVerifiedInThisRun':False,'qualification':'Saved cleaned-matrix total includes the notebook’s gap/DST processing; not a fresh recount of raw trip records.'},
         'experiment':{'inputHours':config['T_IN'],'selectedModelInputHours':config['MIN_HISTORY'],'maximumHorizon':config['H'],'evaluationHorizons':HORIZONS,'minimumHistoryHours':config['MIN_HISTORY'],'splitMethod':'seeded_whole_month','splitSeed':42,'splits':splits,'contextFeatures':features,'metrics':['MAE','RMSE','WMAPE'],'subsets':['All valid zone-hours','Active zones (training mean ≥ 1 pickup/hour)','Flagged event cells'],'selection':'Notebook reports the GNN selected by lowest mean validation MAE across all five horizons, excluding random-control GCN and bracket-tagged variants. Test-set leaders are reported separately.','seeds':[42],'ablations':[],'robustnessMessage':'The supplied saved outputs do not contain a multi-seed robustness or context-ablation result table.','models':sorted({r['model'] for r in metrics}),'monthBoundaryRule':'All 168 history hours and 24 target hours remain within a single assigned calendar month.'},
         'graphs':graphs,
+        'graphContribution':{'control':control,'subset':'all','rows':marginal,
+                             'sourcePrecisionDecimals':3,'selectedHiddenWidth':64,'controlHiddenWidth':48,
+                             'selectedParameters':parameter_map[selected],'controlParameters':parameter_map[control],
+                             'parameterIncreasePercent':round(100*(parameter_map[selected]/parameter_map[control]-1),6),
+                             'savedParameterCounts':parameter_counts,
+                             'causalGraphEffectEstablished':False,'efficiencyRerunStatus':'not_imported',
+                             'followupNotebook':followup_path,
+                             'interpretation':'MAE reductions are modest and derived from rounded saved scores. The selected graph model uses hidden width 64; the graph-free residual control uses 48. This comparison changes capacity as well as graph support. At 24h the selected GNN has higher RMSE than the graph-free residual control. No current-date accuracy or statistical significance follows from these aggregate differences.'},
         'results':{'rows':metrics,'selectedGnn':selected,'selectedBaseline':baseline,'winnerByHorizon':[{'horizon':h,'model':min((r for r in metrics if r['subset']=='all' and r['horizon']==h),key=lambda r:r['mae'])['model']} for h in HORIZONS],'reportedPrecisionDecimals':3,'partialValidationRows':validation_rows,'paperDuplicateRowsRemoved':duplicates,'message':'Reported saved notebook results on held-out February and September 2025; not an independent rerun or current-demand accuracy measurement.'},
         'breakdowns':{'horizon':1,'borough':borough,'conditions':conditions,'improvedActiveZones':152,'activeZones':156,'medianActiveZoneChangeVsGruPercent':-7.2,'cellIndex':45},
         'deployment':{'model':metadata['model'],'inputHours':metadata['history_hours'],'horizons':metadata['horizons'],'zones':len(metadata['zones']),'contextFeatures':len(metadata['context_columns']),'metadataPath':'model/metadata.json','onnxSha256':digest((ROOT/'model/forecast.onnx').read_bytes()),'accuracyEstablished':False,'notebookReportsOnnxParity': 'ONNX parity verified on three held-out TLC forecast origins.' in stream(cells,50),'benchmarkWeightsCryptographicallyLinked':False,'message':'The selected notebook model and deployed export share the reported architecture, 168-hour input and five horizons. The uploaded notebook contains no weight-file hash linking its benchmark scores to the currently deployed ONNX bytes. Current-date estimates still lack observed current pickups.'},
-        'limitations':['Saved output snapshot supplied by the project owner; no independent retraining or raw-data recount was performed.','Training months include dates later than the held-out months. This tests held-out-month generalization within 2025, not forward-only deployment performance.','The selected GNN is not the lowest-MAE test model at every horizon or subset; distance + OD is lower at 12/24 hours, and event/holiday errors need separate review.','The notebook imputes suspected zero-count gaps using training profiles and excludes gap/DST target cells; metrics reflect those masks.','All cell execution counters are cleared although outputs remain. Full-precision result CSVs, checkpoints and repeated-seed results are not attached.','The paper display repeats the seasonal residual row. Its duplicate values were cross-checked against the complete benchmark table.'],
+        'followup':{'status':'results_not_imported','path':followup_path,'sha256':digest(followup_bytes),
+                    'modelOutputCells':sum(bool(c.get('outputs')) for c in followup_cells[32:]),
+                    'horizons':followup_config['EVAL_H'],'baseInputHours':followup_config['T_IN'],
+                    'residualInputHours':followup_config['MIN_HISTORY'],'modelCount':18,
+                    'splitMethod':'seeded_whole_month','trainingMonths':9,'validationMonths':1,'testMonths':2,
+                    'splitSeed':42,'maximumEpochs':100,'residualHiddenWidth':64,
+                    'message':'The enhanced notebook code is available, but its executed results, cost measurements and trained artifacts have not been imported into this website. Its 1/3/6h protocol differs from the published five-horizon benchmark. Existing benchmark scores and ONNX weights are retained.'},
+        'limitations':['Saved output snapshot supplied by the project owner; no independent retraining or raw-data recount was performed.','Nonchronological partitioning is a major forecasting limitation: training includes dates later than validation/test, so learned seasonal profiles and OD/correlation graphs can encode later-year patterns. This can yield optimistic future-demand estimates; the size and direction of the bias are not measured. Month-contained windows do not resolve this.','The selected GNN is not the lowest-MAE test model at every horizon or subset; distance + OD is lower at 12/24 hours, and event/holiday errors need separate review.','The notebook imputes suspected zero-count gaps using training profiles and excludes gap/DST target cells; metrics reflect those masks.','The selected graph model reduces saved all-zone MAE by only about 0.6–2.9% versus the seasonal residual control, with different hidden widths (64 versus 48); the gain cannot be attributed solely to graph structure. Additional graph construction, training and serving costs must be weighed against it.','Current-date profile-based estimates use a different input regime from the evaluated observed-history model. Their accuracy has not been established, and benchmark weights are not cryptographically linked to the deployed ONNX artifact.','All cell execution counters are cleared although outputs remain. Full-precision result CSVs, checkpoints and repeated-seed results are not attached.','The paper display repeats the seasonal residual row. Its duplicate values were cross-checked against the complete benchmark table.'],
         'archivePath':'data/research-archive.json'
     }
 
@@ -183,10 +224,17 @@ def csv_content(report):
     stream = io.StringIO(newline=''); fields=['model','split','subset','horizon','mae','rmse','wmape','cellIndex','outputIndex']
     writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(report['results']['rows']);return stream.getvalue()
 
+def graph_csv_content(report):
+    data=report['graphContribution']; output=io.StringIO(newline='')
+    fields=['horizon','gnnMae','controlMae','absoluteMaeReduction','relativeMaeReductionPercent','gnnRmse','controlRmse','selectedParameters','controlParameters']
+    writer=csv.DictWriter(output,fieldnames=fields,lineterminator='\n');writer.writeheader()
+    writer.writerows({**row,'selectedParameters':data['selectedParameters'],'controlParameters':data['controlParameters']} for row in data['rows'])
+    return output.getvalue()
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
     report=build_report(verify_archive=args.check)
-    outputs={ROOT/'data/research.json':json.dumps(report,indent=2,ensure_ascii=False)+'\n',ROOT/'public/research/benchmark.csv':csv_content(report)}
+    outputs={ROOT/'data/research.json':json.dumps(report,indent=2,ensure_ascii=False)+'\n',ROOT/'public/research/benchmark.csv':csv_content(report),ROOT/'public/research/graph-contribution.csv':graph_csv_content(report)}
     for path,content in outputs.items():
         if args.check:
             if not path.exists() or path.read_text()!=content:raise SystemExit('Research snapshot is stale. Run python scripts/sync-research.py and review the diff.')

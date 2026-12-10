@@ -108,7 +108,7 @@ export function forecastRoute(mode?:Forecast['mode']):ArchitectureRoute {
   const live=mode==='live';
   return {...route,description:live?'The configured external provider is supplying forecasts based on observed recent pickups.':'The forecast service is serving historical replay for a saved forecast origin.',
     stations:[station('provider',live?'External provider':'Historical replay',live?'feed':'records',0,0,
-      live?'The external service returned a validated, current forecast for all supported zones and horizons.':'Replay can come from the bundled historical input or a configured external service.'),
+      live?'The external service declares observed recent inputs. Response freshness and the complete zone/horizon grid are checked; prediction accuracy is not established.':'Replay can come from the bundled historical input or a configured external service.'),
       {...route.stations.find(n=>n.id==='api')!,column:1},display(2,'The dashboard reads the returned forecast mode, origin and zone estimates.')],
     connections:[link('provider','api',live?'Observed-input forecast':'Historical forecast','forecast'),link('api','ui','Zone and horizon rows','forecastResult')]};
 }

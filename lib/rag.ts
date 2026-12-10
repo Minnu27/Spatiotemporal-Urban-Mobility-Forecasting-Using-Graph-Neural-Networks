@@ -1,7 +1,7 @@
 import knowledge from '@/data/knowledge.json';
 import research from '@/data/research.json';
 import type { AlertResult, Document } from './types';
-const synonyms:Record<string,string>={cab:'taxi',cabs:'taxi',prices:'fare',price:'fare',pricing:'fare',fares:'fare',cost:'fare',costs:'fare',models:'model',predictions:'forecast',prediction:'forecast',predict:'forecast',closures:'closure',closing:'closure',closed:'closure',trains:'train',subways:'subway',results:'result'};
+const synonyms:Record<string,string>={cab:'taxi',cabs:'taxi',prices:'fare',price:'fare',pricing:'fare',fares:'fare',cost:'fare',costs:'fare',models:'model',predictions:'forecast',prediction:'forecast',predict:'forecast',forecasts:'forecast',forecasting:'forecast',horizons:'horizon',inputs:'input',observed:'observation',observations:'observation',hours:'hour',closures:'closure',closing:'closure',closed:'closure',trains:'train',subways:'subway',results:'result'};
 export const tokens=(s:string): string[] =>(s.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(t=>synonyms[t] ?? t);
 export function contextualQuery(question:string,history:{role:string;body:string}[]=[]){
  const followup=/^(and\b|also\b|why\b|what about\b|what if\b|explain more\b|tell me more\b|shorter\b|simpler\b|in simple\b)|\b(it|this|that|those|them|they|earlier|previous|same)\b/i.test(question);
@@ -43,7 +43,15 @@ export function corpus(alerts: AlertResult): Document[] {
     inputHours:research.experiment.inputHours,selectedModelInputHours:research.experiment.selectedModelInputHours,evaluationHorizons:research.experiment.evaluationHorizons,
     splitMethod:research.experiment.splitMethod,splitSeed:research.experiment.splitSeed,splits:research.experiment.splits,
     selectedGnn:research.results.selectedGnn,selectedBaseline:research.results.selectedBaseline,winnerByHorizon:research.results.winnerByHorizon,
-    rowCount:research.results.rows.length,limitations:research.limitations.slice(0,4)}),url:notebookUrl,kind:'research'},...researchResults,
+    rowCount:research.results.rows.length,limitations:research.limitations.slice(0,6)}),url:notebookUrl,kind:'research'},
+    {id:'graph-contribution',title:'Marginal graph gain, seasonal residual control and model complexity',kind:'research',url:notebookUrl,
+      text:JSON.stringify({control:research.graphContribution.control,rows:research.graphContribution.rows,
+        selectedHiddenWidth:research.graphContribution.selectedHiddenWidth,controlHiddenWidth:research.graphContribution.controlHiddenWidth,
+        selectedParameters:research.graphContribution.selectedParameters,controlParameters:research.graphContribution.controlParameters,
+        parameterIncreasePercent:research.graphContribution.parameterIncreasePercent,
+        efficiencyRerunStatus:research.graphContribution.efficiencyRerunStatus,interpretation:research.graphContribution.interpretation})},
+    {id:'training-import-status',title:'Enhanced training notebook and model result import status',kind:'research',url:notebookUrl,
+      text:JSON.stringify(research.followup)},...researchResults,
     ...alerts.feeds.map((f,i)=>({id:`feed-${i}`,title:`${f.source} feed status`,text:`${f.state}. ${f.detail} Last fetched ${f.fetchedAt}.`,kind:'status',url:f.source==='MTA'?'https://www.mta.info/alerts':'https://data.cityofnewyork.us/'})),
     ...alerts.incidents.map(i=>({id:i.id,title:i.title,text:`Source: ${i.source}. ${i.description} Routes: ${i.routes.join(', ')}. Borough: ${i.borough}. Starts: ${i.start ?? 'not specified'}. Ends: ${i.end ?? 'not specified'}. Fetched: ${i.fetchedAt}.`,url:i.url,kind:'alert'}))];
 }

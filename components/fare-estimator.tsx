@@ -7,6 +7,7 @@ import { tripHorizons } from '@/lib/horizons';
 import type { PlannedTrip } from '@/lib/trip-planning';
 import type { WeatherHour } from '@/lib/weather';
 import type { Forecast } from '@/lib/types';
+import {forecastEvidence,forecastTitles} from '@/lib/forecast-evidence';
 import TaxiZoneOptions, { type TripSelection } from './taxi-zone-options';
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -81,10 +82,12 @@ export default function FareEstimator({ initialTrip }: { initialTrip?: TripSelec
           </div>
           <p>Changing departure refreshes this route's fare and hourly weather forecast.</p>
         </fieldset>
-        {pickup&&forecast&&<aside className="trip-demand" aria-label="Pickup demand context"><h3>{forecast.mode==='estimate'?'Current-demand estimate':forecast.mode==='historical'?'Historical demand replay':forecast.mode==='live'?'Observed-input demand forecast':'Demand estimate unavailable'}</h3>
+        {pickup&&forecast&&<aside className="trip-demand" aria-label="Pickup demand context"><h3>{forecastTitles[forecast.mode]}</h3>
           {demand&&<p><b>{Math.round(demand.value).toLocaleString('en-US')} estimated pickups</b> in the selected pickup zone for the hour starting {nyTime.format(new Date(Date.parse(forecast.issuedAt)+(horizon||1)*3600000))}.</p>}
           <p>{forecast.message}</p><p>Demand context does not add a surcharge to regulated taxi fares.</p>
-          {forecast.mode!=='unavailable' && <details><summary>Demand source and timing</summary><p>{forecast.historySource}</p><p>Model origin: {nyTime.format(new Date(forecast.issuedAt))}. The estimate includes an assumed pickup count for the current input hour. Horizons predict individual target hours; trip departure uses the current time plus your selection.</p></details>}
+          <p>{forecastEvidence(forecast.mode).qualification}</p>
+          {horizon===0&&demand&&<p>Leaving now shows the +1h demand context. The model does not provide a forecast for the in-progress hour.</p>}
+          {forecast.mode!=='unavailable' && <details><summary>Demand source and timing</summary><p>{forecast.historySource}</p><p>Model origin: {nyTime.format(new Date(forecast.issuedAt))}. {forecast.mode==='estimate'?'The current input hour uses an assumed pickup count from the historical profile. ':''}Horizons predict individual target hours; trip departure uses the current time plus your selection.</p></details>}
         </aside>}
       </div>
       <div className="fare-total trip-total" aria-live="polite" aria-busy={loading}>
