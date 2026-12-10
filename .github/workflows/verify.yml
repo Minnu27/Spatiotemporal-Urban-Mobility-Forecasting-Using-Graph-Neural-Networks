@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
       - run: python scripts/sync-research.py --check
       - run: npm run typecheck
       - run: npm test
