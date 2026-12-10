@@ -5,6 +5,23 @@ const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 test.beforeEach(async({page})=>{
  if(process.env.TEST_STATIC_BUILD==='1')await installStaticBuild(page,new URL(baseUrl).origin);
 });
+test('two notebook views preserve the random benchmark and never fill pending forward results',async({page})=>{
+ await page.goto(baseUrl);
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ const region=page.getByRole('region',{name:'Two notebook evaluations'});
+ await expect(region).toContainText('does not guarantee holiday balance');
+ await expect(region).toContainText('Awaiting trained results');
+ const tabs=region.getByRole('group',{name:'Notebook evaluation'});
+ await tabs.getByRole('button',{name:'Forward companion',exact:true}).click();
+ await expect(region.getByRole('heading',{name:'Forward results are awaiting import'})).toBeVisible();
+ await expect(region.getByRole('link',{name:'Open companion in Colab'})).toHaveAttribute('href',/Forward_Holiday_Validation\.ipynb$/);
+ await expect(region).not.toContainText('3.301');
+ await tabs.getByRole('button',{name:'Random months · published',exact:true}).click();
+ await expect(region.getByRole('heading',{name:'Published random-month evidence'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Model comparison',exact:true})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
 test('professor feedback remains visible across the overview, model metrics and enhanced-run status',async({page})=>{
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
  await page.route('**/api/forecast',route=>route.fulfill({json:{mode:'estimate',model:'Website model',issuedAt:'2026-12-09T23:00:00Z',rows:[],historySource:'Historical weekly profile',message:'No current observed pickups.'}}));
@@ -18,8 +35,8 @@ test('professor feedback remains visible across the overview, model metrics and 
  await expect(gallery.locator('.gallery-comparison')).toContainText('0.61% lower');
  await page.getByRole('button',{name:'Research',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Major limitation for future-demand prediction'})).toBeVisible();
- await expect(page.getByRole('heading',{name:'Which training results are published?'})).toBeVisible();
- await expect(page.getByText('New results not imported',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Two notebook evaluations'})).toBeVisible();
+ await expect(page.getByText('Awaiting trained results',{exact:true})).toBeVisible();
  const comparison=page.getByRole('region',{name:'How much does the graph add over a seasonal residual model?'});
  await expect(comparison).toContainText('73,641');await expect(comparison).toContainText('46,057');
  await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();

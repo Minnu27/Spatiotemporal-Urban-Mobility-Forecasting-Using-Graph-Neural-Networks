@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "npm run research:check && next build",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "check:setup": "node --env-file-if-exists=.env.local --import tsx scripts/check-setup.ts",
-    "maintenance": "node --env-file-if-exists=.env.local scripts/maintenance.mjs"
+    "maintenance": "node --env-file-if-exists=.env.local scripts/maintenance.mjs",
+    "research:import": "node --import tsx scripts/import-evaluation.ts",
+    "research:check": "node --import tsx scripts/import-evaluation.ts --check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

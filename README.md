@@ -47,6 +47,8 @@ npx playwright test
 
 ## Research section
 
+The website tracks the published random-month study and a separate forward/holiday companion. Open [the two-notebook training and GitHub integration guide](docs/TWO_NOTEBOOKS.md) for Colab, result import and deployment steps. Forward results remain pending until a completed export passes validation; no historical score is copied into that view.
+
 Research now displays 270 saved test-metric rows for 18 models, five horizons and all/active/event subsets. Controls select horizon, subset and MAE/RMSE/WMAPE. It includes current graph diagnostics, +1-hour borough/condition breakdowns and the actual seeded month split. Base GRU/GCN windows use 12 hours; the selected residual model and website export use 168 hours. The matrix total of 48,629,564 is reported after the notebook's gap/DST processing, not a fresh raw-trip recount.
 
 The readable notebook preserves all code, logs and 78 result tables. The complete original (including figures/maps/widget state) is preserved losslessly in `notebooks/original/Spatiotemporal_Urban_Mobility_Forcasting_GNNs.ipynb.xz`, with hashes in `data/notebook-source.json`. Earlier pre-correction scores remain in `data/research-archive.json`. See [docs/RESEARCH.md](docs/RESEARCH.md).
