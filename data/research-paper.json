@@ -1,0 +1,75 @@
+{
+  "title": "Spatiotemporal Urban Mobility Forecasting with Graph Neural Networks",
+  "team": "Team 8",
+  "authors": ["Rayan Syed", "Manish Chowdary Gorantla", "Siddu Mula"],
+  "affiliation": "Seidenberg School of CSIS, Pace University, New York",
+  "advisor": "Dr. Krishna Bathula",
+  "source": {
+    "filename": "Final Report Draft Team 8.pdf",
+    "path": "/research/team-8-final-report.pdf",
+    "pages": 8,
+    "figures": 11,
+    "sha256": "eeb235e1040d734900101ccf76459ffbb46b4fa7b52f1af9b292e0558b7c99d9"
+  },
+  "abstract": "This study forecasts hourly observed NYC Yellow Taxi pickups at five horizons across 263 taxi zones. It compares seasonal, tree-based, recurrent and graph-based models using geography, mobility flows, demand relationships, calendar and weather context. Across 18 configurations, seasonal residual learning supplies much of the predictive gain. Spatial aggregation adds smaller, horizon-dependent improvements, which must be considered alongside model capacity and computational cost. UrbanFlow connects the research pipeline to an interactive mobility application with forecasting, transit information, route and fare estimates, and a retrieval-based assistant.",
+  "objectives": [
+    "Model daily and weekly pickup patterns, spatial heterogeneity and weather conditions at 1, 3, 6, 12 and 24 hours ahead.",
+    "Compare contiguity, distance, origin–destination flow and correlation graphs against randomized supports and graph-free baselines.",
+    "Measure incremental spatial benefit, regional and event behavior, and the cost of more complex forecasting models.",
+    "Connect reproducible offline experiments to a practical application with explicit input and evidence boundaries."
+  ],
+  "relatedWork": [
+    {"topic":"Urban demand and multiple spatial relationships","text":"DMVST-Net, ST-MGCN, STG2Seq and deep spatiotemporal residual networks motivate combining local geography, longer-range mobility and recurring temporal patterns.","references":[3,4,5,6]},
+    {"topic":"Graph and temporal learning","text":"GCN, GAT, DCRNN, STGCN, Graph WaveNet and AGCRN describe complementary spatial and temporal operators. GRU provides a graph-free recurrent comparison. The project implementations are inspired by this literature, rather than exact reproductions of the published systems.","references":[7,8,9,10,11,12,13]},
+    {"topic":"Strong baselines and residual correction","text":"LightGBM, STID and STAEformer motivate strong non-graph and embedding-based comparisons. Attention and Uber’s DeepETA discussion inform the four-token residual architecture. The research contribution is the empirical comparison on this taxi dataset; errors from unrelated datasets are not directly comparable.","references":[14,15,16,17,18]}
+  ],
+  "graphDistancesMiles": [1.22,1.52,4.59,6.46],
+  "contiguityJaccard": [
+    {"graph":"Distance","value":0.494},
+    {"graph":"OD flow","value":0.170},
+    {"graph":"Correlation","value":0.105}
+  ],
+  "tokens": [
+    {"name":"Recent demand and neighbors","text":"Project the latest 12-hour demand and seasonal anomalies, fixed row-normalized graph mixing and zone embeddings into the first token."},
+    {"name":"Current context","text":"Combine the latest 14 calendar/weather features with quantile-bucket weather embeddings."},
+    {"name":"Target time","text":"Encode the forecast target’s hour of week and the forecast lead."},
+    {"name":"Seasonal anchors","text":"Encode the seasonal reference, daily-minus-seasonal and weekly-minus-seasonal demand anchors."}
+  ],
+  "neuralCosts": [
+    {"model":"GRU (no graph)","parameters":53512,"loggedEpochSeconds":38.3},
+    {"model":"GCN-GRU (distance)","parameters":86728,"loggedEpochSeconds":84.0},
+    {"model":"Graph WaveNet (adaptive only)","parameters":142100,"loggedEpochSeconds":178.3},
+    {"model":"Graph WaveNet (distance + adaptive)","parameters":158484,"loggedEpochSeconds":234.3},
+    {"model":"Seasonal residual (no graph)","parameters":46057,"loggedEpochSeconds":984.5},
+    {"model":"Residual Graph (distance + OD)","parameters":50665,"loggedEpochSeconds":1452.7},
+    {"model":"Residual Graph (OD + correlation)","parameters":73641,"loggedEpochSeconds":1327.4}
+  ],
+  "futureWork": [
+    "Extend evaluation to multiple years and rolling forecast origins, fitting graphs, scaling and seasonal profiles only on each training period.",
+    "Repeat experiments across random seeds with capacity-matched graph-free controls and independent checkpoint/export verification.",
+    "Measure latency, throughput, peak memory and model size on matched hardware, including feature preparation and serving overhead.",
+    "Explore event-aware and dynamic graphs, calibrated prediction intervals and drift monitoring.",
+    "Replace profile-based application inputs with recent observed pickups and weather available at each forecast origin."
+  ],
+  "references": [
+    {"id":1,"citation":"NYC Taxi and Limousine Commission. TLC Trip Record Data.","url":"https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"},
+    {"id":2,"citation":"Open-Meteo. Historical Weather API.","url":"https://open-meteo.com/en/docs/historical-weather-api"},
+    {"id":3,"citation":"H. Yao et al. Deep multi-view spatial-temporal network for taxi demand prediction. AAAI, 2018.","url":"https://doi.org/10.1609/aaai.v32i1.11836"},
+    {"id":4,"citation":"X. Geng et al. Spatiotemporal multi-graph convolution network for ride-hailing demand forecasting. AAAI, pp. 3656–3663, 2019.","url":"https://doi.org/10.1609/aaai.v33i01.33013656"},
+    {"id":5,"citation":"L. Bai et al. STG2Seq: Spatial-temporal graph to sequence model for multi-step passenger demand forecasting. IJCAI, pp. 1981–1987, 2019.","url":"https://doi.org/10.24963/ijcai.2019/274"},
+    {"id":6,"citation":"J. Zhang, Y. Zheng and D. Qi. Deep spatio-temporal residual networks for citywide crowd flows prediction. AAAI, 2017.","url":""},
+    {"id":7,"citation":"T. Kipf and M. Welling. Semi-supervised classification with graph convolutional networks. ICLR, 2017. arXiv:1609.02907.","url":"https://arxiv.org/abs/1609.02907"},
+    {"id":8,"citation":"P. Veličković et al. Graph attention networks. ICLR, 2018. arXiv:1710.10903.","url":"https://arxiv.org/abs/1710.10903"},
+    {"id":9,"citation":"Y. Li et al. Diffusion convolutional recurrent neural network: Data-driven traffic forecasting. ICLR, 2018. arXiv:1707.01926.","url":"https://arxiv.org/abs/1707.01926"},
+    {"id":10,"citation":"B. Yu, H. Yin and Z. Zhu. Spatio-temporal graph convolutional networks: A deep learning framework for traffic forecasting. IJCAI, 2018.","url":"https://doi.org/10.24963/ijcai.2018/505"},
+    {"id":11,"citation":"Z. Wu et al. Graph WaveNet for deep spatial-temporal graph modeling. IJCAI, 2019.","url":"https://doi.org/10.24963/ijcai.2019/264"},
+    {"id":12,"citation":"L. Bai et al. Adaptive graph convolutional recurrent network for traffic forecasting. NeurIPS, 2020.","url":""},
+    {"id":13,"citation":"K. Cho et al. Learning phrase representations using RNN encoder-decoder for statistical machine translation. EMNLP, 2014.","url":"https://doi.org/10.3115/v1/D14-1179"},
+    {"id":14,"citation":"G. Ke et al. LightGBM: A highly efficient gradient boosting decision tree. NeurIPS, 2017.","url":""},
+    {"id":15,"citation":"Z. Shao et al. Spatial-temporal identity: A simple yet effective baseline for multivariate time series forecasting. CIKM, 2022.","url":""},
+    {"id":16,"citation":"H. Liu et al. Spatio-temporal adaptive embedding makes vanilla transformer SOTA for traffic forecasting. CIKM, 2023.","url":""},
+    {"id":17,"citation":"A. Vaswani et al. Attention is all you need. NeurIPS, 2017.","url":""},
+    {"id":18,"citation":"Uber Engineering. DeepETA: How Uber predicts arrival times. 2022.","url":"https://www.uber.com/blog/deepeta/"},
+    {"id":19,"citation":"R. Hyndman and A. Koehler. Another look at measures of forecast accuracy. International Journal of Forecasting, 22(4), pp. 679–688, 2006.","url":"https://doi.org/10.1016/j.ijforecast.2006.03.001"}
+  ]
+}

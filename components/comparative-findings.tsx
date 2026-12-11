@@ -4,19 +4,19 @@ import sourceReview from '@/data/evaluations/forward-2025/source-review.json';
 import type {ForwardSnapshot} from '@/lib/research-evaluation';
 import {forwardFindings} from '@/lib/forward-findings';
 
-export default function ProfessorResponse(){
+export default function ComparativeFindings(){
  const state=snapshot as ForwardSnapshot;
  if(state.status!=='imported')return null;
  const run=state.run,f=forwardFindings(run);
  const coverage=Object.fromEntries(run.coverage.filter(c=>c.horizon===1).map(c=>[c.split,c]));
  const holidayNames=run.holidays.filter(d=>d.split==='test').map(d=>d.name).join(', ');
  const short=f.rows.filter(r=>r.horizon<24).map(r=>r.reductionPercent);
- return <section className="panel research-card professor-response" aria-labelledby="professor-response-heading">
-  <div className="panel-heading"><div><h2 id="professor-response-heading">Response to the professor’s feedback</h2><p>Original random-month study + completed forward holdout · comparisons stay within each experiment</p></div></div>
-  <h3>1. Test future periods and count holiday coverage</h3>
+ return <section className="panel research-card comparative-findings" aria-labelledby="comparative-findings-heading">
+  <div className="panel-heading"><div><h2 id="comparative-findings-heading">Comparative findings across experiments</h2><p>Original random-month study + completed forward holdout · comparisons stay within each experiment</p></div></div>
+  <h3>Temporal generalization and holiday coverage</h3>
   <p className="research-copy">The original split includes later training months than its test months. Its scores measure retrospective held-out-month generalization and may be optimistic for future demand. The new run trains on January–August, selects on September–October, and tests November–December 2025. This adds a historical forward test; it does not remove the original study’s limitation or validate every future season.</p>
   <p className="research-copy">Training contains {coverage.train.holidayDays} calendar holiday dates, validation {coverage.val.holidayDays}, and test {coverage.test.holidayDays}. The test calendar includes {holidayNames}. After warm-up and target exclusions, usable holiday target hours are {coverage.train.eligibleHolidayTargets} for training, {coverage.val.eligibleHolidayTargets} for validation and {coverage.test.eligibleHolidayTargets} for test. Separate holiday errors make that coverage visible.</p>
-  <h3>2. Weigh the small graph gain against complexity</h3>
+  <h3>Spatial benefit and computational cost</h3>
   <div className="table-scroll"><table><caption>Selected GNN versus graph-free seasonal residual control · all valid test cells</caption><thead><tr><th>Horizon</th><th>Random GNN MAE</th><th>Random control MAE</th><th>Random reduction</th><th>Forward GNN MAE</th><th>Forward control MAE</th><th>Forward reduction</th></tr></thead><tbody>{f.rows.map(row=>{
    const old=research.graphContribution.rows.find(r=>r.horizon===row.horizon)!;
    return <tr key={row.horizon}><th scope="row">+{row.horizon}h</th><td>{old.gnnMae.toFixed(3)}</td><td>{old.controlMae.toFixed(3)}</td><td>{old.relativeMaeReductionPercent.toFixed(2)}%</td><td>{row.gnnMae.toFixed(4)}</td><td>{row.controlMae.toFixed(4)}</td><td>{row.reductionPercent.toFixed(4)}%</td></tr>;
@@ -26,9 +26,9 @@ export default function ProfessorResponse(){
   <p className="research-copy">Forward MAE reductions range from {Math.min(...short).toFixed(2)}% to {Math.max(...short).toFixed(2)}% at 1–12 hours and are {f.rows[4].reductionPercent.toFixed(4)}% at 24 hours. The GNN takes {f.gnnCost.fit_seconds.toFixed(1)} fitting seconds versus {f.controlCost.fit_seconds.toFixed(1)} and has {f.cpuLatencyRatio.toFixed(2)}× the measured warm CPU median latency ({f.gnnCost.cpu_median_ms.toFixed(2)} versus {f.controlCost.cpu_median_ms.toFixed(2)} ms). {f.gnnCost.fit_seconds>=f.controlCost.fit_seconds&&f.cpuLatencyRatio>=1?'It is not more computationally efficient than this graph-free control in these measurements.':'Accuracy and each measured cost need to be considered separately.'}</p>
   <p className="research-copy forward-caution">At 24 hours, {run.uncertainty.find(u=>u.horizon===24)!.maeReductionLower<=0&&run.uncertainty.find(u=>u.horizon===24)!.maeReductionUpper>=0?'the all-cell bootstrap interval includes zero':'the supplied all-cell bootstrap interval excludes zero'} and GNN RMSE is {f.rows[4].gnnRmse>f.rows[4].controlRmse?'higher':'lower'} ({f.rows[4].gnnRmse.toFixed(3)} versus {f.rows[4].controlRmse.toFixed(3)}). On holiday targets, GNN MAE is {Math.abs(f.holiday24.increasePercent).toFixed(2)}% {f.holiday24.increasePercent>=0?'higher':'lower'} ({f.holiday24.gnnMae.toFixed(3)} versus {f.holiday24.controlMae.toFixed(3)}). Holiday coverage does not guarantee a graph benefit.</p>
   <p className="research-copy">Spatial LightGBM has {f.meanSpatialMae<f.meanGnnMae?'lower':'higher'} mean test MAE across the five horizons ({f.meanSpatialMae.toFixed(3)} versus {f.meanGnnMae.toFixed(3)}), with fitting seconds {f.spatialCost.fit_seconds.toFixed(1)} versus GNN {f.gnnCost.fit_seconds.toFixed(1)}, and warm CPU median latency {f.spatialCost.cpu_median_ms.toFixed(2)} versus GNN {f.gnnCost.cpu_median_ms.toFixed(2)} ms for all five horizons. These are accuracy/cost tradeoffs, not universal GNN superiority. GNN selection used validation scores.</p>
-  <h3>3. Keep evaluated forecasts separate from application estimates</h3>
+  <h3>Historical evaluation and application inputs</h3>
   <p className="research-copy">Both studies evaluate historical hourly pickup forecasts. The website’s current-date estimates use a historical weekly pickup profile and recent weather, without a current observed-pickup feed. Their accuracy has not been measured against later observed demand. Importing these tables does not install the newly evaluated checkpoints or establish that their weights match the served ONNX model. Trip costs remain a separate calculation.</p>
   <p className="chart-note">Evidence review: all {run.metrics.length} validation/test rows, common scoring masks and the {run.bundleFiles.length} included table/file hashes were checked. {f.verification==='tables-only'?'This supplied export has no checkpoint manifest.':'The supplied checkpoint manifest was cross-checked against the declared artifact hashes.'} Training was not independently reproduced. Local inference timings exclude input preparation, loading and network latency.</p>
-  {sourceReview.runId===run.runId&&<div className="research-downloads"><a className="text-link" href="/research/professor-feedback-forward.csv" download>Download both experiment comparisons</a><a className="text-link" href="/research/forward-source-review.json" download>Download source and verification record</a></div>}
+  {sourceReview.runId===run.runId&&<div className="research-downloads"><a className="text-link" href="/research/experiment-comparison.csv" download>Download both experiment comparisons</a><a className="text-link" href="/research/forward-source-review.json" download>Download source and verification record</a></div>}
  </section>;
 }

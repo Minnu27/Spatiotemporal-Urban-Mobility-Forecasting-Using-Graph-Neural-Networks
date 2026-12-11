@@ -21,7 +21,7 @@ export default function SystemArchitecture({feeds,feedsFailed}:{feeds:FeedStatus
     <figure>
       <img src={diagram} width={1670} height={941}
         alt="UrbanFlow architecture with three layers: offline research and ONNX export, online forecasting and mobility APIs, and the web dashboard and private workspace. Each layer is described below."/>
-      <figcaption>Figure 1, page 3 of Team 8’s <cite>Spatiotemporal Urban Mobility Forecasting with Graph Neural Networks</cite>, Technical Draft 2.</figcaption>
+      <figcaption>Figure 1, page 3 of Team 8’s <cite>Spatiotemporal Urban Mobility Forecasting with Graph Neural Networks</cite>, Final Report Draft Team 8.</figcaption>
     </figure>
     </details>
     <details className="research-details">
@@ -38,7 +38,7 @@ export default function SystemArchitecture({feeds,feedsFailed}:{feeds:FeedStatus
       <ul>
         <li><b>Forecasting.</b> The Next.js forecast endpoint builds a 168-hour estimated input from the weekly reference, recent weather and calendar. ONNX Runtime returns zone estimates at 1, 3, 6, 12 and 24 hours ahead. A configured external forecast provider can supply forecasts through the same endpoint.</li>
         <li><b>Transit and road conditions.</b> MTA feeds supply subway arrivals and alerts, NYC DOT supplies planned work permits, and Open-Meteo supplies weather for the trip. These services provide context independently of model training.</li>
-        <li><b>Routes and fares.</b> Mapbox Directions or a configured OSRM endpoint supplies route geometry. The fare service applies TLC rules and applicable tolls. Pickup forecasts provide separate demand context.</li>
+        <li><b>Routes and fares.</b> A configured OSRM endpoint or Mapbox Directions supplies route geometry. The fare service applies TLC rules and applicable tolls. Pickup forecasts provide separate demand context.</li>
         <li><b>Ask UrbanFlow.</b> The chat endpoint combines retrieved public research, structured service evidence and authorized private documents into bounded context. A configured Qwen provider streams a cited answer, with a source-excerpt fallback.</li>
       </ul>
     </details>

@@ -26,7 +26,7 @@ export function companionDocuments(state:ForwardSnapshot=snapshot as ForwardSnap
   text:JSON.stringify({runId:run.runId,model,testMonths:'November–December 2025',selectedGnn:run.selectedGnn,
    results:run.metrics.filter(r=>r.model===model&&r.split==='test'&&['all','holiday'].includes(r.subset)).map(({subset,horizon,mae,rmse,wmape,cells})=>({subset,horizon,mae,rmse,wmape,cells})),
    qualification:'Separate forward holdout; supplied completed export, not independently reproduced. Not current-date application accuracy.'})}));
- return [status,{id:'forward-professor-response',title:'Completed forward experiment: professor feedback, graph-free control, modest graph gain and complexity',kind:'research',url,
+ return [status,{id:'forward-comparative-findings',title:'Forward experiment: seasonal residual control, spatial benefit and computational cost',kind:'research',url,
   text:JSON.stringify({protocol:'forward',runId:run.runId,testMonths:'November–December 2025',selectedOn:'mean validation MAE',selectedGnn:run.selectedGnn,
    residualControl:run.residualControl,comparison:findings.rows,parameterIncreasePercent:findings.parameterIncreasePercent,
    cpuLatencyRatio:findings.cpuLatencyRatio,holiday24:findings.holiday24,meanGnnMae:findings.meanGnnMae,meanSpatialMae:findings.meanSpatialMae,

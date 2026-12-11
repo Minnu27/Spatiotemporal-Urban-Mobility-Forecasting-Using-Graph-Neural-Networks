@@ -5,11 +5,11 @@ The website uses two separate sources of research evidence. Colab performs train
 | Source | Purpose | Current status |
 | --- | --- | --- |
 | Root `Spatiotemporal_Urban_Mobility_Forecasting_System_using_Graph_Neural_Networks_(GNNs).ipynb` | Published random-month study, with February/September 2025 test months | Saved 18-model, five-horizon benchmark imported through `scripts/sync-research.py` |
-| `notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb` | Companion with earlier training and November/December test months, holiday coverage and cost analysis | Completed T4 run imported: 18 models, five horizons, 900 validation/test metric rows; table-level verification |
+| Forward run export (`data/evaluations/forward-2025/website-run.json`); source template can be regenerated locally | Companion with earlier training and November/December test months, holiday coverage and cost analysis | Completed T4 run imported: 18 models, five horizons, 900 validation/test metric rows; table-level verification |
 
 The existing `Random_Months_Enhanced` template remains available separately. It is a different 9/1/2, three-horizon configuration and does not inherit either evaluation's scores. The published random-month notebook and its archive are preserved unchanged.
 
-## Imported T4 run and response to feedback
+## Imported T4 follow-up experiment
 
 The current forward run is `t4-forward-2025-20261210T220051395437Z`. The supplied executed notebook records all 36 code cells as executed, no saved error outputs, and T4 CUDA/FP16 neural training plus OpenCL LightGBM. Its file hash and the uploaded ZIP hash are recorded in `data/evaluations/forward-2025/source-review.json`. The executed 27 MB notebook and model weights are retained separately; only evidence tables and provenance are committed here.
 
@@ -31,7 +31,7 @@ The T4 baseline uses sparse one-hot zone identities to keep all 263 zones while 
 
 ## 1. Train in Google Colab
 
-Open the companion using the **Open companion in Colab** link under Research → Two notebook evaluations → Forward companion. Select a GPU runtime, then **Runtime → Run all**. Mount the same Google Drive account you used for the project.
+The canonical forward notebook was removed from `main` after the completed run was imported. To create a fresh source template locally, run `python scripts/create-forward-notebook.py`, then upload the generated notebook under `notebooks/` to Colab. The website does not link to a missing notebook. Select a GPU runtime, then **Runtime → Run all**, and mount the same Google Drive account used for the project. The importer validates result bundles independently of whether this template is present locally.
 
 The notebook downloads the real 2025 TLC data, prepares demand and calendar/weather features, and rebuilds learned graphs from January–August only. It validates on September–October and tests on November–December. All 18 model families are retained at 1/3/6/12/24 hours. Residual models use width 64; graph projections still add parameters. The selected GNN is chosen using mean validation MAE, not the best test score.
 
@@ -48,7 +48,7 @@ The final cell downloads `forward-website-results.zip`, containing:
 
 Only the small research evidence package belongs in this import. Keep model checkpoints, parquet data, complete predictions and the executed notebook in Drive for reproducibility. No token or password is needed to export the bundle, and the notebook does not push to GitHub automatically.
 
-Keep the checked-in companion as a source template; do not overwrite it with an executed notebook. CI regenerates that template to check its embedded helpers. Link your retained executed copy in the results PR instead.
+Keep generated source templates separate from executed notebooks. CI generates a disposable template to check its embedded helpers. Link your retained executed copy in the results PR instead.
 
 ## 2. Import the completed bundle into your repository
 
@@ -91,7 +91,7 @@ Open a pull request to `main`. Link your executed notebook or its retained resea
 
 ## 3. Check the website
 
-In Research → Two notebook evaluations, the random-month view keeps its original source and scores. The forward view changes from **Awaiting trained results** to the imported run ID and shows all models, horizon/subset selectors, holiday/non-holiday errors, actual scored holiday coverage, uncertainty intervals, parameter counts and measured costs. The assistant receives each experiment as separately labeled evidence. A download exposes the imported forward JSON.
+In Research → Follow-up validation, the random-month view keeps its original source and scores. The forward view changes from **Awaiting trained results** to the imported run ID and shows all models, horizon/subset selectors, holiday/non-holiday errors, actual scored holiday coverage, uncertainty intervals, parameter counts and measured costs. The assistant receives each experiment as separately labeled evidence. A download exposes the imported forward JSON.
 
 Compare results within each protocol against its own graph-free control. Different test months, preprocessing fits and original residual widths prevent interpreting the cross-notebook difference as a controlled before/after improvement. An interval spanning zero does not establish consistent graph benefit. CPU inference measurements exclude model loading, feature construction and network latency; training hardware may differ.
 

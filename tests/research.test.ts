@@ -57,7 +57,7 @@ test('graph contribution uses the strong seasonal control and exposes capacity a
  }
  const last=comparison.rows.at(-1)!;assert.ok(last.gnnRmse>last.controlRmse);
  const html=renderToStaticMarkup(createElement(Research));
- for(const text of ['Major limitation for future-demand prediction','Absolute MAE reduction','2.91%','0.61%','width-64','Current-date estimate accuracy not established'])assert.ok(html.includes(text),text);
+ for(const text of ['Study limitations and reproducibility','Absolute MAE reduction','2.91%','0.61%','width-64','Current-date estimate accuracy not established'])assert.ok(html.includes(text),text);
  const evidence=corpus({incidents:[],feeds:[],fetchedAt:''}).find(doc=>doc.id==='graph-contribution')!;
  assert.ok(evidence.text.includes('different hidden widths')||evidence.text.includes('hidden width 64'));
  assert.ok(evidence.text.includes('not_imported'));
@@ -80,7 +80,7 @@ test('enhanced training code is published independently of imported benchmark re
 });
 test('Research renders reported current results and keeps the older run inside its archive',()=>{
  const html=renderToStaticMarkup(createElement(Research));const current=html.split('<details class="panel research-card research-archive"')[0];
- assert.ok(current.includes('Saved notebook benchmark'));assert.ok(current.includes('3.301'));assert.ok(!current.includes('rerun pending'));
+ assert.ok(current.includes('Research objectives'));assert.ok(current.includes('3.301'));assert.ok(!current.includes('rerun pending'));
  assert.ok(!current.includes('3.528'));assert.ok(html.includes('Earlier results before preprocessing corrections'));assert.ok(html.includes('3.528'));
  assert.ok(current.includes('Where the model helps'));assert.ok(current.includes('73.563'));
  assert.equal(archive.sha256,'12f5528d5967b18235a12be3e4f31b6c42df1a4bc7eb7d171fd60398697c55c8');

@@ -1,4 +1,5 @@
 import research from '../data/research.json';
+import paper from '../data/research-paper.json';
 import forwardSnapshot from '../data/forward-evaluation.json';
 import type {ForwardSnapshot} from '../lib/research-evaluation';
 import { test, expect } from '@playwright/test';
@@ -7,10 +8,47 @@ const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 test.beforeEach(async({page})=>{
  if(process.env.TEST_STATIC_BUILD==='1')await installStaticBuild(page,new URL(baseUrl).origin);
 });
+test('Research presents the complete project paper, original figures and connected services',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto(baseUrl);
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ await expect(page.getByRole('heading',{name:paper.title,exact:true})).toBeVisible();
+ const contents=page.getByRole('navigation',{name:'Research contents'});
+ await expect(contents.getByRole('link')).toHaveCount(8);
+ await expect(contents).toHaveCSS('flex-direction','row');
+ await expect(page.locator('.research-content')).not.toContainText(/professor|response to.*feedback/i);
+ const pdf=await page.evaluate(async(path)=>{
+  const response=await fetch(path),bytes=new Uint8Array(await response.arrayBuffer());
+  return {status:response.status,type:response.headers.get('content-type'),size:bytes.length,header:new TextDecoder().decode(bytes.slice(0,5))};
+ },paper.source.path);
+ expect(pdf).toEqual({status:200,type:'application/pdf',size:4109269,header:'%PDF-'});
+ await expect(page.getByRole('link',{name:'Download paper PDF'})).toHaveAttribute('download','Final-Report-Draft-Team-8.pdf');
+ await page.getByText('Read the complete paper on this page',{exact:true}).click();
+ await expect(page.locator('object[aria-label="Team 8 research paper, eight pages"]')).toHaveAttribute('data',paper.source.path);
+ await page.getByText('Read the complete paper on this page',{exact:true}).click();
+ await expect(page.locator('.paper-reader')).toHaveCount(0);
+ await page.getByText('Literature review and research gap',{exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Strong baselines and residual correction'})).toBeVisible();
+ for(const name of ['Paper Figure 2:','Paper Figure 3:','Paper Figure 7:']){
+  const figure=page.getByRole('img',{name:new RegExp(name)});await figure.scrollIntoViewIfNeeded();
+  await expect.poll(()=>figure.evaluate(image=>image instanceof HTMLImageElement&&image.naturalWidth)).toBeGreaterThan(1000);
+ }
+ await contents.getByRole('link',{name:'Connected services',exact:true}).click();
+ const connections=page.getByRole('region',{name:'System design and connected applications'});
+ for(const service of ['Google Colab','GitHub','Vercel','ONNX Runtime','Open-Meteo','MTA','NYC DOT','OSRM','Mapbox','Qwen','Supabase'])await expect(connections).toContainText(service);
+ await expect(page.locator('.paper-references > li')).toHaveCount(19);
+ await contents.getByRole('link',{name:'Overview',exact:true}).click();
+ await page.screenshot({path:'test-results/paper-research-desktop.png',animations:'disabled'});
+ await page.setViewportSize({width:390,height:844});
+ await expect(page.getByRole('heading',{name:paper.title,exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ await expect(page.locator('#primary-sidebar')).toBeHidden();
+ await page.screenshot({path:'test-results/paper-research-mobile.png',animations:'disabled'});
+});
 test('two notebook views preserve their own result status and metrics',async({page})=>{
  await page.goto(baseUrl);
  await page.getByRole('button',{name:'Research',exact:true}).click();
- const region=page.getByRole('region',{name:'Two notebook evaluations'});
+ const region=page.getByRole('region',{name:'Follow-up validation'});
  await expect(region).toContainText('does not guarantee holiday balance');
  const evidence=forwardSnapshot as ForwardSnapshot;
  await expect(region).toContainText(evidence.status==='pending'?'Awaiting trained results':'Completed result bundle imported');
@@ -18,7 +56,7 @@ test('two notebook views preserve their own result status and metrics',async({pa
  await tabs.getByRole('button',{name:'Forward companion',exact:true}).click();
  if(evidence.status==='pending'){
   await expect(region.getByRole('heading',{name:'Forward results are awaiting import'})).toBeVisible();
-  await expect(region.getByRole('link',{name:'Open companion in Colab'})).toHaveAttribute('href',/Forward_Holiday_Validation\.ipynb$/);
+  await expect(region.getByRole('link',{name:'Training and GitHub integration guide'})).toHaveAttribute('href',/TWO_NOTEBOOKS\.md$/);
   await expect(region).not.toContainText('3.301');
  }else{
   await expect(region).toContainText(evidence.run.runId);
@@ -33,7 +71,7 @@ test('two notebook views preserve their own result status and metrics',async({pa
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
-test('professor feedback remains visible across the overview, model metrics and enhanced-run status',async({page})=>{
+test('historical evidence and estimate labels remain consistent across the application',async({page})=>{
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
  await page.route('**/api/forecast',route=>route.fulfill({json:{mode:'estimate',model:'Website model',issuedAt:'2026-12-09T23:00:00Z',rows:[],historySource:'Historical weekly profile',message:'No current observed pickups.'}}));
  const failures:string[]=[];page.on('pageerror',error=>failures.push(error.message));
@@ -45,10 +83,10 @@ test('professor feedback remains visible across the overview, model metrics and 
  await gallery.getByRole('button',{name:'Inspect +24h, MAE 3.590'}).click();
  await expect(gallery.locator('.gallery-comparison')).toContainText('0.61% lower');
  await page.getByRole('button',{name:'Research',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Major limitation for future-demand prediction'})).toBeVisible();
- await expect(page.getByRole('heading',{name:'Two notebook evaluations'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Study limitations and reproducibility'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Follow-up validation'})).toBeVisible();
  await expect(page.getByText(forwardSnapshot.status==='pending'?'Awaiting trained results':'Completed result bundle imported',{exact:true})).toBeVisible();
- const comparison=page.getByRole('region',{name:'How much does the graph add over a seasonal residual model?'});
+ const comparison=page.getByRole('region',{name:'Incremental value of spatial graphs'});
  await expect(comparison).toContainText('73,641');await expect(comparison).toContainText('46,057');
  await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();
  await page.getByLabel('Error metric',{exact:true}).selectOption('rmse');
@@ -154,7 +192,7 @@ test('mobile layout fits viewport and navigation works',async({page})=>{
 test('Research filters actual five-horizon metrics and exposes event weaknesses',async({page})=>{
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
  await page.goto(baseUrl);await page.getByRole('button',{name:'Research',exact:true}).click();
- await expect(page.getByText('Saved notebook benchmark + completed forward holdout',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:paper.title,exact:true})).toBeVisible();
  await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();
  await expect(page.locator('.research-selection')).toContainText('3.590');
  await expect(page.locator('.research-selection')).toContainText('Residual Graph (distance + OD)');
@@ -313,17 +351,18 @@ test('Research presents the paper architecture and experiment months', async ({p
  await expect(calendar).toContainText('1,082');
 });
 
-test('completed forward feedback shows the tradeoffs and 24-hour holiday loss on desktop and mobile',async({page})=>{
+test('follow-up findings show tradeoffs and holiday errors on desktop and mobile',async({page})=>{
  const evidence=forwardSnapshot as ForwardSnapshot;
  if(evidence.status!=='imported'||!evidence.run.runId.startsWith('t4-'))return;
  await page.goto(baseUrl);
  await page.getByRole('button',{name:'Research',exact:true}).click();
- const response=page.getByRole('region',{name:'Response to the professor’s feedback'});
+ await page.getByText('Cross-experiment findings and accuracy–cost tradeoffs',{exact:true}).click();
+ const response=page.getByRole('region',{name:'Comparative findings across experiments'});
  await expect(response).toContainText('83,673');await expect(response).toContainText('75,481');
  await expect(response).toContainText('10.85%');await expect(response).toContainText('3.08×');
  await expect(response).toContainText('0.0026%');await expect(response).toContainText('7.66% higher');
  await expect(response).toContainText('no checkpoint manifest');
- const evaluation=page.getByRole('region',{name:'Two notebook evaluations'});
+ const evaluation=page.getByRole('region',{name:'Follow-up validation'});
  await expect(evaluation.getByRole('heading',{name:'Forward holdout · November–December 2025'})).toBeVisible();
  await evaluation.getByLabel('Forward horizon',{exact:true}).selectOption('24');
  await evaluation.getByLabel('Forward subset',{exact:true}).selectOption('holiday');

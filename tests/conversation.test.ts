@@ -127,8 +127,8 @@ test('completed forward evidence exposes costs, holiday losses and its provenanc
  const docs=companionDocuments({status:'imported',run,source:{path:'fixture',sha256:'a'.repeat(64),importedAt:run.completedAt}});
  const protocols=JSON.parse(docs.find(d=>d.id==='two-notebook-protocols')!.text).experiments;
  assert.equal(protocols.find((p:{id:string})=>p.id==='forward-companion').status,'imported');
- const response=JSON.parse(docs.find(d=>d.id==='forward-professor-response')!.text);
+ const response=JSON.parse(docs.find(d=>d.id==='forward-comparative-findings')!.text);
  assert.equal(response.protocol,'forward');assert.equal(response.runId,run.runId);
  assert.equal(response.comparison.length,5);assert.match(response.qualification,/Not a controlled improvement/);
- assert.ok(!docs.find(d=>d.id==='forward-professor-response')!.text.includes('3.301'));
+ assert.ok(!docs.find(d=>d.id==='forward-comparative-findings')!.text.includes('3.301'));
 });

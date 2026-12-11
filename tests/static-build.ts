@@ -27,8 +27,14 @@ export async function installStaticBuild(page: Page, origin: string) {
       }
       return route.fulfill({status:503,json:{error:'Not configured in this browser test'}});
     }
-    if (url.pathname === '/research/system-architecture.webp') {
-      return route.fulfill({path:resolve('public/research/system-architecture.webp'),contentType:'image/webp'});
+    if (url.pathname.startsWith('/research/')) {
+      const publicRoot = resolve('public/research');
+      const asset = resolve('public', '.'+decodeURIComponent(url.pathname));
+      if (!asset.startsWith(publicRoot+sep)) return route.fulfill({status:404,body:'Not found'});
+      const types:Record<string,string> = {'.webp':'image/webp','.pdf':'application/pdf','.csv':'text/csv','.json':'application/json'};
+      try {
+        return route.fulfill({body:await readFile(asset),contentType:types[extname(asset)]||'application/octet-stream'});
+      } catch { return route.fulfill({status:404,body:'Missing research asset'}); }
     }
     const relative = url.pathname.startsWith('/_next/static/')
       ? url.pathname.replace('/_next/','')

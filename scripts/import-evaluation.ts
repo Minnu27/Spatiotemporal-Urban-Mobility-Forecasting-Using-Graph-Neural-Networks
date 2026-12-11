@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,copyFile,access} from 'node:fs/promises';
 import {resolve,dirname,join} from 'node:path';
 import {sha256 as sha,readEvaluationBundle as readBundle} from '../lib/evaluation-bundle';
-import {forwardNotebook,type ForwardSnapshot} from '../lib/research-evaluation';
+import {type ForwardSnapshot} from '../lib/research-evaluation';
 
 const root=process.cwd(),statePath=join(root,'data/forward-evaluation.json');
 const destination=join(root,'data/evaluations/forward-2025');
@@ -24,7 +24,6 @@ async function main(){
  }
  const allowTableOnly=args.includes('--allow-table-only'),inputs=args.filter(a=>a!=='--allow-table-only');
  if(inputs.length!==1||inputs[0].startsWith('--')||args.length!==inputs.length+Number(allowTableOnly))throw Error('Usage: npm run research:import -- [--allow-table-only] /path/to/website-run.json');
- await access(join(root,forwardNotebook));
  const input=resolve(inputs[0]),{run,bytes,verification}=await readBundle(input,{allowTableOnly});
  await mkdir(destination,{recursive:true});
  // Copy only the allowlisted research tables. Models, raw inputs and credentials stay outside GitHub.
