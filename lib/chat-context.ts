@@ -33,5 +33,9 @@ export async function chatContext(question:string,history:{role:string;body:stri
  // Structured results always precede textual methodology. A specific route's
  // alert can still rank independently of the compact citywide summary.
  structured.sort((a,b)=>a.id==='demand-context'?-1:b.id==='demand-context'?1:0);
- return {structured,publicDocs:retrieve(query,corpus(alerts)),fetchedAt:alerts.fetchedAt,query};
+ const documents=corpus(alerts),ranked=retrieve(query,documents);
+ const researchQuestion=/\b(models?|gnn|notebooks?|experiments?|benchmarks?|professor|chronological|random.month|graph.free|validation)\b/i.test(query);
+ const protocols=researchQuestion?documents.find(d=>d.id==='two-notebook-protocols'):undefined;
+ const publicDocs=protocols?[protocols,...ranked.filter(d=>d.id!==protocols.id)].slice(0,6):ranked;
+ return {structured,publicDocs,fetchedAt:alerts.fetchedAt,query};
 }

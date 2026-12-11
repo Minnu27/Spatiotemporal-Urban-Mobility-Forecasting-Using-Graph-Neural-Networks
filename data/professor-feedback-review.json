@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "status": "feedback_response_with_unresolved_empirical_limits",
-  "scope": "data_only",
-  "reviewedAt": "2026-12-10T02:40:35.580892+00:00",
+  "status": "two_protocol_feedback_response_with_remaining_provenance_and_serving_limits",
+  "scope": "two_evaluation_website_and_data",
+  "reviewedAt": "2026-12-11T02:05:51.328431+00:00",
   "publishedEvidence": {
     "status": "saved_notebook_benchmark",
     "notebook": {
@@ -26,77 +26,6 @@
     "independentlyReproduced": false,
     "precisionDecimals": 3,
     "sourceSnapshotSha256": "b9c30816e0d4b823e175b4188100d7cd750dc7936ac1c1c629d0ebeb32fec443"
-  },
-  "latestUpload": {
-    "filename": "Spatiotemporal_Urban_Mobility_Forecasting_Colab_GPU (2).ipynb",
-    "sha256": "95de7e174e7c0b15225bafef1a51c2e2167b8fde6a620216419db2d21d912037",
-    "cells": 52,
-    "role": "Incomplete supplied random-month notebook; not a completed replacement benchmark.",
-    "splitMethod": "seeded_whole_month_nonchronological",
-    "splitSeed": 42,
-    "trainingMonths": [
-      1,
-      3,
-      4,
-      6,
-      7,
-      8,
-      10,
-      12
-    ],
-    "validationMonths": [
-      5,
-      11
-    ],
-    "testMonths": [
-      2,
-      9
-    ],
-    "syntaxErrors": [
-      {
-        "cellIndex": 44,
-        "cellNumber": 45,
-        "line": 1,
-        "error": "IndentationError",
-        "message": "unexpected indent"
-      },
-      {
-        "cellIndex": 45,
-        "cellNumber": 46,
-        "line": 1,
-        "error": "IndentationError",
-        "message": "unexpected indent"
-      },
-      {
-        "cellIndex": 47,
-        "cellNumber": 48,
-        "line": 1,
-        "error": "IndentationError",
-        "message": "unexpected indent"
-      },
-      {
-        "cellIndex": 48,
-        "cellNumber": 49,
-        "line": 1,
-        "error": "IndentationError",
-        "message": "unexpected indent"
-      }
-    ],
-    "missingDefinitions": [
-      "train_model",
-      "GCNGRU",
-      "GraphWaveNet",
-      "ResidualGraph"
-    ],
-    "missingCompanionArtifacts": [
-      "website-run.json",
-      "forward-website-results.zip",
-      "holiday_coverage.csv",
-      "accuracy_efficiency_comparison.csv"
-    ],
-    "freshCompleteTrainingVerified": false,
-    "metricsUsedForGraphComparison": false,
-    "qualification": "Saved outputs are not proof of a fresh successful execution. The latest upload does not contain a completed GNN-versus-seasonal-residual comparison and is not used to overwrite published metrics."
   },
   "split": {
     "method": "seeded_whole_month",
@@ -261,8 +190,8 @@
     {
       "id": "nonchronological_partition",
       "professorConcern": "Acknowledge the major limitation of nonchronological partitioning for future-demand prediction.",
-      "evidenceStatus": "Acknowledged; future-date performance remains unvalidated.",
-      "responseForProfessor": "We chose a nonchronological whole-month split to expose training to seasonal and holiday conditions from different parts of 2025. This motivation does not demonstrate that holidays are balanced across the splits. Training includes months later than the February and September test periods, so seasonal profiles and learned OD/correlation graphs can incorporate later-year patterns. Keeping forecast windows within their assigned months does not remove this temporal limitation. We interpret the reported results as retrospective generalization across held-out months within 2025. Future-demand errors may be optimistic; the magnitude and direction of this effect have not been measured. These results do not establish prospective forecasting accuracy.",
+      "evidenceStatus": "Original benchmark retained; completed forward table evidence added with explicit provenance limits.",
+      "responseForProfessor": "We chose a nonchronological whole-month split to expose training to seasonal and holiday conditions from different parts of 2025. This motivation does not demonstrate that holidays are balanced across the splits. Training includes months later than the February and September test periods, so seasonal profiles and learned OD/correlation graphs can incorporate later-year patterns. Keeping forecast windows within their assigned months does not remove this temporal limitation. We interpret the reported results as retrospective generalization across held-out months within 2025. Future-demand errors may be optimistic; the magnitude and direction of this effect have not been measured. These results do not establish prospective forecasting accuracy. The completed companion is now reported separately in forwardEvidence: Jan\u2013Aug training, Sep\u2013Oct validation and Nov\u2013Dec test. The original experiment retains its own limitations; website current-date accuracy and checkpoint identity remain unverified.",
       "supportedClaim": "Held-out-month generalization within the supplied 2025 experiment.",
       "unsupportedClaims": [
         "Validated prediction on future unseen dates.",
@@ -271,13 +200,14 @@
       "remainingEvidence": [
         "Actual holiday and eligible-target coverage by split.",
         "A completed temporally ordered or prospective evaluation before claiming future-date accuracy."
-      ]
+      ],
+      "originalResponseForProfessor": "We chose a nonchronological whole-month split to expose training to seasonal and holiday conditions from different parts of 2025. This motivation does not demonstrate that holidays are balanced across the splits. Training includes months later than the February and September test periods, so seasonal profiles and learned OD/correlation graphs can incorporate later-year patterns. Keeping forecast windows within their assigned months does not remove this temporal limitation. We interpret the reported results as retrospective generalization across held-out months within 2025. Future-demand errors may be optimistic; the magnitude and direction of this effect have not been measured. These results do not establish prospective forecasting accuracy."
     },
     {
       "id": "marginal_graph_gain_and_complexity",
       "professorConcern": "Emphasize the small gain over the graph-free seasonal residual model and the effect of model complexity.",
-      "evidenceStatus": "Quantified from the complete published benchmark; graph-only effects and computational advantage are not established.",
-      "responseForProfessor": "The graph-free seasonal residual model is the strongest relevant control. Across the five reported horizons, the selected GNN lowers all-zone MAE by only 0.022–0.099 pickups per zone-hour, or approximately 0.61–2.91%. At 24 hours, its RMSE is higher: 11.185 versus 11.080. The selected GNN has 73,641 trainable parameters compared with 46,057 for the residual control, approximately 59.89% more, and their hidden widths differ (64 versus 48). The comparison therefore changes capacity as well as graph support, so the improvement cannot be attributed solely to the graph. These modest gains must be weighed against graph preparation, fitting time, memory and inference cost. Aggregate rounded scores do not establish statistical significance or computational superiority.",
+      "evidenceStatus": "Original benchmark retained; completed forward table evidence added with explicit provenance limits.",
+      "responseForProfessor": "The graph-free seasonal residual model is the strongest relevant control. Across the five reported horizons, the selected GNN lowers all-zone MAE by only 0.022\u20130.099 pickups per zone-hour, or approximately 0.61\u20132.91%. At 24 hours, its RMSE is higher: 11.185 versus 11.080. The selected GNN has 73,641 trainable parameters compared with 46,057 for the residual control, approximately 59.89% more, and their hidden widths differ (64 versus 48). The comparison therefore changes capacity as well as graph support, so the improvement cannot be attributed solely to the graph. These modest gains must be weighed against graph preparation, fitting time, memory and inference cost. Aggregate rounded scores do not establish statistical significance or computational superiority. The completed companion is now reported separately in forwardEvidence: Jan\u2013Aug training, Sep\u2013Oct validation and Nov\u2013Dec test. The original experiment retains its own limitations; website current-date accuracy and checkpoint identity remain unverified.",
       "supportedClaim": "Modestly lower reported MAE at all five horizons in the saved all-zone comparison.",
       "unsupportedClaims": [
         "The graph alone caused the improvement.",
@@ -289,13 +219,14 @@
         "A comparison with similar model capacity and controlled tuning budgets.",
         "Comparable graph-preparation, training, memory and inference measurements.",
         "Paired forecast errors or repeated runs to assess uncertainty."
-      ]
+      ],
+      "originalResponseForProfessor": "The graph-free seasonal residual model is the strongest relevant control. Across the five reported horizons, the selected GNN lowers all-zone MAE by only 0.022\u20130.099 pickups per zone-hour, or approximately 0.61\u20132.91%. At 24 hours, its RMSE is higher: 11.185 versus 11.080. The selected GNN has 73,641 trainable parameters compared with 46,057 for the residual control, approximately 59.89% more, and their hidden widths differ (64 versus 48). The comparison therefore changes capacity as well as graph support, so the improvement cannot be attributed solely to the graph. These modest gains must be weighed against graph preparation, fitting time, memory and inference cost. Aggregate rounded scores do not establish statistical significance or computational superiority."
     },
     {
       "id": "evaluated_model_vs_deployed_estimate",
       "professorConcern": "Clearly distinguish the evaluated forecasting model from the deployed application and its current-date estimates.",
-      "evidenceStatus": "Input regimes and evidence boundaries are explicit; current-date accuracy and benchmark-to-serving weight identity remain unverified.",
-      "responseForProfessor": "The benchmark evaluates historical hourly pickup forecasts using observed TLC histories, with the documented gap/DST processing and scoring masks. The deployed application currently supplies a historical weekly pickup profile mapped to the current date, combined with recent weather; it has no current observed-pickup feed. This is a different input regime, and its current-date accuracy has not been established. Matching architecture names, input lengths and horizons do not prove that the benchmark and deployed ONNX artifact contain the same weights. Historical benchmark scores are therefore reported separately from application estimates. Trip-cost calculations are a separate fare/weather calculation and are not evidence of demand-model accuracy.",
+      "evidenceStatus": "Original benchmark retained; completed forward table evidence added with explicit provenance limits.",
+      "responseForProfessor": "The benchmark evaluates historical hourly pickup forecasts using observed TLC histories, with the documented gap/DST processing and scoring masks. The deployed application currently supplies a historical weekly pickup profile mapped to the current date, combined with recent weather; it has no current observed-pickup feed. This is a different input regime, and its current-date accuracy has not been established. Matching architecture names, input lengths and horizons do not prove that the benchmark and deployed ONNX artifact contain the same weights. Historical benchmark scores are therefore reported separately from application estimates. Trip-cost calculations are a separate fare/weather calculation and are not evidence of demand-model accuracy. The completed companion is now reported separately in forwardEvidence: Jan\u2013Aug training, Sep\u2013Oct validation and Nov\u2013Dec test. The original experiment retains its own limitations; website current-date accuracy and checkpoint identity remain unverified.",
       "supportedClaim": "The application demonstrates explicitly labeled current-date estimates from historical-profile inputs and recent weather.",
       "unsupportedClaims": [
         "The website observes current pickup demand.",
@@ -306,7 +237,8 @@
       "remainingEvidence": [
         "Artifact hashes linking the evaluated checkpoint and deployed model, with export parity checks.",
         "Evaluation of the exact serving pipeline against observed demand before claiming current-date accuracy."
-      ]
+      ],
+      "originalResponseForProfessor": "The benchmark evaluates historical hourly pickup forecasts using observed TLC histories, with the documented gap/DST processing and scoring masks. The deployed application currently supplies a historical weekly pickup profile mapped to the current date, combined with recent weather; it has no current observed-pickup feed. This is a different input regime, and its current-date accuracy has not been established. Matching architecture names, input lengths and horizons do not prove that the benchmark and deployed ONNX artifact contain the same weights. Historical benchmark scores are therefore reported separately from application estimates. Trip-cost calculations are a separate fare/weather calculation and are not evidence of demand-model accuracy."
     }
   ],
   "importDecision": {
@@ -315,5 +247,317 @@
     "companionResultsImported": false,
     "reason": "The latest upload has incomplete code and no complete model-comparison evidence. Preserve the verified saved benchmark and report its limits."
   },
-  "conclusion": "The feedback is answered through explicit scope, numerical comparison and limitations. The evidence does not remove the methodological limitation or establish current-date accuracy. No new accuracy, significance or efficiency claim is introduced."
+  "conclusion": "The feedback is answered through explicit scope, numerical comparison and limitations. The evidence does not remove the methodological limitation or establish current-date accuracy. No new accuracy, significance or efficiency claim is introduced.",
+  "previousUploadReview": {
+    "filename": "Spatiotemporal_Urban_Mobility_Forecasting_Colab_GPU (2).ipynb",
+    "sha256": "95de7e174e7c0b15225bafef1a51c2e2167b8fde6a620216419db2d21d912037",
+    "cells": 52,
+    "role": "Incomplete supplied random-month notebook; not a completed replacement benchmark.",
+    "splitMethod": "seeded_whole_month_nonchronological",
+    "splitSeed": 42,
+    "trainingMonths": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "validationMonths": [
+      5,
+      11
+    ],
+    "testMonths": [
+      2,
+      9
+    ],
+    "syntaxErrors": [
+      {
+        "cellIndex": 44,
+        "cellNumber": 45,
+        "line": 1,
+        "error": "IndentationError",
+        "message": "unexpected indent"
+      },
+      {
+        "cellIndex": 45,
+        "cellNumber": 46,
+        "line": 1,
+        "error": "IndentationError",
+        "message": "unexpected indent"
+      },
+      {
+        "cellIndex": 47,
+        "cellNumber": 48,
+        "line": 1,
+        "error": "IndentationError",
+        "message": "unexpected indent"
+      },
+      {
+        "cellIndex": 48,
+        "cellNumber": 49,
+        "line": 1,
+        "error": "IndentationError",
+        "message": "unexpected indent"
+      }
+    ],
+    "missingDefinitions": [
+      "train_model",
+      "GCNGRU",
+      "GraphWaveNet",
+      "ResidualGraph"
+    ],
+    "missingCompanionArtifacts": [
+      "website-run.json",
+      "forward-website-results.zip",
+      "holiday_coverage.csv",
+      "accuracy_efficiency_comparison.csv"
+    ],
+    "freshCompleteTrainingVerified": false,
+    "metricsUsedForGraphComparison": false,
+    "qualification": "Saved outputs are not proof of a fresh successful execution. The latest upload does not contain a completed GNN-versus-seasonal-residual comparison and is not used to overwrite published metrics."
+  },
+  "latestUpload": {
+    "filename": "NYC_Taxi_T4_Forward_Holiday_Validation_(1).ipynb",
+    "sha256": "5624b07b6513a8ee25b9cb72a134a52f83be86a49e5bdddd02188c3a314fd675",
+    "bytes": 27630445,
+    "cells": 45,
+    "codeCells": 36,
+    "executedCodeCells": 36,
+    "cellsWithOutputs": 35,
+    "savedErrors": [],
+    "codeSha256": "56234a1ac11a44130645deecf05ade27838c7f620358c78448d9deb99513b0a6"
+  },
+  "forwardEvidence": {
+    "runId": "t4-forward-2025-20261210T220051395437Z",
+    "notebook": {
+      "filename": "NYC_Taxi_T4_Forward_Holiday_Validation_(1).ipynb",
+      "sha256": "5624b07b6513a8ee25b9cb72a134a52f83be86a49e5bdddd02188c3a314fd675",
+      "bytes": 27630445,
+      "cells": 45,
+      "codeCells": 36,
+      "executedCodeCells": 36,
+      "cellsWithOutputs": 35,
+      "savedErrors": [],
+      "codeSha256": "56234a1ac11a44130645deecf05ade27838c7f620358c78448d9deb99513b0a6"
+    },
+    "bundle": {
+      "filename": "forward-website-results.zip",
+      "sha256": "d2eec4e51b8ded5ab71e034b9d2b9ee4edede11e85ee6058a395be6e069004ec",
+      "bytes": 69330
+    },
+    "verification": {
+      "level": "tables-only",
+      "includedArtifacts": 7,
+      "metrics": 900,
+      "models": 18,
+      "tableHashesChecked": true,
+      "csvJsonValuesChecked": true,
+      "commonScoringMasksChecked": true,
+      "validationSelectionChecked": true,
+      "checkpointManifestSupplied": false,
+      "checkpointBytesSupplied": false,
+      "trainingIndependentlyReproduced": false,
+      "notebookPathInExport": "Protocol template identifier; not the hash of the supplied executed copy."
+    },
+    "limitations": [
+      "The user supplied a modified packaging cell using graph_validation.csv and omitting training_manifest.json.",
+      "Retained parquet/graph hashes are declarations; those bytes were not in the uploaded evidence ZIP.",
+      "Checkpoints were not supplied. No benchmark-to-serving weight identity is established."
+    ],
+    "selectedGnn": "Residual Graph (OD + correlation)",
+    "residualControl": "Seasonal residual (no graph)",
+    "comparison": [
+      {
+        "protocol": "forward",
+        "testMonths": "Nov, Dec 2025",
+        "horizon": 1,
+        "gnnMae": 4.478501748624967,
+        "controlMae": 4.632798426412121,
+        "absoluteMaeReduction": 0.15429667778715395,
+        "relativeMaeReductionPercent": 3.3305286262292455,
+        "gnnRmse": 13.999535416034828,
+        "controlRmse": 14.446471143398512,
+        "gnnParameters": 83673,
+        "controlParameters": 75481,
+        "gnnWidth": 64,
+        "controlWidth": 64
+      },
+      {
+        "protocol": "forward",
+        "testMonths": "Nov, Dec 2025",
+        "horizon": 3,
+        "gnnMae": 4.629240855090996,
+        "controlMae": 4.871932435062424,
+        "absoluteMaeReduction": 0.24269157997142798,
+        "relativeMaeReductionPercent": 4.981423351129011,
+        "gnnRmse": 14.551507290463848,
+        "controlRmse": 15.388590014169226,
+        "gnnParameters": 83673,
+        "controlParameters": 75481,
+        "gnnWidth": 64,
+        "controlWidth": 64
+      },
+      {
+        "protocol": "forward",
+        "testMonths": "Nov, Dec 2025",
+        "horizon": 6,
+        "gnnMae": 4.764204794559418,
+        "controlMae": 4.93065726048754,
+        "absoluteMaeReduction": 0.16645246592812235,
+        "relativeMaeReductionPercent": 3.375867701493074,
+        "gnnRmse": 15.045455814220205,
+        "controlRmse": 15.639192683289297,
+        "gnnParameters": 83673,
+        "controlParameters": 75481,
+        "gnnWidth": 64,
+        "controlWidth": 64
+      },
+      {
+        "protocol": "forward",
+        "testMonths": "Nov, Dec 2025",
+        "horizon": 12,
+        "gnnMae": 4.736975425683666,
+        "controlMae": 4.834833937343429,
+        "absoluteMaeReduction": 0.097858511659763,
+        "relativeMaeReductionPercent": 2.0240304616032545,
+        "gnnRmse": 14.80383423238657,
+        "controlRmse": 15.22817736245468,
+        "gnnParameters": 83673,
+        "controlParameters": 75481,
+        "gnnWidth": 64,
+        "controlWidth": 64
+      },
+      {
+        "protocol": "forward",
+        "testMonths": "Nov, Dec 2025",
+        "horizon": 24,
+        "gnnMae": 4.90657863129741,
+        "controlMae": 4.906704964390066,
+        "absoluteMaeReduction": 0.00012633309265641657,
+        "relativeMaeReductionPercent": 0.002574703259583533,
+        "gnnRmse": 15.708097895847992,
+        "controlRmse": 15.62074227206093,
+        "gnnParameters": 83673,
+        "controlParameters": 75481,
+        "gnnWidth": 64,
+        "controlWidth": 64
+      }
+    ],
+    "uncertainty": [
+      {
+        "horizon": 1,
+        "selectedGnn": "Residual Graph (OD + correlation)",
+        "control": "Seasonal residual (no graph)",
+        "blockDays": 7,
+        "replicates": 2000,
+        "seed": 42,
+        "maeReductionLower": 0.070911875242896,
+        "maeReductionUpper": 0.227294933718634,
+        "percentReductionLower": 1.524447752246391,
+        "percentReductionUpper": 4.79186981931502
+      },
+      {
+        "horizon": 3,
+        "selectedGnn": "Residual Graph (OD + correlation)",
+        "control": "Seasonal residual (no graph)",
+        "blockDays": 7,
+        "replicates": 2000,
+        "seed": 42,
+        "maeReductionLower": 0.144243999766843,
+        "maeReductionUpper": 0.352787696798625,
+        "percentReductionLower": 3.015921466844227,
+        "percentReductionUpper": 6.904202385804709
+      },
+      {
+        "horizon": 6,
+        "selectedGnn": "Residual Graph (OD + correlation)",
+        "control": "Seasonal residual (no graph)",
+        "blockDays": 7,
+        "replicates": 2000,
+        "seed": 42,
+        "maeReductionLower": 0.083124839290413,
+        "maeReductionUpper": 0.256792104287306,
+        "percentReductionLower": 1.689481366058134,
+        "percentReductionUpper": 5.09409050148592
+      },
+      {
+        "horizon": 12,
+        "selectedGnn": "Residual Graph (OD + correlation)",
+        "control": "Seasonal residual (no graph)",
+        "blockDays": 7,
+        "replicates": 2000,
+        "seed": 42,
+        "maeReductionLower": 0.038385480003836,
+        "maeReductionUpper": 0.178673140950792,
+        "percentReductionLower": 0.802903013913207,
+        "percentReductionUpper": 3.586681710315322
+      },
+      {
+        "horizon": 24,
+        "selectedGnn": "Residual Graph (OD + correlation)",
+        "control": "Seasonal residual (no graph)",
+        "blockDays": 7,
+        "replicates": 2000,
+        "seed": 42,
+        "maeReductionLower": -0.085963011669349,
+        "maeReductionUpper": 0.065125362891274,
+        "percentReductionLower": -1.726328752230179,
+        "percentReductionUpper": 1.36307060412342
+      }
+    ],
+    "efficiency": [
+      {
+        "model": "Residual Graph (OD + correlation)",
+        "parameters": 83673,
+        "fit_seconds": 101.85406462800164,
+        "cpu_median_ms": 29.641301000992826,
+        "cpu_p95_ms": 227.403466949454,
+        "cpu_threads": 2,
+        "batch_size": 1,
+        "zones": 263,
+        "history_hours": 168,
+        "artifact_bytes": 1074733,
+        "timing_scope": "warm CPU model + count conversion; excludes loading, input building and network",
+        "epochs_run": 22,
+        "best_epoch": 7,
+        "training_batch_size": 32,
+        "training_device": "cuda",
+        "cpu_precision": "float32",
+        "cuda_peak_allocated_mib": 474.9873046875,
+        "training_hardware": "Tesla T4",
+        "training_precision": "torch.float16",
+        "torch_version": "2.14.1+cu130",
+        "cpu_hardware": "x86_64",
+        "mean_test_mae": 4.703100291051292
+      },
+      {
+        "model": "Seasonal residual (no graph)",
+        "parameters": 75481,
+        "fit_seconds": 95.23697185200216,
+        "cpu_median_ms": 9.618223500183376,
+        "cpu_p95_ms": 10.172096049882384,
+        "cpu_threads": 2,
+        "batch_size": 1,
+        "zones": 263,
+        "history_hours": 168,
+        "artifact_bytes": 487957,
+        "timing_scope": "warm CPU model + count conversion; excludes loading, input building and network",
+        "epochs_run": 21,
+        "best_epoch": 6,
+        "training_batch_size": 32,
+        "training_device": "cuda",
+        "cpu_precision": "float32",
+        "cuda_peak_allocated_mib": 470.06298828125,
+        "training_hardware": "Tesla T4",
+        "training_precision": "torch.float16",
+        "torch_version": "2.14.1+cu130",
+        "cpu_hardware": "x86_64",
+        "mean_test_mae": 4.835385404739116
+      }
+    ],
+    "interpretation": "Modest short-horizon gains, essentially tied 24-hour all-cell MAE, worse 24-hour holiday MAE and RMSE, and higher complexity than the graph-free residual control. Scores across protocols are not a controlled before/after improvement."
+  }
 }

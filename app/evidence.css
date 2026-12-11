@@ -18,3 +18,7 @@
 @media(max-width:700px){.evidence-strip{grid-template-columns:minmax(0,1fr);padding:18px;gap:15px}.complexity-comparison{grid-template-columns:minmax(0,1fr)}.evaluation-limit h2{font-size:18px}}
 
 .notebook-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px;max-width:100%}.notebook-tabs button{white-space:normal}.notebook-view{border-top:1px solid #dbe6dd;padding-top:16px;min-width:0}.notebook-evaluations caption{text-align:left;color:#526259;padding:8px 0 12px}.notebook-evaluations th[scope=row]{text-align:left;font-weight:500}.notebook-evaluations details ul{line-height:1.7}
+
+.professor-response h3{margin-top:1.5rem}
+.professor-response .complexity-comparison{margin:1.1rem 0}
+.forward-caution{padding:1rem;border-left:3px solid #b17b34;background:rgba(177,123,52,.07);border-radius:0 10px 10px 0}

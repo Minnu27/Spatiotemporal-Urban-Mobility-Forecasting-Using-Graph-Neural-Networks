@@ -1,0 +1,6 @@
+horizon,selectedGnn,control,blockDays,replicates,seed,maeReductionLower,maeReductionUpper,percentReductionLower,percentReductionUpper
+1,Residual Graph (OD + correlation),Seasonal residual (no graph),7,2000,42,0.07091187524289587,0.2272949337186341,1.5244477522463906,4.7918698193150195
+3,Residual Graph (OD + correlation),Seasonal residual (no graph),7,2000,42,0.14424399976684288,0.3527876967986254,3.015921466844227,6.904202385804709
+6,Residual Graph (OD + correlation),Seasonal residual (no graph),7,2000,42,0.08312483929041302,0.2567921042873058,1.6894813660581345,5.09409050148592
+12,Residual Graph (OD + correlation),Seasonal residual (no graph),7,2000,42,0.03838548000383595,0.1786731409507919,0.8029030139132068,3.5866817103153217
+24,Residual Graph (OD + correlation),Seasonal residual (no graph),7,2000,42,-0.08596301166934887,0.06512536289127434,-1.7263287522301791,1.3630706041234195

@@ -1,0 +1,38 @@
+{
+  "runId": "t4-forward-2025-20261210T220051395437Z",
+  "notebook": {
+    "filename": "NYC_Taxi_T4_Forward_Holiday_Validation_(1).ipynb",
+    "sha256": "5624b07b6513a8ee25b9cb72a134a52f83be86a49e5bdddd02188c3a314fd675",
+    "bytes": 27630445,
+    "cells": 45,
+    "codeCells": 36,
+    "executedCodeCells": 36,
+    "cellsWithOutputs": 35,
+    "savedErrors": [],
+    "codeSha256": "56234a1ac11a44130645deecf05ade27838c7f620358c78448d9deb99513b0a6"
+  },
+  "bundle": {
+    "filename": "forward-website-results.zip",
+    "sha256": "d2eec4e51b8ded5ab71e034b9d2b9ee4edede11e85ee6058a395be6e069004ec",
+    "bytes": 69330
+  },
+  "verification": {
+    "level": "tables-only",
+    "includedArtifacts": 7,
+    "metrics": 900,
+    "models": 18,
+    "tableHashesChecked": true,
+    "csvJsonValuesChecked": true,
+    "commonScoringMasksChecked": true,
+    "validationSelectionChecked": true,
+    "checkpointManifestSupplied": false,
+    "checkpointBytesSupplied": false,
+    "trainingIndependentlyReproduced": false,
+    "notebookPathInExport": "Protocol template identifier; not the hash of the supplied executed copy."
+  },
+  "limitations": [
+    "The user supplied a modified packaging cell using graph_validation.csv and omitting training_manifest.json.",
+    "Retained parquet/graph hashes are declarations; those bytes were not in the uploaded evidence ZIP.",
+    "Checkpoints were not supplied. No benchmark-to-serving weight identity is established."
+  ]
+}

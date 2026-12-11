@@ -11,8 +11,10 @@ const hash=z.string().regex(/^[a-f0-9]{64}$/);
 const basename=z.string().regex(/^[a-zA-Z0-9_.-]+$/).refine(s=>s!=='.'&&s!=='..');
 export const requiredBundleFiles=['benchmark.csv','holiday_coverage.csv','holiday_calendar.csv','graph_audit.csv',
   'accuracy_efficiency_comparison.csv','holiday_residual_uncertainty.csv','training_manifest.json','graph_build.json'];
+export const tableOnlyBundleFiles=['benchmark.csv','holiday_coverage.csv','holiday_calendar.csv','graph_validation.csv',
+  'accuracy_efficiency_comparison.csv','holiday_residual_uncertainty.csv','graph_build.json'];
 export const forwardRunSchema=z.object({
- schemaVersion:z.literal(1),protocol:z.literal('forward'),runId:z.string().regex(/^forward-2025-[a-zA-Z0-9]+$/),year:z.literal(2025),
+ schemaVersion:z.literal(1),protocol:z.literal('forward'),runId:z.string().regex(/^(?:t4-)?forward-2025-[a-zA-Z0-9]+$/),year:z.literal(2025),
  completedAt:z.iso.datetime({offset:true}),notebookPath:z.literal(forwardNotebook),
  splitMonths:z.object({train:z.array(z.number().int().min(1).max(12)),val:z.array(z.number().int().min(1).max(12)),test:z.array(z.number().int().min(1).max(12))}).strict(),
  horizons:z.array(horizon).length(5),baseHistory:z.literal(12),residualHistory:z.literal(168),residualWidth:z.literal(64),
@@ -29,8 +31,8 @@ export const forwardRunSchema=z.object({
    timing_scope:z.string().min(1)}).passthrough()).min(12).max(18),
  uncertainty:z.array(z.object({horizon,selectedGnn:name,control:name,blockDays:z.literal(7),replicates:integer.min(1800),seed:z.literal(42),
    maeReductionLower:z.number().finite(),maeReductionUpper:z.number().finite(),percentReductionLower:z.number().finite(),percentReductionUpper:z.number().finite()}).strict()).length(5),
- artifactHashes:z.array(z.object({path:basename,sha256:hash,bytes:integer.positive()}).strict()).min(20).max(100),
- bundleFiles:z.array(basename).length(8),environment:z.record(z.string(),z.string().max(300)),limitations:z.array(z.string().min(1).max(1000)).min(5).max(20),
+ artifactHashes:z.array(z.object({path:basename,sha256:hash,bytes:integer.positive()}).strict()).min(7).max(100),
+ bundleFiles:z.array(basename).min(7).max(8),environment:z.record(z.string(),z.string().max(300)),limitations:z.array(z.string().min(1).max(1000)).min(1).max(20),
 }).strict().superRefine((run,ctx)=>{
  const fail=(message:string)=>ctx.addIssue({code:'custom',message});
  if(JSON.stringify(run.splitMonths)!==JSON.stringify({train:[1,2,3,4,5,6,7,8],val:[9,10],test:[11,12]}))fail('Expected the declared earlier-train, later-validation, later-test split');
@@ -76,8 +78,13 @@ export const forwardRunSchema=z.object({
  if([...run.graphs.map(g=>g.graph)].sort().join('|')!==['Contiguity','Distance (kNN)','OD flow','Correlation'].sort().join('|'))fail('All four graph audits are required');
  for(const g of run.graphs)if(g.min_weight>g.max_weight)fail('Invalid graph weight range');
  if(new Set(run.artifactHashes.map(a=>a.path)).size!==run.artifactHashes.length)fail('Duplicate artifact hash');
- if([...run.bundleFiles].sort().join('|')!==[...requiredBundleFiles].sort().join('|'))fail('Incomplete evidence bundle');
+ const files=[...run.bundleFiles].sort().join('|');
+ const full=files===[...requiredBundleFiles].sort().join('|');
+ const tablesOnly=files===[...tableOnlyBundleFiles].sort().join('|');
+ if(!full&&!tablesOnly)fail('Incomplete or unsupported evidence bundle');
+ if(full&&(run.artifactHashes.length<20||run.limitations.length<5))fail('The checkpoint-manifest export is incomplete');
  for(const file of run.bundleFiles)if(!run.artifactHashes.some(a=>a.path===file))fail('Missing evidence-file hash');
 });
 export type ForwardRun=z.infer<typeof forwardRunSchema>;
-export type ForwardSnapshot={status:'pending';run:null;source:null}|{status:'imported';run:ForwardRun;source:{sha256:string;path:string;importedAt:string}};
+export type EvidenceVerification='checkpoint-manifest'|'tables-only';
+export type ForwardSnapshot={status:'pending';run:null;source:null}|{status:'imported';run:ForwardRun;source:{sha256:string;path:string;importedAt:string;verification?:EvidenceVerification}};

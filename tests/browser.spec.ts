@@ -154,7 +154,7 @@ test('mobile layout fits viewport and navigation works',async({page})=>{
 test('Research filters actual five-horizon metrics and exposes event weaknesses',async({page})=>{
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
  await page.goto(baseUrl);await page.getByRole('button',{name:'Research',exact:true}).click();
- await expect(page.getByText('Saved notebook benchmark · February and September 2025 test months',{exact:true})).toBeVisible();
+ await expect(page.getByText('Saved notebook benchmark + completed forward holdout',{exact:true})).toBeVisible();
  await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();
  await expect(page.locator('.research-selection')).toContainText('3.590');
  await expect(page.locator('.research-selection')).toContainText('Residual Graph (distance + OD)');
@@ -311,4 +311,27 @@ test('Research presents the paper architecture and experiment months', async ({p
  await expect(calendar.getByRole('heading')).toHaveText('May · Validation');
  await expect(calendar).toContainText('May, Nov 2025');
  await expect(calendar).toContainText('1,082');
+});
+
+test('completed forward feedback shows the tradeoffs and 24-hour holiday loss on desktop and mobile',async({page})=>{
+ const evidence=forwardSnapshot as ForwardSnapshot;
+ if(evidence.status!=='imported'||!evidence.run.runId.startsWith('t4-'))return;
+ await page.goto(baseUrl);
+ await page.getByRole('button',{name:'Research',exact:true}).click();
+ const response=page.getByRole('region',{name:'Response to the professor’s feedback'});
+ await expect(response).toContainText('83,673');await expect(response).toContainText('75,481');
+ await expect(response).toContainText('10.85%');await expect(response).toContainText('3.08×');
+ await expect(response).toContainText('0.0026%');await expect(response).toContainText('7.66% higher');
+ await expect(response).toContainText('no checkpoint manifest');
+ const evaluation=page.getByRole('region',{name:'Two notebook evaluations'});
+ await expect(evaluation.getByRole('heading',{name:'Forward holdout · November–December 2025'})).toBeVisible();
+ await evaluation.getByLabel('Forward horizon',{exact:true}).selectOption('24');
+ await evaluation.getByLabel('Forward subset',{exact:true}).selectOption('holiday');
+ await expect(evaluation.locator('.forward-control')).toContainText('7.66% higher');
+ await evaluation.getByLabel('Forward subset',{exact:true}).selectOption('all');
+ await expect(evaluation).toContainText('[-0.086, 0.065]');
+ await evaluation.getByRole('button',{name:'Random months · published'}).click();
+ await expect(evaluation.getByRole('heading',{name:'Published random-month evidence'})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });

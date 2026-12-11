@@ -23,3 +23,17 @@ export function forwardFixture():ForwardRun{
  uncertainty:evaluationHorizons.map(horizon=>({horizon,selectedGnn,control:residualControl,blockDays:7,replicates:2000,seed:42,maeReductionLower:-.2,maeReductionUpper:.1,percentReductionLower:-20,percentReductionUpper:10})),
  artifactHashes:[...requiredBundleFiles,...Array.from({length:12},(_,i)=>`fixture-${i}.pt`)].map(path=>({path,sha256:'a'.repeat(64),bytes:1})),bundleFiles:[...requiredBundleFiles],environment:{fixture:'not research evidence'},limitations:Array.from({length:5},(_,i)=>`Fixture limitation ${i}`)};
 }
+
+// Serialize actual fixture values so import tests exercise CSV/JSON agreement too.
+export function fixtureCsv(records:object[]):string{
+ const rows=records as Record<string,unknown>[],headers=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+ const value=(v:unknown)=>{const s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;};
+ return [headers.join(','),...rows.map(r=>headers.map(h=>value(r[h])).join(','))].join('\n')+'\n';
+}
+export function fixtureAttachment(run:ForwardRun,name:string):string{
+ const tables:Record<string,object[]>={'benchmark.csv':run.metrics,'holiday_coverage.csv':run.coverage,'holiday_calendar.csv':run.holidays,
+  'graph_audit.csv':run.graphs,'graph_validation.csv':run.graphs,'accuracy_efficiency_comparison.csv':run.efficiency,'holiday_residual_uncertainty.csv':run.uncertainty};
+ if(name==='training_manifest.json')return JSON.stringify({split_months:run.splitMonths,horizons:run.horizons,model_files:{'fixture-0.pt':'a'.repeat(64)}});
+ if(name==='graph_build.json')return JSON.stringify(run.graphConstruction);
+ return fixtureCsv(tables[name]);
+}
