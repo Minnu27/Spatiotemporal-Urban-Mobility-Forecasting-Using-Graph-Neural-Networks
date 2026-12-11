@@ -5,9 +5,29 @@ The website uses two separate sources of research evidence. Colab performs train
 | Source | Purpose | Current status |
 | --- | --- | --- |
 | Root `Spatiotemporal_Urban_Mobility_Forecasting_System_using_Graph_Neural_Networks_(GNNs).ipynb` | Published random-month study, with February/September 2025 test months | Saved 18-model, five-horizon benchmark imported through `scripts/sync-research.py` |
-| `notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb` | Companion with earlier training and November/December test months, holiday coverage and cost analysis | Code supplied; train and import its completed evidence bundle |
+| `notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb` | Companion with earlier training and November/December test months, holiday coverage and cost analysis | Completed T4 run imported: 18 models, five horizons, 900 validation/test metric rows; table-level verification |
 
 The existing `Random_Months_Enhanced` template remains available separately. It is a different 9/1/2, three-horizon configuration and does not inherit either evaluation's scores. The published random-month notebook and its archive are preserved unchanged.
+
+## Imported T4 run and response to feedback
+
+The current forward run is `t4-forward-2025-20261210T220051395437Z`. The supplied executed notebook records all 36 code cells as executed, no saved error outputs, and T4 CUDA/FP16 neural training plus OpenCL LightGBM. Its file hash and the uploaded ZIP hash are recorded in `data/evaluations/forward-2025/source-review.json`. The executed 27 MB notebook and model weights are retained separately; only evidence tables and provenance are committed here.
+
+The random-month results are unchanged. Within the new forward holdout, the validation-selected OD + correlation residual GNN reduces all-cell MAE by 3.33%, 4.98%, 3.38%, 2.02% and 0.0026% versus the graph-free seasonal residual control at 1/3/6/12/24 hours. The 24-hour paired interval includes zero; its RMSE is higher and holiday MAE is 7.66% higher. Widths now both equal 64, but parameter counts are 83,673 versus 75,481 (+10.85%). Warm CPU median inference is 29.64 versus 9.62 ms. These are modest gains with additional cost, not evidence of universal GNN superiority. Spatial LightGBM has lower mean test MAE across horizons, while the selected GNN has lower measured fitting and warm CPU inference time than that LightGBM model bank.
+
+The supplied packaging cell uses `graph_validation.csv` and omits `training_manifest.json`. The importer accepts this exact seven-file layout only with `--allow-table-only`. It verifies the seven attachment hashes, CSV/JSON values, all models/horizons, common scoring masks and validation-based selection, and labels the result **tables-only**. It does not manufacture checkpoint hashes or treat declared hashes of unbundled parquet/graph files as verified bytes. The website adds the methodological limitations even though the supplied JSON contains only one limitation sentence.
+
+For this supplied layout:
+
+```bash
+npm run research:import -- --allow-table-only /absolute/path/to/unzipped/website-run.json
+python scripts/review-completed-forward.py /path/to/executed.ipynb /path/to/forward-website-results.zip
+npm run research:check
+```
+
+The standard eight-file exporter with a checkpoint manifest remains supported without that flag. A supplied checkpoint manifest can link declared checkpoint hashes; it still does not independently reproduce training or verify the retained weights on another machine.
+
+The T4 baseline uses sparse one-hot zone identities to keep all 263 zones while avoiding the large-category GPU path. This differs from the earlier LightGBM categorical feature representation. Numeric `max_bin=255`, 127 leaves, a 1,500-round cap and validation stopping remain recorded. Across-notebook accuracy differences therefore cannot be attributed solely to the split or GPU hardware. Warm CPU inference excludes model loading, feature preparation and network time; tail timing variability is visible in the p95 measurements.
 
 ## 1. Train in Google Colab
 
@@ -49,7 +69,7 @@ npm run build
 
 In Windows PowerShell, use `$env:ONNXRUNTIME_NODE_INSTALL="skip"` followed by `npm ci`, and quote any path containing spaces. If the repository is already cloned, pull the latest `main` before creating your branch.
 
-The importer rejects missing models/horizons, nonfinite or negative metrics, duplicate records, incompatible splits, inconsistent holiday counts, different scoring masks across models, GNN selection that contradicts validation MAE, and changed evidence attachments. It copies only allowlisted tables. It does not execute notebook code, change the original benchmark, upload data to another service or replace serving weights. Supplied exports are not independently reproduced training results; retain the executed notebook for review.
+The importer cross-checks the CSV values against JSON as well as file hashes. It rejects missing models/horizons, nonfinite or negative metrics, duplicate records, incompatible splits, inconsistent holiday counts, different scoring masks across models, GNN selection that contradicts validation MAE, and changed evidence attachments. It copies only allowlisted tables. It does not execute notebook code, change the original benchmark, upload data to another service or replace serving weights. Supplied exports are not independently reproduced training results; retain the executed notebook for review.
 
 Generated changes are limited to:
 

@@ -118,3 +118,17 @@ test('weather questions retrieve the named NYC zone forecast without fetching al
  context.mock.method(globalThis,'fetch',async(input:RequestInfo|URL)=>{assert.match(String(input),/api.open-meteo.com/);calls++;return Response.json({hourly_units:{temperature_2m:'°C',precipitation:'mm',snowfall:'cm',wind_speed_10m:'km/h'},hourly:{time,temperature_2m:values(12),precipitation:values(0),snowfall:values(0),wind_speed_10m:values(10),weather_code:values(1)}});});
  const result=await chatContext('What is the weather at JFK Airport in 6 hours?',[]);assert.equal(calls,1);const doc=JSON.parse(result.structured[0].text);assert.equal(doc.location,'JFK Airport');assert.equal(doc.state,'forecast');assert.equal(doc.weather.temperatureC,12);assert.ok(Date.parse(doc.departure)>Date.now()+5*3600000);
 });
+
+test('completed forward evidence exposes costs, holiday losses and its provenance independently of random months',async()=>{
+ const snapshot=(await import('../data/forward-evaluation.json')).default;
+ const {forwardRunSchema}=await import('../lib/research-evaluation');
+ if(snapshot.status!=='imported')return;
+ const run=forwardRunSchema.parse(snapshot.run);
+ const docs=companionDocuments({status:'imported',run,source:{path:'fixture',sha256:'a'.repeat(64),importedAt:run.completedAt}});
+ const protocols=JSON.parse(docs.find(d=>d.id==='two-notebook-protocols')!.text).experiments;
+ assert.equal(protocols.find((p:{id:string})=>p.id==='forward-companion').status,'imported');
+ const response=JSON.parse(docs.find(d=>d.id==='forward-professor-response')!.text);
+ assert.equal(response.protocol,'forward');assert.equal(response.runId,run.runId);
+ assert.equal(response.comparison.length,5);assert.match(response.qualification,/Not a controlled improvement/);
+ assert.ok(!docs.find(d=>d.id==='forward-professor-response')!.text.includes('3.301'));
+});

@@ -35,17 +35,17 @@ export function corpus(alerts: AlertResult): Document[] {
     url:'/api/alerts',kind:'alert'}]:[];
   const notebookUrl=`https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks/blob/${research.notebook.commit}/${encodeURIComponent(research.notebook.path)}`;
   const researchResults=research.experiment.models.flatMap(model=>['all','active','events'].map(subset=>({
-    id:'research-result:'+model+':'+subset,title:`${model} · ${subset} held-out test results`,kind:'research',url:notebookUrl,
+    id:'research-result:'+model+':'+subset,title:`Random-month study: ${model} · ${subset} held-out test results`,kind:'research',url:notebookUrl,
     text:JSON.stringify({model,subset,testMonths:'February and September 2025',reportedPrecisionDecimals:3,independentlyReproduced:false,
       results:research.results.rows.filter(row=>row.model===model&&row.subset===subset).map(({horizon,mae,rmse,wmape})=>({horizon,mae,rmse,wmape})),
       qualification:'Historical seeded-month benchmark. WMAPE is a ratio. Not current observed demand or prospective deployment accuracy.'})
   })));
-  return [...knowledge,...companionDocuments(),...liveSummary, {id:'research-status',title:'New notebook research run and selection status',text:JSON.stringify({status:research.status,dataset:research.dataset,
+  return [...knowledge,...companionDocuments(),...liveSummary, {id:'research-status',title:'Published random-month notebook research run and selection status',text:JSON.stringify({status:research.status,dataset:research.dataset,
     inputHours:research.experiment.inputHours,selectedModelInputHours:research.experiment.selectedModelInputHours,evaluationHorizons:research.experiment.evaluationHorizons,
     splitMethod:research.experiment.splitMethod,splitSeed:research.experiment.splitSeed,splits:research.experiment.splits,
     selectedGnn:research.results.selectedGnn,selectedBaseline:research.results.selectedBaseline,winnerByHorizon:research.results.winnerByHorizon,
     rowCount:research.results.rows.length,limitations:research.limitations.slice(0,6)}),url:notebookUrl,kind:'research'},
-    {id:'graph-contribution',title:'Marginal graph gain, seasonal residual control and model complexity',kind:'research',url:notebookUrl,
+    {id:'graph-contribution',title:'Random-month study: marginal graph gain, seasonal residual control and model complexity',kind:'research',url:notebookUrl,
       text:JSON.stringify({control:research.graphContribution.control,rows:research.graphContribution.rows,
         selectedHiddenWidth:research.graphContribution.selectedHiddenWidth,controlHiddenWidth:research.graphContribution.controlHiddenWidth,
         selectedParameters:research.graphContribution.selectedParameters,controlParameters:research.graphContribution.controlParameters,

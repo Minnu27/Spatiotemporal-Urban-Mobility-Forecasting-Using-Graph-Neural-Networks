@@ -10,7 +10,7 @@ import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {forwardRunSchema,forwardNotebook} from '../lib/research-evaluation';
 import NotebookEvaluations from '../components/notebook-evaluations';
-import {forwardFixture} from './forward-fixture';
+import {forwardFixture,fixtureAttachment} from './forward-fixture';
 import {companionDocuments} from '../lib/evaluation-documents';
 
 test('forward import requires complete models, validation selection and consistent masks',()=>{
@@ -54,7 +54,7 @@ test('CLI verifies attachment hashes, preserves original results and weights, an
   writeFileSync(join(temp,'data/research.json'),'original benchmark sentinel');mkdirSync(join(temp,'model'));writeFileSync(join(temp,'model/forecast.onnx'),'serving weight sentinel');
   mkdirSync(join(temp,'download'));const run=forwardFixture();
   for(const file of run.bundleFiles){
-   const content=file==='training_manifest.json'?JSON.stringify({split_months:run.splitMonths,horizons:run.horizons,model_files:{'fixture-0.pt':'a'.repeat(64)}}):'Fixture table\n';
+   const content=fixtureAttachment(run,file);
    writeFileSync(join(temp,'download',file),content);
    Object.assign(run.artifactHashes.find(a=>a.path===file)!,{sha256:createHash('sha256').update(content).digest('hex'),bytes:Buffer.byteLength(content)});
   }
@@ -64,5 +64,40 @@ test('CLI verifies attachment hashes, preserves original results and weights, an
   const state=readFileSync(join(temp,'data/forward-evaluation.json'),'utf8');
   writeFileSync(join(temp,'download/benchmark.csv'),'Changed attachment');assert.notEqual(runCli([input]).status,0);assert.equal(readFileSync(join(temp,'data/forward-evaluation.json'),'utf8'),state);
   writeFileSync(join(temp,'data/evaluations/forward-2025/benchmark.csv'),'Changed committed attachment');assert.notEqual(runCli(['--check']).status,0);
+ }finally{rmSync(temp,{recursive:true,force:true});}
+});
+
+test('supplied T4 table-only evidence is verified without inventing a checkpoint manifest',async()=>{
+ const {readEvaluationBundle,parseEvidenceCsv,verifyTable}=await import('../lib/evaluation-bundle');
+ const {forwardFindings}=await import('../lib/forward-findings');
+ const path=resolve('data/evaluations/forward-2025/website-run.json');
+ const raw=JSON.parse(readFileSync(path,'utf8'));
+ if(!raw.runId.startsWith('t4-'))return; // The disposable CI fixture exercises the other accepted format.
+ await assert.rejects(readEvaluationBundle(path),/allow-table-only/);
+ const {run,verification}=await readEvaluationBundle(path,{allowTableOnly:true});
+ assert.equal(verification,'tables-only');assert.equal(run.metrics.length,900);
+ const findings=forwardFindings(run);
+ assert.ok(Math.abs(findings.parameterIncreasePercent-10.852) < .01);
+ assert.ok(findings.cpuLatencyRatio>3&&findings.cpuLatencyRatio<3.1);
+ assert.ok(findings.holiday24.increasePercent>7.65&&findings.holiday24.increasePercent<7.66);
+ assert.ok(findings.rows[4].reductionPercent<.003);
+ assert.ok(findings.rows[4].gnnRmse>findings.rows[4].controlRmse);
+ assert.ok(findings.meanSpatialMae<findings.meanGnnMae);
+ assert.deepEqual(parseEvidenceCsv('name,value\r\n"Graph, with ""quotes""",1\r\n'),[{name:'Graph, with "quotes"',value:'1'}]);
+ assert.throws(()=>verifyTable('name,value\nexample,2\n',[{name:'example',value:1}],['name'],'fixture'),/values disagree/);
+});
+
+test('CSV values are checked even when an attachment has been rehashed',async()=>{
+ const {readEvaluationBundle}=await import('../lib/evaluation-bundle');
+ const temp=mkdtempSync(join(tmpdir(),'research-semantic-')),run=forwardFixture();
+ try{
+  for(const name of run.bundleFiles){
+   let content=fixtureAttachment(run,name);
+   if(name==='benchmark.csv')content=content.replace(',1.2,',',1.3,');
+   writeFileSync(join(temp,name),content);
+   Object.assign(run.artifactHashes.find(a=>a.path===name)!,{sha256:createHash('sha256').update(content).digest('hex'),bytes:Buffer.byteLength(content)});
+  }
+  const path=join(temp,'website-run.json');writeFileSync(path,JSON.stringify(run));
+  await assert.rejects(readEvaluationBundle(path),/CSV and JSON values disagree/);
  }finally{rmSync(temp,{recursive:true,force:true});}
 });

@@ -1,0 +1,5 @@
+graph,nodes,edges,components,isolated_zones,min_weight,max_weight
+Contiguity,263,672,3,,0.0,1.0
+Distance (kNN),263,1254,1,,0.0,0.9767661844454688
+OD flow,263,2300,3,"103,104",0.0,1.0
+Correlation,263,2420,4,"103,104,110",0.0,1.0

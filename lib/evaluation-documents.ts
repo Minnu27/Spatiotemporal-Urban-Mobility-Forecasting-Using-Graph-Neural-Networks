@@ -1,6 +1,7 @@
 import snapshot from '@/data/forward-evaluation.json';
 import research from '@/data/research.json';
 import type {ForwardSnapshot} from './research-evaluation';
+import {forwardFindings,forwardVerification,remainingForwardLimits} from './forward-findings';
 import type {Document} from './types';
 
 export function companionDocuments(state:ForwardSnapshot=snapshot as ForwardSnapshot):Document[]{
@@ -15,17 +16,22 @@ export function companionDocuments(state:ForwardSnapshot=snapshot as ForwardSnap
     splitMonths:{train:[1,2,3,4,5,6,7,8],val:[9,10],test:[11,12]},
     splitDescription:{train:'January–August 2025',val:'September–October 2025',test:'November–December 2025'},
     residualWidths:{graph:64,noGraph:64},
-    result:state.status==='pending'?'No forward accuracy, holiday-error or cost results have been imported.':`Imported supplied run ${state.run.runId}, without independent retraining.`}],
+    result:state.status==='pending'?'No forward accuracy, holiday-error or cost results have been imported.':`Imported supplied run ${state.run.runId}, without independent retraining; ${forwardVerification(state.run)} verification.`}],
    rationale:'The random-month design was chosen to expose training to seasonal and holiday conditions across the year. Holiday balance is not guaranteed.',
    coverage:'Only one year is available. Independent occurrences of each annual holiday cannot appear in every split.',
    interpretation:'The protocols use different test dates and residual widths. Numerical differences are not a controlled model improvement. Research import does not change serving weights or establish current-date accuracy.'})};
  if(state.status==='pending')return [status];
- const run=state.run;
+ const run=state.run,findings=forwardFindings(run);
  const docs=run.models.map(model=>({id:`forward-result:${model}`,title:`Forward evaluation: ${model} · later-month and holiday errors`,kind:'research',url,
   text:JSON.stringify({runId:run.runId,model,testMonths:'November–December 2025',selectedGnn:run.selectedGnn,
    results:run.metrics.filter(r=>r.model===model&&r.split==='test'&&['all','holiday'].includes(r.subset)).map(({subset,horizon,mae,rmse,wmape,cells})=>({subset,horizon,mae,rmse,wmape,cells})),
    qualification:'Separate forward holdout; supplied completed export, not independently reproduced. Not current-date application accuracy.'})}));
- return [status,{id:'forward-holiday-coverage',title:'Forward holiday target coverage, graph cost and residual-control intervals',kind:'research',url,
+ return [status,{id:'forward-professor-response',title:'Completed forward experiment: professor feedback, graph-free control, modest graph gain and complexity',kind:'research',url,
+  text:JSON.stringify({protocol:'forward',runId:run.runId,testMonths:'November–December 2025',selectedOn:'mean validation MAE',selectedGnn:run.selectedGnn,
+   residualControl:run.residualControl,comparison:findings.rows,parameterIncreasePercent:findings.parameterIncreasePercent,
+   cpuLatencyRatio:findings.cpuLatencyRatio,holiday24:findings.holiday24,meanGnnMae:findings.meanGnnMae,meanSpatialMae:findings.meanSpatialMae,
+   qualification:'Small short-horizon gains; essentially tied 24-hour all-cell MAE; worse 24-hour holiday error and RMSE. More parameters and slower local CPU inference than the residual control. LightGBM is more accurate on mean test MAE. Not a controlled improvement over the random-month run or measured current-date accuracy.',
+   verification:findings.verification})},{id:'forward-holiday-coverage',title:'Forward holiday target coverage, graph cost and residual-control intervals',kind:'research',url,
   text:JSON.stringify({coverage:run.coverage.filter(c=>c.horizon===1),uncertainty:run.uncertainty,
-   efficiency:run.efficiency.filter(c=>[run.selectedGnn,run.residualControl].includes(c.model)),limitations:run.limitations})},...docs];
+   efficiency:run.efficiency.filter(c=>[run.selectedGnn,run.residualControl].includes(c.model)),limitations:remainingForwardLimits(run)})},...docs];
 }
