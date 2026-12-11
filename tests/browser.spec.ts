@@ -1,5 +1,6 @@
 import research from '../data/research.json';
 import paper from '../data/research-paper.json';
+import {forwardNotebookLinks} from '../lib/forward-notebook-source';
 import forwardSnapshot from '../data/forward-evaluation.json';
 import type {ForwardSnapshot} from '../lib/research-evaluation';
 import { test, expect } from '@playwright/test';
@@ -364,6 +365,8 @@ test('follow-up findings show tradeoffs and holiday errors on desktop and mobile
  await expect(response).toContainText('no checkpoint manifest');
  const evaluation=page.getByRole('region',{name:'Follow-up validation'});
  await expect(evaluation.getByRole('heading',{name:'Forward holdout · November–December 2025'})).toBeVisible();
+ await expect(evaluation.getByRole('link',{name:'Open chronological notebook in Colab'})).toHaveAttribute('href',forwardNotebookLinks.colab);
+ await expect(evaluation.getByRole('link',{name:'Complete original notebook archive'})).toHaveAttribute('href',forwardNotebookLinks.archive);
  await evaluation.getByLabel('Forward horizon',{exact:true}).selectOption('24');
  await evaluation.getByLabel('Forward subset',{exact:true}).selectOption('holiday');
  await expect(evaluation.locator('.forward-control')).toContainText('7.66% higher');

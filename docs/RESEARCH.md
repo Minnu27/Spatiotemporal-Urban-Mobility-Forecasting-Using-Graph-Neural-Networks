@@ -47,7 +47,7 @@ GPU epoch-duration sums and CPU LightGBM pipeline durations have different scope
 
 The completed T4 run `t4-forward-2025-20261210T220051395437Z` appears after the paper’s conclusion as a separate study. It trains on Jan–Aug, validates on Sep–Oct and tests Nov–Dec 2025. It contains 900 validation/test rows with holiday coverage, paired block intervals and cost measurements. Its graph-free and graph residual models both use width 64, but parameter counts still differ. Its recurrent residual implementation and LightGBM budget/representation also differ from the paper’s attention residual and CPU tree configuration. Across-study differences are not a controlled before/after improvement.
 
-The supplied export is tables-only: seven attachment hashes and CSV/JSON values are verified, but no checkpoint manifest or weight bytes were supplied. Training was not independently reproduced. Detailed import instructions and scope are in [TWO_NOTEBOOKS.md](TWO_NOTEBOOKS.md). The canonical forward notebook was deleted from main; the local generator can recreate a training template without restoring it as a tracked file. Evidence imports do not require a local notebook file.
+The supplied export is tables-only: seven attachment hashes and CSV/JSON values are verified, but no checkpoint manifest or weight bytes were supplied. Training was not independently reproduced. Detailed import instructions and scope are in [TWO_NOTEBOOKS.md](TWO_NOTEBOOKS.md). The supplied completed notebook is available at `notebooks/NYC_Taxi_T4_Forward_Holiday_Validation_Executed.ipynb`. Its 45 cells retain all 36 code cells, execution counts, training logs and result tables. Large display outputs are externalized to `notebooks/original/NYC_Taxi_T4_Forward_Holiday_Validation.ipynb.xz`, which restores the exact 27,630,445-byte upload (SHA-256 `5624b07b6513a8ee25b9cb72a134a52f83be86a49e5bdddd02188c3a314fd675`). `data/forward-notebook-source.json` records both copies and a pinned source commit. Run `python scripts/check-forward-notebook.py --check` to verify all sources and saved tables, or `--restore full-forward-notebook.ipynb` to restore the complete original. No code or training comments were rewritten. The separate generated template remains absent from main; evidence imports do not require it.
 
 ## System design
 
@@ -65,6 +65,7 @@ The supplied `Spatiotemporal_Urban_Mobility_Forcasting_GNNs (1).ipynb` contains 
 
 ```bash
 python scripts/sync-research.py --check
+python scripts/check-forward-notebook.py --check
 npm run research:check
 npm run typecheck
 npm test

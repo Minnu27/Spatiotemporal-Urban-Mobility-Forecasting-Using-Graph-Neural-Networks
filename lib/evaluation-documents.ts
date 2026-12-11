@@ -3,6 +3,7 @@ import research from '@/data/research.json';
 import type {ForwardSnapshot} from './research-evaluation';
 import {forwardFindings,forwardVerification,remainingForwardLimits} from './forward-findings';
 import type {Document} from './types';
+import {forwardNotebookLinks,forwardNotebookSource} from './forward-notebook-source';
 
 export function companionDocuments(state:ForwardSnapshot=snapshot as ForwardSnapshot):Document[]{
  const url='https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks/blob/main/docs/TWO_NOTEBOOKS.md';
@@ -26,7 +27,11 @@ export function companionDocuments(state:ForwardSnapshot=snapshot as ForwardSnap
   text:JSON.stringify({runId:run.runId,model,testMonths:'November–December 2025',selectedGnn:run.selectedGnn,
    results:run.metrics.filter(r=>r.model===model&&r.split==='test'&&['all','holiday'].includes(r.subset)).map(({subset,horizon,mae,rmse,wmape,cells})=>({subset,horizon,mae,rmse,wmape,cells})),
    qualification:'Separate forward holdout; supplied completed export, not independently reproduced. Not current-date application accuracy.'})}));
- return [status,{id:'forward-comparative-findings',title:'Forward experiment: seasonal residual control, spatial benefit and computational cost',kind:'research',url,
+ const sourceDocs:Document[]=run.runId===forwardNotebookSource.runId?[{
+  id:'forward-notebook-source',title:'Chronological holiday validation: supplied Colab notebook and complete original archive',kind:'research',url:forwardNotebookLinks.notebook,
+  text:JSON.stringify({runId:run.runId,links:forwardNotebookLinks,codeCells:forwardNotebookSource.codeCells,original:forwardNotebookSource.original,codeSha256:forwardNotebookSource.codeSha256,description:forwardNotebookSource.description})
+ }]:[];
+ return [status,...sourceDocs,{id:'forward-comparative-findings',title:'Forward experiment: seasonal residual control, spatial benefit and computational cost',kind:'research',url,
   text:JSON.stringify({protocol:'forward',runId:run.runId,testMonths:'November–December 2025',selectedOn:'mean validation MAE',selectedGnn:run.selectedGnn,
    residualControl:run.residualControl,comparison:findings.rows,parameterIncreasePercent:findings.parameterIncreasePercent,
    cpuLatencyRatio:findings.cpuLatencyRatio,holiday24:findings.holiday24,meanGnnMae:findings.meanGnnMae,meanSpatialMae:findings.meanSpatialMae,

@@ -4,6 +4,8 @@ A Next.js dashboard for NYC taxi-demand research, official subway arrivals/servi
 
 **Research status:** the published benchmark contains saved five-horizon results using random held-out months of 2025. Training includes dates later than test dates, a major limitation for future-demand prediction. The selected GNN improves all-zone MAE by only 0.6–2.9% over the seasonal residual control, with 73,641 versus 46,057 parameters and different hidden widths. These results do not establish computational superiority or current-date accuracy. See [the research provenance](docs/RESEARCH.md).
 
+The supplied [chronological holiday Colab notebook](notebooks/NYC_Taxi_T4_Forward_Holiday_Validation_Executed.ipynb) trains on Jan–Aug 2025, validates on Sep–Oct and tests Nov–Dec at all five horizons. This runnable copy keeps every code cell, training log and result table. The [complete original notebook archive](notebooks/original/NYC_Taxi_T4_Forward_Holiday_Validation.ipynb.xz) preserves all figures and interactive displays. Restore the exact original with `python scripts/check-forward-notebook.py --restore full-forward-notebook.ipynb`. The command verifies source hashes without training.
+
 The [enhanced Colab notebook](notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb) retains all 18 models, adds equal-width residual controls and cost measurements, and uses a different 9/1/2 random-month split at 1/3/6 hours. Its executed results and artifacts have not been imported into this website. The existing five-horizon scores and serving weights remain in use. Open it in Colab, run every cell in order, and retain the result tables, split manifest, graphs, preprocessing and checkpoints together before updating published results.
 
 ## Find your way through the project
@@ -47,7 +49,9 @@ npx playwright test
 
 ## Research section
 
-The website tracks the published random-month study and a separate forward/holiday companion. Open [the two-notebook training and GitHub integration guide](docs/TWO_NOTEBOOKS.md) for Colab, result import and deployment steps. Forward results remain pending until a completed export passes validation; no historical score is copied into that view.
+Read the [complete Team 8 research paper](public/research/team-8-final-report.pdf) and explore its methods, system architecture, connected services, results and references in the website. The later chronological experiment appears as a separate follow-up.
+
+The website tracks the published random-month study and a separate forward/holiday companion. Open [the two-notebook training and GitHub integration guide](docs/TWO_NOTEBOOKS.md) for Colab, result import and deployment steps. The completed T4 forward export contains 900 validation/test rows. Its scores stay separate from the paper’s original random-month benchmark.
 
 Research now displays 270 saved test-metric rows for 18 models, five horizons and all/active/event subsets. Controls select horizon, subset and MAE/RMSE/WMAPE. It includes current graph diagnostics, +1-hour borough/condition breakdowns and the actual seeded month split. Base GRU/GCN windows use 12 hours; the selected residual model and website export use 168 hours. The matrix total of 48,629,564 is reported after the notebook's gap/DST processing, not a fresh raw-trip recount.
 

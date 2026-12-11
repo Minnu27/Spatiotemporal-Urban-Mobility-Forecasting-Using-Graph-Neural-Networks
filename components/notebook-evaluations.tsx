@@ -5,6 +5,7 @@ import snapshot from '@/data/forward-evaluation.json';
 import type {ForwardSnapshot} from '@/lib/research-evaluation';
 import {forwardVerification,remainingForwardLimits} from '@/lib/forward-findings';
 import {errorReduction} from '@/lib/forecast-evidence';
+import {forwardNotebookLinks,forwardNotebookSource} from '@/lib/forward-notebook-source';
 
 const repository='https://github.com/Minnu27/Spatiotemporal-Urban-Mobility-Forecasting-Using-Graph-Neural-Networks';
 const state=snapshot as ForwardSnapshot;
@@ -39,6 +40,14 @@ export default function NotebookEvaluations({evidence=state,initialView}:{eviden
     <div className="research-downloads"><a className="text-link" href={`${repository}/blob/main/docs/TWO_NOTEBOOKS.md`} target="_blank" rel="noreferrer">Training and GitHub integration guide</a></div>
    </div>:<div className="notebook-view" aria-label="Forward evaluation details"><h3>Forward holdout · November–December 2025</h3>
     <p className="research-copy">Run {run.runId} · {run.models.length} models · imported supplied results, without independent retraining. Validation-selected GNN: <b>{run.selectedGnn}</b>. This historical evaluation does not establish current-date application accuracy.</p>
+    {run.runId===forwardNotebookSource.runId&&<>
+      <div className="research-downloads">
+        <a className="text-link" href={forwardNotebookLinks.colab} target="_blank" rel="noreferrer">Open chronological notebook in Colab</a>
+        <a className="text-link" href={forwardNotebookLinks.notebook} target="_blank" rel="noreferrer">Read executed notebook</a>
+        <a className="text-link" href={forwardNotebookLinks.archive}>Complete original notebook archive</a>
+      </div>
+      <p className="chart-note">The runnable copy preserves all {forwardNotebookSource.codeCells} code cells, execution counts, training logs and result tables. Large figures and interactive displays are preserved in the lossless archive of the complete {(forwardNotebookSource.original.bytes/1e6).toFixed(1)} MB supplied notebook.</p>
+    </>}
     <p className="chart-note">{forwardVerification(run)==='tables-only'?'Tables-only evidence: the supplied table hashes and CSV/JSON values were checked. No checkpoint manifest or model-weight linkage was supplied.':'Table hashes and the supplied checkpoint manifest were checked; the retained checkpoint bytes were not independently retrained.'}</p>
     <div className="research-controls"><label>Forward horizon<select aria-label="Forward horizon" value={horizon} onChange={e=>setHorizon(Number(e.target.value))}>{horizons.map(h=><option key={h} value={h}>+{h}h</option>)}</select></label><label>Forward subset<select aria-label="Forward subset" value={subset} onChange={e=>setSubset(e.target.value)}><option value="all">All valid cells</option><option value="active">Active zones</option><option value="events">Event cells</option><option value="holiday">Holiday targets</option><option value="non_holiday">Non-holiday targets</option></select></label></div>
     <p className="research-copy forward-control">{selected&&control?`Selected GNN MAE ${show(selected.mae)}; seasonal residual MAE ${show(control.mae)}. ${change===null?'Relative change unavailable.':`${Math.abs(change).toFixed(2)}% ${change>=0?'lower':'higher'} GNN MAE in this view.`}`:'No scored targets are available for this subset and horizon.'}</p>
