@@ -5,13 +5,13 @@ The website uses two separate sources of research evidence. Colab performs train
 | Source | Purpose | Current status |
 | --- | --- | --- |
 | Root `Spatiotemporal_Urban_Mobility_Forecasting_System_using_Graph_Neural_Networks_(GNNs).ipynb` | Published random-month study, with February/September 2025 test months | Saved 18-model, five-horizon benchmark imported through `scripts/sync-research.py` |
-| `notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb` | Companion with earlier training and November/December test months, holiday coverage and cost analysis | Completed T4 run imported: 18 models, five horizons, 900 validation/test metric rows; table-level verification |
+| Forward run export (`data/evaluations/forward-2025/website-run.json`); source template can be regenerated locally | Companion with earlier training and November/December test months, holiday coverage and cost analysis | Completed T4 run imported: 18 models, five horizons, 900 validation/test metric rows; table-level verification |
 
 The existing `Random_Months_Enhanced` template remains available separately. It is a different 9/1/2, three-horizon configuration and does not inherit either evaluation's scores. The published random-month notebook and its archive are preserved unchanged.
 
-## Imported T4 run and response to feedback
+## Imported T4 follow-up experiment
 
-The current forward run is `t4-forward-2025-20261210T220051395437Z`. The supplied executed notebook records all 36 code cells as executed, no saved error outputs, and T4 CUDA/FP16 neural training plus OpenCL LightGBM. Its file hash and the uploaded ZIP hash are recorded in `data/evaluations/forward-2025/source-review.json`. The executed 27 MB notebook and model weights are retained separately; only evidence tables and provenance are committed here.
+The current forward run is `t4-forward-2025-20261210T220051395437Z`. The supplied executed notebook records all 36 code cells as executed, no saved error outputs, and T4 CUDA/FP16 neural training plus OpenCL LightGBM. Its file hash and the uploaded ZIP hash are recorded in `data/evaluations/forward-2025/source-review.json`. The supplied executed notebook is committed as a runnable copy at `notebooks/NYC_Taxi_T4_Forward_Holiday_Validation_Executed.ipynb`, with its exact complete original preserved in a lossless archive under `notebooks/original/`. All code, execution counts, training logs and result tables are retained in the runnable copy; large display outputs are in the archive. Model weights were not supplied and are not installed by this update.
 
 The random-month results are unchanged. Within the new forward holdout, the validation-selected OD + correlation residual GNN reduces all-cell MAE by 3.33%, 4.98%, 3.38%, 2.02% and 0.0026% versus the graph-free seasonal residual control at 1/3/6/12/24 hours. The 24-hour paired interval includes zero; its RMSE is higher and holiday MAE is 7.66% higher. Widths now both equal 64, but parameter counts are 83,673 versus 75,481 (+10.85%). Warm CPU median inference is 29.64 versus 9.62 ms. These are modest gains with additional cost, not evidence of universal GNN superiority. Spatial LightGBM has lower mean test MAE across horizons, while the selected GNN has lower measured fitting and warm CPU inference time than that LightGBM model bank.
 
@@ -31,7 +31,17 @@ The T4 baseline uses sparse one-hot zone identities to keep all 263 zones while 
 
 ## 1. Train in Google Colab
 
-Open the companion using the **Open companion in Colab** link under Research → Two notebook evaluations → Forward companion. Select a GPU runtime, then **Runtime → Run all**. Mount the same Google Drive account you used for the project.
+Use **Research → Follow-up validation → Open chronological notebook in Colab** to open the supplied runnable notebook. Select a T4 GPU runtime, then **Runtime → Run all**, and mount the same Google Drive account used for the project. Saved results show the completed source run; rerunning starts its training pipeline. The importer validates result bundles independently of whether a source template is present locally.
+
+To recover every original figure and interactive output before opening the file, run:
+
+```bash
+python scripts/check-forward-notebook.py --restore full-forward-notebook.ipynb
+```
+
+This validates and decompresses the exact original upload without executing notebook code. It will not overwrite an existing output file. The supplied notebook and compressed archive have SHA-256 and code hashes recorded in `data/forward-notebook-source.json`.
+
+The separately generated canonical template remains absent from main. To recreate that different source template locally, run `python scripts/create-forward-notebook.py`; it does not replace the supplied executed file.
 
 The notebook downloads the real 2025 TLC data, prepares demand and calendar/weather features, and rebuilds learned graphs from January–August only. It validates on September–October and tests on November–December. All 18 model families are retained at 1/3/6/12/24 hours. Residual models use width 64; graph projections still add parameters. The selected GNN is chosen using mean validation MAE, not the best test score.
 
@@ -46,9 +56,9 @@ The final cell downloads `forward-website-results.zip`, containing:
 - holiday coverage and calendar tables, graph audits, paired seven-day block intervals and measured model costs;
 - `training_manifest.json`: split, horizon and checkpoint hashes.
 
-Only the small research evidence package belongs in this import. Keep model checkpoints, parquet data, complete predictions and the executed notebook in Drive for reproducibility. No token or password is needed to export the bundle, and the notebook does not push to GitHub automatically.
+Only the small research evidence package belongs in the metrics importer. Keep model checkpoints, parquet data and complete predictions in Drive for reproducibility. The supplied executed source is versioned separately with its original archive. No token or password is needed to export the bundle, and the notebook does not push to GitHub automatically.
 
-Keep the checked-in companion as a source template; do not overwrite it with an executed notebook. CI regenerates that template to check its embedded helpers. Link your retained executed copy in the results PR instead.
+Keep generated source templates separate from executed notebooks. CI generates a disposable template to check its embedded helpers. Link your retained executed copy in the results PR instead.
 
 ## 2. Import the completed bundle into your repository
 
@@ -91,7 +101,7 @@ Open a pull request to `main`. Link your executed notebook or its retained resea
 
 ## 3. Check the website
 
-In Research → Two notebook evaluations, the random-month view keeps its original source and scores. The forward view changes from **Awaiting trained results** to the imported run ID and shows all models, horizon/subset selectors, holiday/non-holiday errors, actual scored holiday coverage, uncertainty intervals, parameter counts and measured costs. The assistant receives each experiment as separately labeled evidence. A download exposes the imported forward JSON.
+In Research → Follow-up validation, the random-month view keeps its original source and scores. The forward view changes from **Awaiting trained results** to the imported run ID and shows all models, horizon/subset selectors, holiday/non-holiday errors, actual scored holiday coverage, uncertainty intervals, parameter counts and measured costs. The assistant receives each experiment as separately labeled evidence. A download exposes the imported forward JSON.
 
 Compare results within each protocol against its own graph-free control. Different test months, preprocessing fits and original residual widths prevent interpreting the cross-notebook difference as a controlled before/after improvement. An interval spanning zero does not establish consistent graph benefit. CPU inference measurements exclude model loading, feature construction and network latency; training hardware may differ.
 

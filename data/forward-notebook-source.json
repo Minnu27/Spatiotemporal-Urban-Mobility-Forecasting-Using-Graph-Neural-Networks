@@ -1,0 +1,799 @@
+{
+  "original": {
+    "filename": "NYC_Taxi_T4_Forward_Holiday_Validation_(1).ipynb",
+    "sha256": "5624b07b6513a8ee25b9cb72a134a52f83be86a49e5bdddd02188c3a314fd675",
+    "bytes": 27630445
+  },
+  "readable": {
+    "path": "notebooks/NYC_Taxi_T4_Forward_Holiday_Validation_Executed.ipynb",
+    "sha256": "257d8440e4c8eef9ff16b54232a5d3a00f485e4c88b4259ff5813784c4c2f040",
+    "bytes": 1255189
+  },
+  "archive": {
+    "path": "notebooks/original/NYC_Taxi_T4_Forward_Holiday_Validation.ipynb.xz",
+    "sha256": "3505fc0b558b59f3d228151c15f85ae3dff3247595fb9d94483566a6b9b7a355",
+    "bytes": 8251700
+  },
+  "codeSha256": "56234a1ac11a44130645deecf05ade27838c7f620358c78448d9deb99513b0a6",
+  "cells": 45,
+  "codeCells": 36,
+  "externalizedDisplays": [
+    {
+      "cellIndex": 1,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6915
+    },
+    {
+      "cellIndex": 6,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 3282
+    },
+    {
+      "cellIndex": 7,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1306
+    },
+    {
+      "cellIndex": 8,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1918
+    },
+    {
+      "cellIndex": 10,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 858
+    },
+    {
+      "cellIndex": 13,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 21
+    },
+    {
+      "cellIndex": 13,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 21
+    },
+    {
+      "cellIndex": 18,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 890
+    },
+    {
+      "cellIndex": 18,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 898
+    },
+    {
+      "cellIndex": 21,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 241328
+    },
+    {
+      "cellIndex": 21,
+      "outputIndex": 2,
+      "mime": "image/png",
+      "characters": 41672
+    },
+    {
+      "cellIndex": 23,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2214
+    },
+    {
+      "cellIndex": 23,
+      "outputIndex": 2,
+      "mime": "image/png",
+      "characters": 58352
+    },
+    {
+      "cellIndex": 24,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1656
+    },
+    {
+      "cellIndex": 24,
+      "outputIndex": 2,
+      "mime": "image/png",
+      "characters": 122988
+    },
+    {
+      "cellIndex": 24,
+      "outputIndex": 3,
+      "mime": "image/png",
+      "characters": 164016
+    },
+    {
+      "cellIndex": 25,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 365036
+    },
+    {
+      "cellIndex": 26,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 29664
+    },
+    {
+      "cellIndex": 27,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 178692
+    },
+    {
+      "cellIndex": 27,
+      "outputIndex": 2,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 3236
+    },
+    {
+      "cellIndex": 28,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1977
+    },
+    {
+      "cellIndex": 28,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1137
+    },
+    {
+      "cellIndex": 28,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1072
+    },
+    {
+      "cellIndex": 28,
+      "outputIndex": 6,
+      "mime": "image/png",
+      "characters": 100528
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1197
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1208
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 5,
+      "mime": "image/png",
+      "characters": 61432
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 3135
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2994
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1614
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1332
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 8,
+      "mime": "image/png",
+      "characters": 273884
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 10,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1649
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 12,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2272
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 14,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 951
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 16,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1260
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 18,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1226
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1600
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 2,
+      "mime": "image/png",
+      "characters": 48020
+    },
+    {
+      "cellIndex": 32,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 920
+    },
+    {
+      "cellIndex": 32,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1696
+    },
+    {
+      "cellIndex": 32,
+      "outputIndex": 5,
+      "mime": "image/png",
+      "characters": 178712
+    },
+    {
+      "cellIndex": 33,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2452
+    },
+    {
+      "cellIndex": 33,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2079
+    },
+    {
+      "cellIndex": 33,
+      "outputIndex": 4,
+      "mime": "image/png",
+      "characters": 2213884
+    },
+    {
+      "cellIndex": 34,
+      "outputIndex": 2,
+      "mime": "text/html",
+      "characters": 12307158
+    },
+    {
+      "cellIndex": 35,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1690
+    },
+    {
+      "cellIndex": 35,
+      "outputIndex": 3,
+      "mime": "image/png",
+      "characters": 141580
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6898
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6914
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6941
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6893
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 9,
+      "mime": "image/png",
+      "characters": 67252
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 10,
+      "mime": "image/png",
+      "characters": 386728
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2046
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2044
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2065
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2051
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 9,
+      "mime": "image/png",
+      "characters": 160348
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 11,
+      "mime": "image/png",
+      "characters": 38792
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 12,
+      "mime": "image/png",
+      "characters": 48020
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 44212
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2044
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2045
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2067
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 9,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2054
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 11,
+      "mime": "image/png",
+      "characters": 169840
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 14,
+      "mime": "image/png",
+      "characters": 34312
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 15,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1309
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 44436
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 3,
+      "mime": "image/png",
+      "characters": 44484
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 5,
+      "mime": "image/png",
+      "characters": 44672
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 7,
+      "mime": "image/png",
+      "characters": 45772
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 9,
+      "mime": "image/png",
+      "characters": 47244
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 11,
+      "mime": "image/png",
+      "characters": 53124
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 13,
+      "mime": "image/png",
+      "characters": 54736
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 15,
+      "mime": "image/png",
+      "characters": 57724
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 17,
+      "mime": "image/png",
+      "characters": 61132
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 19,
+      "mime": "image/png",
+      "characters": 59580
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 21,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 4413
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 23,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6890
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 25,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6878
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 27,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6910
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 29,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2047
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 31,
+      "mime": "image/png",
+      "characters": 196320
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 34,
+      "mime": "image/png",
+      "characters": 49644
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 35,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2701
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6826
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6818
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2758
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2929
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 9,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2879
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 11,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2523
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 12,
+      "mime": "image/png",
+      "characters": 338384
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 14,
+      "mime": "image/png",
+      "characters": 150272
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 16,
+      "mime": "text/html",
+      "characters": 4206063
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 17,
+      "mime": "image/png",
+      "characters": 426712
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 1,
+      "mime": "image/png",
+      "characters": 42644
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 3,
+      "mime": "image/png",
+      "characters": 43936
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 5,
+      "mime": "image/png",
+      "characters": 69628
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 7,
+      "mime": "image/png",
+      "characters": 63456
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 9,
+      "mime": "image/png",
+      "characters": 63396
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 11,
+      "mime": "image/png",
+      "characters": 60532
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 13,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2463
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 15,
+      "mime": "image/png",
+      "characters": 63340
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 17,
+      "mime": "image/png",
+      "characters": 62360
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 19,
+      "mime": "image/png",
+      "characters": 63168
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 21,
+      "mime": "image/png",
+      "characters": 50376
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 23,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 4041
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 25,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1730
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 26,
+      "mime": "image/png",
+      "characters": 42680
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 0,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2996
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1828
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 2,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 3749
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6918
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 4,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6946
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 1184
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 6437
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 5,
+      "mime": "image/png",
+      "characters": 126440
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 6,
+      "mime": "image/png",
+      "characters": 59432
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 7,
+      "mime": "image/png",
+      "characters": 40688
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 8,
+      "mime": "image/png",
+      "characters": 58028
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 9,
+      "mime": "image/png",
+      "characters": 52004
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 10,
+      "mime": "image/png",
+      "characters": 112704
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 12,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2908
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 14,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json",
+      "characters": 2525
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 16,
+      "mime": "image/png",
+      "characters": 75920
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 1,
+      "mime": "application/javascript",
+      "characters": 1517
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 2,
+      "mime": "application/javascript",
+      "characters": 103
+    }
+  ],
+  "sourceCommit": "83640689491103adddb901129843ab8d17449645",
+  "runId": "t4-forward-2025-20261210T220051395437Z",
+  "description": "Runnable copy with identical cell sources, execution counts, text logs and result tables. Large figures and interactive displays are preserved in the byte-for-byte original archived notebook."
+}

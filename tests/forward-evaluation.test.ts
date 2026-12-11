@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join,dirname,resolve} from 'node:path';
+import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {forwardRunSchema,forwardNotebook} from '../lib/research-evaluation';
+import {forwardRunSchema} from '../lib/research-evaluation';
 import NotebookEvaluations from '../components/notebook-evaluations';
 import {forwardFixture,fixtureAttachment} from './forward-fixture';
 import {companionDocuments} from '../lib/evaluation-documents';
@@ -44,12 +44,11 @@ test('pending and imported views keep notebook scores and application accuracy d
  const docs=companionDocuments({status:'pending',run:null,source:null});assert.equal(docs.length,1);assert.match(docs[0].text,/No forward accuracy/);assert.match(docs[0].text,/Holiday balance is not guaranteed/);
 });
 
-test('CLI verifies attachment hashes, preserves original results and weights, and detects stale imports',()=>{
+test('CLI imports without a local training notebook, verifies hashes, and preserves results and weights',()=>{
  const temp=mkdtempSync(join(tmpdir(),'research-import-'));
  const script=resolve('scripts/import-evaluation.ts'),loader=pathToFileURL(resolve('node_modules/tsx/dist/loader.mjs')).href;
  const runCli=(args:string[])=>spawnSync(process.execPath,['--import',loader,script,...args],{cwd:temp,encoding:'utf8'});
  try{
-  mkdirSync(join(temp,dirname(forwardNotebook)),{recursive:true});writeFileSync(join(temp,forwardNotebook),'Notebook fixture');
   mkdirSync(join(temp,'data'),{recursive:true});writeFileSync(join(temp,'data/forward-evaluation.json'),JSON.stringify({status:'pending',run:null,source:null}));
   writeFileSync(join(temp,'data/research.json'),'original benchmark sentinel');mkdirSync(join(temp,'model'));writeFileSync(join(temp,'model/forecast.onnx'),'serving weight sentinel');
   mkdirSync(join(temp,'download'));const run=forwardFixture();
