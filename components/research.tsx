@@ -1,6 +1,7 @@
 'use client';
 import type { FeedStatus } from '@/lib/types';
 import SystemArchitecture from './system-architecture';
+import {DemandAbout} from './demand-dashboard';
 import ExperimentCalendar from './experiment-calendar';
 import {useState} from 'react';
 import {Download,ExternalLink,GitBranch} from 'lucide-react';
@@ -31,6 +32,8 @@ export default function Research({feeds,feedsFailed}:{feeds:FeedStatus[];feedsFa
  const archived=archive.rows.filter(row=>row.horizon===archiveHorizon).sort((a,b)=>a.mae-b.mae);
  function download(){const url=URL.createObjectURL(new Blob([JSON.stringify({randomMonth:research,forward:forwardSnapshot,archive},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='urbanflow-research-snapshot.json';link.click();URL.revokeObjectURL(url);}
  return <div className="research-content">
+ <DemandAbout/>
+ <h2 className="research-table-title">Published research paper · earlier five-horizon study</h2>
  <PaperOverview/>
  <div className="research-facts">{[
   ['Cleaned matrix total',`${(research.dataset.reportedCleanedMatrixTotal/1e6).toFixed(2)}M`,'Reported sum after gap/DST processing'],

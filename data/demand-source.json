@@ -1,0 +1,781 @@
+{
+  "notebookPath": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb",
+  "notebookSha256": "62a17df6fc629edeab710aca2ccacb9ebe1f973a64693660b84a14a391004702",
+  "onnxDirectory": "model/random-months",
+  "note": "Self-contained ONNX export from the trained random-month experiment. The website does not require a running Colab or Gradio share server.",
+  "readableSha256": "2ab5ba72a9b1480ec7cdcf1cf515664b2cd40d4ce4717bc31c3bd9eb44885794",
+  "originalBytes": 52752857,
+  "archivePath": "notebooks/original/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb.xz",
+  "archiveSha256": "993745121426e1e111762e8dce029806ef4f27ca41d524f3aacd43a035f0ced0",
+  "archiveBytes": 8103408,
+  "externalizedDisplays": [
+    {
+      "cellIndex": 2,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 7,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 8,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 9,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 11,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 14,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 14,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 19,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 19,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 22,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 22,
+      "outputIndex": 2,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 24,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 24,
+      "outputIndex": 2,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 25,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 25,
+      "outputIndex": 2,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 25,
+      "outputIndex": 3,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 26,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 27,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 28,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 28,
+      "outputIndex": 2,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 29,
+      "outputIndex": 6,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 30,
+      "outputIndex": 5,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 8,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 10,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 12,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 14,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 16,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 31,
+      "outputIndex": 18,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 32,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 32,
+      "outputIndex": 2,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 33,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 33,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 33,
+      "outputIndex": 5,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 34,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 34,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 34,
+      "outputIndex": 4,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 35,
+      "outputIndex": 2,
+      "mime": "text/html"
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 36,
+      "outputIndex": 3,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 9,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 37,
+      "outputIndex": 10,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 9,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 11,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 38,
+      "outputIndex": 12,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 9,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 11,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 14,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 39,
+      "outputIndex": 15,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 3,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 5,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 7,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 9,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 11,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 13,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 15,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 17,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 19,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 21,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 23,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 25,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 27,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 29,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 31,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 34,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 40,
+      "outputIndex": 35,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 7,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 9,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 11,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 12,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 14,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 16,
+      "mime": "text/html"
+    },
+    {
+      "cellIndex": 41,
+      "outputIndex": 17,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 1,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 3,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 5,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 7,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 9,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 11,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 13,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 15,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 17,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 19,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 21,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 23,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 25,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 42,
+      "outputIndex": 26,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 5,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 6,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 8,
+      "mime": "text/html"
+    },
+    {
+      "cellIndex": 43,
+      "outputIndex": 10,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 3,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 5,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 6,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 7,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 8,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 9,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 10,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 12,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 14,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 44,
+      "outputIndex": 16,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 45,
+      "outputIndex": 1,
+      "mime": "application/vnd.google.colaboratory.intrinsic+json"
+    },
+    {
+      "cellIndex": 45,
+      "outputIndex": 2,
+      "mime": "image/png"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 2,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 3,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 4,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 5,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 6,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 7,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 8,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 9,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 10,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 11,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 12,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 13,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 14,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 16,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 17,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 18,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 19,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 20,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 22,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 23,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 24,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 46,
+      "outputIndex": 25,
+      "mime": "application/vnd.jupyter.widget-view+json"
+    },
+    {
+      "cellIndex": 47,
+      "outputIndex": 3,
+      "mime": "text/html"
+    }
+  ],
+  "externalizedMetadata": [
+    "widgets"
+  ]
+}

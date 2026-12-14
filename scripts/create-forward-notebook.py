@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT/'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb'
-TARGET = ROOT/'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb'
+SOURCE = ROOT/'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb'
+TARGET = ROOT/'artifacts/Forward_Holiday_Protocol_Test.ipynb'
+TARGET.parent.mkdir(exist_ok=True)
 n = json.loads(SOURCE.read_text())
 n['cells'] = n['cells'][:45]
 cells = n['cells']

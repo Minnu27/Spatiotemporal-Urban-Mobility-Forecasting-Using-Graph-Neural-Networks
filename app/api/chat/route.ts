@@ -14,6 +14,7 @@ export const maxDuration=180;
 const schema=z.object({question:z.string().trim().min(1).max(1200),scope:z.enum(['public','private']).default('public'),stream:z.boolean().default(false),
   history:z.array(z.object({role:z.enum(['user','assistant']),body:z.string().min(1).max(2000)})).max(8).default([]),
   remember:z.boolean().default(false),conversationId:z.uuid().optional(),archive:z.boolean().default(false),
+  forecastDate:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   demand:z.object({zoneId:z.number().int().min(1).max(263),horizon:z.literal([1,3,6,12,24])}).optional()});
 export async function POST(request:Request){try{
   requireOrigin(request);
@@ -41,7 +42,7 @@ export async function POST(request:Request){try{
   emit?.({type:'status',message:'Finding relevant sources…'});
   if(signal.aborted)throw new DOMException('Request stopped.','AbortError');
   const query=contextualQuery(input.question,history);
-  const [context,personal,archived]=await Promise.all([chatContext(input.question,history,input.demand),member?retrievePrivate(query,member.db,member.user.id):[],member&&input.archive?retrieveArchive(query,member.db):[]]);
+  const [context,personal,archived]=await Promise.all([chatContext(input.question,history,input.demand,input.forecastDate),member?retrievePrivate(query,member.db,member.user.id):[],member&&input.archive?retrieveArchive(query,member.db):[]]);
   if(signal.aborted)throw new DOMException('Request stopped.','AbortError');
   const docs=[...context.structured,...personal.slice(0,4),...archived.slice(0,2),...context.publicDocs].slice(0,10);
   emit?.({type:'status',message:'Writing your answer…'});
