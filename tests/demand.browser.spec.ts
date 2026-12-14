@@ -55,7 +55,7 @@ test('the default demand page mirrors the notebook forecast controls, maps, tabl
 test('a demand service failure is visible, can be retried, and never substitutes a price or invented forecast',async({page})=>{
   let calls=0;await page.route('**/api/demand?*',route=>++calls===1?route.fulfill({status:503,json:{error:'Demand service unavailable. Retry forecast.'}}):route.fulfill({json:fixture}));
   await page.goto(baseUrl);
-  await expect(page.getByRole('alert')).toContainText('Demand service unavailable');
+  await expect(page.getByRole('alert').filter({hasText:'Demand service unavailable'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Citywide pickups per hour'})).toHaveCount(0);
   await page.getByRole('button',{name:'Run forecast',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Citywide pickups per hour'})).toBeVisible();
