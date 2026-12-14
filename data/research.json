@@ -311,7 +311,7 @@
     ],
     "causalGraphEffectEstablished": false,
     "efficiencyRerunStatus": "not_imported",
-    "followupNotebook": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb",
+    "followupNotebook": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb",
     "interpretation": "MAE reductions are modest and derived from rounded saved scores. The selected graph model uses hidden width 64; the graph-free residual control uses 48. This comparison changes capacity as well as graph support. At 24h the selected GNN has higher RMSE than the graph-free residual control. No current-date accuracy or statistical significance follows from these aggregate differences."
   },
   "results": {
@@ -3626,10 +3626,10 @@
     "message": "The selected notebook model and deployed export share the reported architecture, 168-hour input and five horizons. The uploaded notebook contains no weight-file hash linking its benchmark scores to the currently deployed ONNX bytes. Current-date estimates still lack observed current pickups."
   },
   "followup": {
-    "status": "results_not_imported",
-    "path": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb",
-    "sha256": "3ddb33416e6e0c1f7e8bc0d55c151d40e6257d8b3f61301ba55d7f04192538b5",
-    "modelOutputCells": 0,
+    "status": "results_imported",
+    "path": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb",
+    "sha256": "2ab5ba72a9b1480ec7cdcf1cf515664b2cd40d4ce4717bc31c3bd9eb44885794",
+    "modelOutputCells": 17,
     "horizons": [
       1,
       3,
@@ -3645,7 +3645,7 @@
     "splitSeed": 42,
     "maximumEpochs": 100,
     "residualHiddenWidth": 64,
-    "message": "The enhanced notebook code is available, but its executed results, cost measurements and trained artifacts have not been imported into this website. Its 1/3/6h protocol differs from the published five-horizon benchmark. Existing benchmark scores and ONNX weights are retained."
+    "message": "The supplied trained 9/1/2 random-month notebook now powers the demand dashboard. Its 1/3/6h saved results are in data/random-months-results.json and its trained ONNX export is in model/random-months. The paper’s older five-horizon benchmark remains separate."
   },
   "limitations": [
     "Saved output snapshot supplied by the project owner; no independent retraining or raw-data recount was performed.",

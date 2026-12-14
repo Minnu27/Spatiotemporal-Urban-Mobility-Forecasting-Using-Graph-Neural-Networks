@@ -3,7 +3,7 @@ import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {ArrowUp,BookOpen,Sparkles,Square} from 'lucide-react';
 import {recentHistory,streamLines,type ChatEvent,type ChatReply} from '@/lib/chat-protocol';
 import {useChatSession,type ChatTurn} from './chat-state';
-export default function Chat(){
+export default function Chat({forecastDate,examples}:{forecastDate?:string;examples?:string[]}={}){
  const {turns,setTurns}=useChatSession();
  const [question,setQuestion]=useState(''),[draft,setDraft]=useState(''),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[error,setError]=useState('');
  const active=useRef<AbortController|null>(null),log=useRef<HTMLDivElement>(null);
@@ -15,7 +15,7 @@ export default function Chat(){
   append({id:crypto.randomUUID(),role:'user',body:sent});
   setQuestion('');setDraft('');setBusy(true);setError('');setStatus('Finding relevant sources…');
   try{
-   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:sent,history,stream:true}),signal:controller.signal});
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:sent,history,stream:true,forecastDate}),signal:controller.signal});
    if(!response.ok){const data=await response.json();throw Error(data.error||'Could not answer.');}
    let completed=false;
    function finish(reply:ChatReply){completed=true;setDraft('');append({id:crypto.randomUUID(),role:'assistant',body:reply.answer,reply});}
@@ -37,7 +37,7 @@ export default function Chat(){
  }
  function reset(){active.current?.abort();setTurns([]);setQuestion('');setDraft('');setError('');setStatus('');}
  return <section className="panel assistant-panel"><div className="panel-heading"><div className="assistant-symbol"><Sparkles size={18}/></div><div><h2>Ask UrbanFlow</h2><p>Ask a question. Keep the conversation going.</p></div><button className="text-link chat-reset" onClick={reset} disabled={busy||!turns.length}>New chat</button></div>
- {!turns.length&&<div className="chat-intro"><span className="eyebrow">YOUR MOBILITY COPILOT</span><h3>What’s on your mind?</h3><p>Ask in your own words about trips, weather, the research, or anything you want explained. Follow-up questions work too.</p><div className="suggestions">{['Help me plan a taxi trip','Explain graph neural networks simply','What is the weather in NYC?'].map(q=><button key={q} onClick={()=>setQuestion(q)}>{q}<span>↗</span></button>)}</div></div>}
+ {!turns.length&&<div className="chat-intro"><span className="eyebrow">YOUR MOBILITY COPILOT</span><h3>What’s on your mind?</h3><p>Ask in your own words about trips, weather, the research, or anything you want explained. Follow-up questions work too.</p><div className="suggestions">{(examples||['Help me plan a taxi trip','Explain graph neural networks simply','What is the weather in NYC?']).map(q=><button key={q} onClick={()=>setQuestion(q)}>{q}<span>↗</span></button>)}</div></div>}
  {!!turns.length&&<div className="chat-thread" ref={log} role="log" aria-label="Chat conversation" aria-live="polite">
  {turns.map(turn=><article key={turn.id} className={'chat-turn '+turn.role}>
   <div className="answer-label">{turn.role==='user'?'You':<><BookOpen size={14}/>{turn.reply?.mode==='general'?'UrbanFlow · general conversation':turn.reply?.mode==='qwen'?'UrbanFlow · cited answer':'Retrieved sources'}</>}</div>

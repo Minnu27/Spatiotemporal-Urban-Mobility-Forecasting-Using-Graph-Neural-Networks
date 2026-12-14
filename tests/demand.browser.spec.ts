@@ -1,0 +1,62 @@
+import { test, expect } from '@playwright/test';
+import fixture from './fixtures/demand-day.json';
+import { demandTotals, type DemandDay } from '../lib/demand-types';
+import { installStaticBuild } from './static-build';
+const baseUrl=process.env.TEST_BASE_URL||'http://127.0.0.1:3000';
+test.beforeEach(async({page})=>{
+  if(process.env.TEST_STATIC_BUILD==='1')await installStaticBuild(page,new URL(baseUrl).origin);
+  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
+});
+
+test('the default demand page mirrors the notebook forecast controls, maps, tables and model tab on desktop and mobile',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  const dates:string[]=[];
+  await page.route('**/api/demand?*',route=>{const date=new URL(route.request().url()).searchParams.get('date')!;dates.push(date);return route.fulfill({json:{...fixture,date}});});
+  await page.goto(baseUrl);
+  await expect(page.getByRole('heading',{name:'NYC Taxi Demand Forecasting Dashboard'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Citywide pickups per hour'})).toBeVisible();
+  await expect(page.getByText(Math.round(demandTotals(fixture as DemandDay).total).toLocaleString('en-US'),{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Midtown Center (Manhattan)'})).toBeVisible();
+  await page.getByLabel('Zone to inspect').selectOption('132');
+  await expect(page.getByRole('heading',{name:'JFK Airport (Queens)'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Busiest zones',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Biggest increases',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Biggest decreases',exact:true})).toBeVisible();
+  await page.getByRole('slider',{name:'Forecast map hour'}).focus();
+  await page.getByRole('slider',{name:'Forecast map hour'}).press('End');
+  for(let i=0;i<5;i++)await page.getByRole('slider',{name:'Forecast map hour'}).press('ArrowLeft');
+  await expect(page.getByRole('heading',{name:'Forecast pickups by zone · 18:00'})).toBeVisible();
+  await page.getByRole('button',{name:'Play map animation'}).click();
+  await expect(page.getByRole('button',{name:'Pause map animation'})).toBeVisible();
+  await page.getByRole('button',{name:'Pause map animation'}).click();
+  const date=page.getByLabel('Date (New York)');
+  const tomorrow=new Date(Date.parse(dates[0]+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+  await date.fill(tomorrow);await page.getByRole('button',{name:'Run forecast',exact:true}).click();
+  await expect.poll(()=>dates.at(-1)).toBe(tomorrow);
+  await page.getByRole('tab',{name:'About the model',exact:true}).click();
+  await expect(page.getByRole('cell',{name:'3.152',exact:true})).toBeVisible();
+  await expect(page.getByRole('cell',{name:'3.301',exact:true})).toHaveCount(0);
+  await page.getByRole('tab',{name:'Ask the assistant',exact:true}).click();
+  let chatDate='';
+  await page.route('**/api/chat',async route=>{chatDate=route.request().postDataJSON().forecastDate;return route.fulfill({json:{answer:'Forecast context confirmed.',mode:'general',citations:[],fetchedAt:''}});});
+  await page.getByRole('textbox',{name:'Ask UrbanFlow',exact:true}).fill('How many pickups are forecast citywide?');
+  await page.getByRole('button',{name:'Send question'}).click();
+  await expect(page.getByText('Forecast context confirmed.',{exact:true})).toBeVisible();expect(chatDate).toBe(tomorrow);
+  await page.getByRole('tab',{name:'Forecast',exact:true}).click();
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+  await expect(page.getByLabel('Zone to inspect')).toBeVisible();
+  await page.screenshot({path:'test-results/demand-mobile.png',animations:'disabled',fullPage:true});
+  await page.setViewportSize({width:1440,height:1100});
+  await page.screenshot({path:'test-results/demand-desktop.png',animations:'disabled',fullPage:true});
+  expect(errors).toEqual([]);
+});
+
+test('a demand service failure is visible, can be retried, and never substitutes a price or invented forecast',async({page})=>{
+  let calls=0;await page.route('**/api/demand?*',route=>++calls===1?route.fulfill({status:503,json:{error:'Demand service unavailable. Retry forecast.'}}):route.fulfill({json:fixture}));
+  await page.goto(baseUrl);
+  await expect(page.getByRole('alert')).toContainText('Demand service unavailable');
+  await expect(page.getByRole('heading',{name:'Citywide pickups per hour'})).toHaveCount(0);
+  await page.getByRole('button',{name:'Run forecast',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Citywide pickups per hour'})).toBeVisible();
+});

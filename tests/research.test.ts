@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,7 @@ import {corpus,retrieve} from '../lib/rag';
 test('new notebook code, readable copy, original archive and deployed metadata have explicit provenance',()=>{
  const bytes=readFileSync(research.notebook.path),notebook=JSON.parse(bytes.toString());
  const hash=(bytes:Buffer|string)=>createHash('sha256').update(bytes).digest('hex');
- assert.equal(hash(bytes),manifest.notebookSha256);assert.equal(hash(readFileSync(manifest.archivePath)),manifest.archiveSha256);
+ assert.equal(hash(bytes),manifest.notebookSha256);assert.equal(hash(execFileSync('git',['show',manifest.archiveCommit+':'+manifest.archivePath],{maxBuffer:20_000_000})),manifest.archiveSha256);
  assert.equal(manifest.originalSha256,'f91d8494a1499a09737d8fdd45132d2fd133306ecefd806bd63c761943dc5f67');
  assert.equal(hash(notebook.cells.filter((c:{cell_type:string})=>c.cell_type==='code').map((c:{source:string[]})=>c.source.join('')).join('\n\n')),manifest.codeSha256);
  assert.equal(notebook.cells.length,52);assert.equal(research.notebook.codeCells,39);assert.equal(research.notebook.cellsWithOutputs,37);
@@ -64,13 +65,13 @@ test('graph contribution uses the strong seasonal control and exposes capacity a
 });
 test('enhanced training code is published independently of imported benchmark results and serving weights',()=>{
  const followup=research.followup;
- assert.equal(followup.status,'results_not_imported');assert.equal(followup.modelOutputCells,0);
+ assert.equal(followup.status,'results_imported');assert.ok(followup.modelOutputCells>0);
  assert.deepEqual(followup.horizons,[1,3,6]);assert.deepEqual(research.experiment.evaluationHorizons,[1,3,6,12,24]);
  assert.deepEqual([followup.trainingMonths,followup.validationMonths,followup.testMonths],[9,1,2]);
  const raw=readFileSync(followup.path);
  assert.equal(createHash('sha256').update(raw).digest('hex'),followup.sha256);
  const notebook=JSON.parse(raw.toString());
- assert.ok(notebook.cells.slice(32).every((cell:{outputs?:unknown[]})=>!cell.outputs?.length));
+ assert.ok([39,40,41,42,44,45,47,48].every(i=>notebook.cells[i].outputs.length>0));
  for(const row of research.graphContribution.savedParameterCounts){
   const original=JSON.parse(readFileSync(research.notebook.path,'utf8'));
   assert.ok(original.cells[row.cellIndex].outputs[row.outputIndex].text.join('').includes(`(${row.parameters.toLocaleString('en-US')} parameters)`));

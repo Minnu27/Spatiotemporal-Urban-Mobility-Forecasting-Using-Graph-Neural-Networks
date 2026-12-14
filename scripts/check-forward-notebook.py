@@ -18,7 +18,7 @@ def digest(data):
 
 archive = (root / source['archive']['path']).read_bytes()
 readable = (root / source['readable']['path']).read_bytes()
-original = lzma.decompress(archive)
+original = lzma.decompress(archive) if source['archive']['path'].endswith('.xz') else archive
 for name, data in [('archive', archive), ('readable', readable), ('original', original)]:
     assert len(data) == source[name]['bytes'], f'{name} byte count changed'
     assert digest(data) == source[name]['sha256'], f'{name} hash changed'

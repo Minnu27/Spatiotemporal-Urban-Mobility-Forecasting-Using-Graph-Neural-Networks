@@ -1,0 +1,1669 @@
+{
+  "path": "notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb",
+  "sha256": "2ab5ba72a9b1480ec7cdcf1cf515664b2cd40d4ce4717bc31c3bd9eb44885794",
+  "cells": 49,
+  "codeCells": 39,
+  "selectedModel": "Residual Graph (OD + correlation)",
+  "horizons": [
+    1,
+    3,
+    6
+  ],
+  "historyHours": 168,
+  "baseInputHours": 12,
+  "contextFeatures": 14,
+  "year": 2025,
+  "trainMonths": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12
+  ],
+  "validationMonths": [
+    11
+  ],
+  "testMonths": [
+    2,
+    9
+  ],
+  "origins": {
+    "train": 5956,
+    "validation": 547,
+    "test": 1046
+  },
+  "reportedCleanedPickups": 48629872,
+  "rows": [
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.149,
+      "rmse": 9.119,
+      "wmape": 0.146,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.353,
+      "rmse": 9.943,
+      "wmape": 0.155,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.49,
+      "rmse": 10.47,
+      "wmape": 0.161,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.152,
+      "rmse": 9.12,
+      "wmape": 0.146,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.356,
+      "rmse": 9.934,
+      "wmape": 0.155,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.517,
+      "rmse": 10.552,
+      "wmape": 0.162,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.213,
+      "rmse": 9.248,
+      "wmape": 0.149,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.507,
+      "rmse": 10.452,
+      "wmape": 0.162,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.682,
+      "rmse": 10.973,
+      "wmape": 0.169,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.234,
+      "rmse": 9.348,
+      "wmape": 0.15,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.571,
+      "rmse": 10.675,
+      "wmape": 0.165,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.733,
+      "rmse": 11.215,
+      "wmape": 0.172,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.237,
+      "rmse": 9.423,
+      "wmape": 0.15,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.652,
+      "rmse": 10.965,
+      "wmape": 0.169,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.822,
+      "rmse": 11.651,
+      "wmape": 0.176,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.239,
+      "rmse": 9.469,
+      "wmape": 0.151,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.441,
+      "rmse": 10.287,
+      "wmape": 0.159,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.578,
+      "rmse": 10.793,
+      "wmape": 0.165,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.315,
+      "rmse": 9.606,
+      "wmape": 0.154,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.575,
+      "rmse": 10.56,
+      "wmape": 0.166,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.8,
+      "rmse": 11.376,
+      "wmape": 0.175,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.332,
+      "rmse": 9.668,
+      "wmape": 0.155,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.656,
+      "rmse": 10.981,
+      "wmape": 0.169,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.807,
+      "rmse": 11.554,
+      "wmape": 0.175,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.357,
+      "rmse": 9.83,
+      "wmape": 0.156,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.637,
+      "rmse": 10.81,
+      "wmape": 0.168,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.818,
+      "rmse": 11.439,
+      "wmape": 0.176,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.36,
+      "rmse": 9.94,
+      "wmape": 0.156,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.655,
+      "rmse": 11.012,
+      "wmape": 0.169,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.897,
+      "rmse": 11.76,
+      "wmape": 0.179,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.375,
+      "rmse": 9.845,
+      "wmape": 0.157,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.668,
+      "rmse": 10.976,
+      "wmape": 0.17,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.867,
+      "rmse": 11.56,
+      "wmape": 0.178,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.424,
+      "rmse": 10.077,
+      "wmape": 0.159,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.699,
+      "rmse": 11.184,
+      "wmape": 0.171,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.909,
+      "rmse": 11.881,
+      "wmape": 0.18,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 3.448,
+      "rmse": 10.112,
+      "wmape": 0.16,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 3.72,
+      "rmse": 11.181,
+      "wmape": 0.172,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 3.917,
+      "rmse": 11.797,
+      "wmape": 0.18,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 4.204,
+      "rmse": 12.862,
+      "wmape": 0.195,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 4.209,
+      "rmse": 12.851,
+      "wmape": 0.195,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 4.232,
+      "rmse": 12.905,
+      "wmape": 0.195,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 4.575,
+      "rmse": 14.544,
+      "wmape": 0.213,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 4.571,
+      "rmse": 14.536,
+      "wmape": 0.212,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 4.583,
+      "rmse": 14.573,
+      "wmape": 0.211,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 4.985,
+      "rmse": 15.799,
+      "wmape": 0.232,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 4.992,
+      "rmse": 15.884,
+      "wmape": 0.231,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 5.013,
+      "rmse": 15.949,
+      "wmape": 0.231,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 5.877,
+      "rmse": 17.612,
+      "wmape": 0.273,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 11.632,
+      "rmse": 36.503,
+      "wmape": 0.539,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 18.37,
+      "rmse": 55.015,
+      "wmape": 0.845,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "all",
+      "horizon": 1,
+      "mae": 6.935,
+      "rmse": 24.831,
+      "wmape": 0.322,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "all",
+      "horizon": 3,
+      "mae": 6.885,
+      "rmse": 24.422,
+      "wmape": 0.319,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "all",
+      "horizon": 6,
+      "mae": 6.891,
+      "rmse": 24.323,
+      "wmape": 0.317,
+      "cellIndex": 40,
+      "outputIndex": 23
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 4.931,
+      "rmse": 11.64,
+      "wmape": 0.141,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.264,
+      "rmse": 12.693,
+      "wmape": 0.15,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.485,
+      "rmse": 13.367,
+      "wmape": 0.155,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 4.934,
+      "rmse": 11.641,
+      "wmape": 0.141,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.266,
+      "rmse": 12.682,
+      "wmape": 0.15,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.528,
+      "rmse": 13.473,
+      "wmape": 0.157,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.038,
+      "rmse": 11.803,
+      "wmape": 0.144,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.516,
+      "rmse": 13.344,
+      "wmape": 0.157,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.8,
+      "rmse": 14.01,
+      "wmape": 0.164,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.047,
+      "rmse": 12.032,
+      "wmape": 0.145,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.72,
+      "rmse": 14.002,
+      "wmape": 0.163,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.996,
+      "rmse": 14.879,
+      "wmape": 0.17,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.072,
+      "rmse": 11.93,
+      "wmape": 0.145,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.621,
+      "rmse": 13.629,
+      "wmape": 0.16,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.883,
+      "rmse": 14.32,
+      "wmape": 0.167,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.074,
+      "rmse": 12.087,
+      "wmape": 0.145,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.403,
+      "rmse": 13.134,
+      "wmape": 0.154,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.626,
+      "rmse": 13.781,
+      "wmape": 0.159,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.199,
+      "rmse": 12.345,
+      "wmape": 0.149,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.727,
+      "rmse": 14.023,
+      "wmape": 0.163,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.971,
+      "rmse": 14.756,
+      "wmape": 0.169,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.205,
+      "rmse": 12.261,
+      "wmape": 0.149,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.629,
+      "rmse": 13.481,
+      "wmape": 0.161,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 5.993,
+      "rmse": 14.525,
+      "wmape": 0.17,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.272,
+      "rmse": 12.548,
+      "wmape": 0.151,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.729,
+      "rmse": 13.801,
+      "wmape": 0.164,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 6.022,
+      "rmse": 14.606,
+      "wmape": 0.171,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.277,
+      "rmse": 12.689,
+      "wmape": 0.151,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.758,
+      "rmse": 14.059,
+      "wmape": 0.164,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 6.151,
+      "rmse": 15.017,
+      "wmape": 0.174,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.3,
+      "rmse": 12.568,
+      "wmape": 0.152,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.778,
+      "rmse": 14.014,
+      "wmape": 0.165,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 6.101,
+      "rmse": 14.761,
+      "wmape": 0.173,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.381,
+      "rmse": 12.864,
+      "wmape": 0.154,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.83,
+      "rmse": 14.28,
+      "wmape": 0.166,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 6.171,
+      "rmse": 15.172,
+      "wmape": 0.175,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 5.42,
+      "rmse": 12.909,
+      "wmape": 0.155,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 5.864,
+      "rmse": 14.276,
+      "wmape": 0.167,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 6.184,
+      "rmse": 15.064,
+      "wmape": 0.175,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 6.615,
+      "rmse": 16.429,
+      "wmape": 0.189,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 6.623,
+      "rmse": 16.415,
+      "wmape": 0.189,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 6.66,
+      "rmse": 16.484,
+      "wmape": 0.189,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 7.211,
+      "rmse": 18.575,
+      "wmape": 0.207,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 7.206,
+      "rmse": 18.566,
+      "wmape": 0.206,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 7.225,
+      "rmse": 18.613,
+      "wmape": 0.205,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 7.864,
+      "rmse": 20.178,
+      "wmape": 0.225,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 7.875,
+      "rmse": 20.286,
+      "wmape": 0.225,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 7.909,
+      "rmse": 20.369,
+      "wmape": 0.224,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 9.318,
+      "rmse": 22.498,
+      "wmape": 0.267,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 18.691,
+      "rmse": 46.648,
+      "wmape": 0.533,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 29.682,
+      "rmse": 70.312,
+      "wmape": 0.841,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "active",
+      "horizon": 1,
+      "mae": 11.041,
+      "rmse": 31.727,
+      "wmape": 0.316,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "active",
+      "horizon": 3,
+      "mae": 10.96,
+      "rmse": 31.204,
+      "wmape": 0.313,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "active",
+      "horizon": 6,
+      "mae": 10.968,
+      "rmse": 31.078,
+      "wmape": 0.311,
+      "cellIndex": 40,
+      "outputIndex": 25
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 33.718,
+      "rmse": 47.053,
+      "wmape": 0.553,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 50.359,
+      "rmse": 76.247,
+      "wmape": 0.826,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Persistence (last hour)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 43.263,
+      "rmse": 61.89,
+      "wmape": 0.694,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 39.001,
+      "rmse": 61.148,
+      "wmape": 0.64,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 60.961,
+      "rmse": 90.903,
+      "wmape": 1.0,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "LightGBM + spatial lags",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 80.029,
+      "rmse": 130.046,
+      "wmape": 1.284,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 40.565,
+      "rmse": 62.322,
+      "wmape": 0.666,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 64.663,
+      "rmse": 99.264,
+      "wmape": 1.061,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "LightGBM (no spatial features)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 82.273,
+      "rmse": 135.296,
+      "wmape": 1.32,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 46.797,
+      "rmse": 67.351,
+      "wmape": 0.768,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 56.029,
+      "rmse": 77.871,
+      "wmape": 0.919,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GRU (no graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 63.714,
+      "rmse": 89.565,
+      "wmape": 1.022,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 47.589,
+      "rmse": 67.527,
+      "wmape": 0.781,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 57.52,
+      "rmse": 79.319,
+      "wmape": 0.944,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (random (control) graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 63.503,
+      "rmse": 87.109,
+      "wmape": 1.019,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 47.696,
+      "rmse": 69.966,
+      "wmape": 0.783,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 63.18,
+      "rmse": 93.083,
+      "wmape": 1.037,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Graph WaveNet (adaptive only)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 71.418,
+      "rmse": 103.457,
+      "wmape": 1.146,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 49.699,
+      "rmse": 69.682,
+      "wmape": 0.815,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 60.819,
+      "rmse": 86.905,
+      "wmape": 0.998,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (contiguity graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 67.248,
+      "rmse": 96.878,
+      "wmape": 1.079,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 50.324,
+      "rmse": 71.256,
+      "wmape": 0.826,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 58.879,
+      "rmse": 83.592,
+      "wmape": 0.966,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (distance graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 64.92,
+      "rmse": 94.178,
+      "wmape": 1.041,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 50.675,
+      "rmse": 70.118,
+      "wmape": 0.831,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 61.863,
+      "rmse": 87.604,
+      "wmape": 1.015,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (OD flow graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 67.284,
+      "rmse": 95.807,
+      "wmape": 1.079,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 53.493,
+      "rmse": 80.233,
+      "wmape": 0.878,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 72.573,
+      "rmse": 116.063,
+      "wmape": 1.191,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Graph WaveNet (correlation + adaptive)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 78.129,
+      "rmse": 121.417,
+      "wmape": 1.253,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 54.249,
+      "rmse": 75.961,
+      "wmape": 0.89,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 65.313,
+      "rmse": 95.434,
+      "wmape": 1.072,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "GCN-GRU (correlation graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 72.598,
+      "rmse": 108.881,
+      "wmape": 1.165,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 58.41,
+      "rmse": 101.929,
+      "wmape": 0.958,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 58.41,
+      "rmse": 101.929,
+      "wmape": 0.958,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal naive (same hour yesterday)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 59.789,
+      "rmse": 103.257,
+      "wmape": 0.959,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 58.802,
+      "rmse": 87.47,
+      "wmape": 0.965,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 66.415,
+      "rmse": 99.148,
+      "wmape": 1.09,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Residual Graph (distance + OD)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 72.598,
+      "rmse": 106.36,
+      "wmape": 1.165,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 59.292,
+      "rmse": 86.332,
+      "wmape": 0.973,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 68.079,
+      "rmse": 102.411,
+      "wmape": 1.117,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Residual Graph (OD + correlation)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 79.1,
+      "rmse": 120.185,
+      "wmape": 1.269,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 59.646,
+      "rmse": 88.877,
+      "wmape": 0.979,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 67.941,
+      "rmse": 105.387,
+      "wmape": 1.115,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal residual (no graph)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 77.597,
+      "rmse": 118.684,
+      "wmape": 1.245,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 114.317,
+      "rmse": 181.72,
+      "wmape": 1.876,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 114.317,
+      "rmse": 181.72,
+      "wmape": 1.876,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Historical average (hour-of-week)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 116.766,
+      "rmse": 184.063,
+      "wmape": 1.873,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 120.038,
+      "rmse": 193.7,
+      "wmape": 1.969,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 120.038,
+      "rmse": 193.7,
+      "wmape": 1.969,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Weekly moving average (up to 4 weeks)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 123.171,
+      "rmse": 196.232,
+      "wmape": 1.976,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "events",
+      "horizon": 1,
+      "mae": 122.359,
+      "rmse": 201.853,
+      "wmape": 2.008,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "events",
+      "horizon": 3,
+      "mae": 122.359,
+      "rmse": 201.853,
+      "wmape": 2.008,
+      "cellIndex": 40,
+      "outputIndex": 27
+    },
+    {
+      "model": "Seasonal naive (same hour last week)",
+      "subset": "events",
+      "horizon": 6,
+      "mae": 125.553,
+      "rmse": 204.492,
+      "wmape": 2.014,
+      "cellIndex": 40,
+      "outputIndex": 27
+    }
+  ],
+  "limitations": [
+    "Random whole-month split includes training dates later than test dates; this is not a prospective accuracy estimate.",
+    "The 24-hour dashboard recursively uses the first output of a six-hour model. Later daily hours have no direct 24-hour benchmark in this run.",
+    "Current-date estimates use the latest published TLC month, calendar and weather. No live pickup feed is public."
+  ],
+  "independentlyReproduced": false,
+  "originalSha256": "62a17df6fc629edeab710aca2ccacb9ebe1f973a64693660b84a14a391004702"
+}

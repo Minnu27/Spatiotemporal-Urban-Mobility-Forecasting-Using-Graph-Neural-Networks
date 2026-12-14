@@ -5,7 +5,7 @@ import { ArrowUpRight, LayoutDashboard, MapPin, Search, X } from 'lucide-react';
 import zones from '@/data/zones.json';
 import type { Incident } from '@/lib/types';
 
-export type DashboardTab = 'Overview' | 'Disruptions' | 'Research' | 'Trip costs';
+export type DashboardTab = 'Demand forecast' | 'Overview' | 'Disruptions' | 'Research' | 'Trip costs';
 
 export default function QuickSearch({ onClose, onNavigate, onZone, onReport, incidents }: {
   onClose: () => void; onNavigate: (tab: DashboardTab) => void; onZone: (id: number) => void;
@@ -23,7 +23,7 @@ export default function QuickSearch({ onClose, onNavigate, onZone, onReport, inc
   const results = useMemo(()=>{
     const text=query.trim().toLowerCase();
     return {
-      pages: (['Overview','Trip costs','Disruptions','Research'] as DashboardTab[]).filter(tab=>!text||tab.toLowerCase().includes(text)),
+      pages: (['Demand forecast','Overview','Trip costs','Disruptions','Research'] as DashboardTab[]).filter(tab=>!text||tab.toLowerCase().includes(text)),
       zones: zones.filter(zone=>text&&`${zone.name} ${zone.borough} ${zone.id}`.toLowerCase().includes(text)).slice(0,6),
       reports: incidents.filter(report=>text&&`${report.title} ${report.routes.join(' ')}`.toLowerCase().includes(text)).slice(0,3),
     };

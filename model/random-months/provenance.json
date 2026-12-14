@@ -1,0 +1,51 @@
+{
+  "source": "User-authorized Google Drive cs668/random_months_enhanced_9_1_2_seed42 export",
+  "sourceOnnxSha256": "44d0f725103a777836a47898fc8e6fe180fd5f764c768402325c0e6b3a8d61f1",
+  "sourceExternalWeightsSha256": "3a05e6753fdfabab2f675c6d98f29a963f839a21f0091a31be1c569cb55ae3da",
+  "checkpointSha256": "23860ced4feef6b69e093fb89105dfea17f6ec1e6a8095d6ec9ea71fe7ccee94",
+  "checkpointMatchesSuppliedTrainingManifest": true,
+  "packagedOnnxSha256": "2785c782e8e2dce4d0cb4cc013b4218da153e4b1f5ad06d396bee74dd9632f02",
+  "notebookSha256": "62a17df6fc629edeab710aca2ccacb9ebe1f973a64693660b84a14a391004702",
+  "transformation": "Unchanged trained graph with raw-count log scaling and inverse scaling; external tensor data embedded. No retraining.",
+  "directOutputShape": [
+    1,
+    6,
+    263
+  ],
+  "evaluatedHorizons": [
+    1,
+    3,
+    6
+  ],
+  "dailyForecast": "24 recursive first-hour steps",
+  "parity": [
+    {
+      "origin": "2025-02-07 23:00:00",
+      "maximumAbsolutePickupsDifference": 0.000244140625
+    },
+    {
+      "origin": "2025-09-08 23:00:00",
+      "maximumAbsolutePickupsDifference": 3.0517578125e-05
+    },
+    {
+      "origin": "2025-09-30 17:00:00",
+      "maximumAbsolutePickupsDifference": 0.000213623046875
+    }
+  ],
+  "checkpointOnnxParity": [
+    {
+      "origin": "2025-02-07 23:00:00",
+      "maxAbsoluteScaledLogDifference": 8.344650268554688e-07
+    },
+    {
+      "origin": "2025-09-08 23:00:00",
+      "maxAbsoluteScaledLogDifference": 4.76837158203125e-07
+    },
+    {
+      "origin": "2025-09-30 17:00:00",
+      "maxAbsoluteScaledLogDifference": 2.384185791015625e-07
+    }
+  ],
+  "independentRetraining": false,
+  "currentAccuracyEstablished": false
+}

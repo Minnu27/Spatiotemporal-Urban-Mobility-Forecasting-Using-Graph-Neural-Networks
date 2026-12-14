@@ -10,11 +10,11 @@ test('the map renders valid title text without React server-render warnings', co
   context.mock.method(console,'error',(...args:unknown[])=>{errors.push(args);});
   const html=renderToStaticMarkup(createElement(Dashboard));
   assert.equal(errors.length,0);
-  assert.ok(html.includes('<title>Midtown Center · Manhattan</title>'));
-  assert.ok(!html.includes('Forecast taxi zone'));
-  assert.ok(html.includes('New York,'));
-  assert.ok(html.includes('Illustrative 3D city'));
-  assert.ok(!html.includes('1 hour ahead'));
+  assert.ok(html.includes('NYC Taxi Demand Forecasting Dashboard'));
+ assert.ok(html.includes('Run forecast'));
+ assert.ok(html.includes('About the model'));
+ assert.ok(html.includes('Demand forecast'));
+
 });
 test('private workspace initially renders a sign-in boundary without leaking data',context=>{
  const errors:unknown[][]=[];context.mock.method(console,'error',(...args:unknown[])=>errors.push(args));

@@ -14,7 +14,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[2]
-NOTEBOOK = json.loads((ROOT / 'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Forward_Holiday_Validation.ipynb').read_text())
+NOTEBOOK = json.loads((ROOT / 'artifacts/Forward_Holiday_Protocol_Test.ipynb').read_text())
 source = lambda i: ''.join(NOTEBOOK['cells'][i].get('source', []))
 
 

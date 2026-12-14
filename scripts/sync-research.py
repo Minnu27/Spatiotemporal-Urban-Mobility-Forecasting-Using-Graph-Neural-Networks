@@ -86,7 +86,7 @@ def build_report(verify_archive=False):
     code = '\n\n'.join(source(cell) for cell in cells if cell['cell_type'] == 'code')
     assert digest(code.encode()) == manifest['codeSha256'], 'Notebook code changed after import.'
     if verify_archive:
-        compressed = (ROOT / manifest['archivePath']).read_bytes()
+        compressed = subprocess.check_output(['git','show',manifest['archiveCommit']+':'+manifest['archivePath']],cwd=ROOT)
         assert digest(compressed) == manifest['archiveSha256'], 'Original archive hash mismatch.'
         original = lzma.decompress(compressed)
         assert digest(original) == manifest['originalSha256'], 'Original notebook hash mismatch.'
@@ -183,13 +183,13 @@ def build_report(verify_archive=False):
     borough = [{'borough':r[0], 'selected':number(r[1]), 'gru':number(r[2]), 'spatialLightgbm':number(r[3]), 'changeVsGruPercent':float(r[4])} for r in borough_rows]
     conditions = [{'condition':r[0], 'selected':number(r[1]), 'gru':number(r[2]), 'spatialLightgbm':number(r[3])} for r in condition_rows]
     metadata = json.loads((ROOT / 'model/metadata.json').read_text())
-    followup_path = 'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months_Enhanced.ipynb'
+    followup_path = 'notebooks/Spatiotemporal_Urban_Mobility_GNNs_Random_Months.ipynb'
     followup_bytes = (ROOT / followup_path).read_bytes()
     followup_cells = json.loads(followup_bytes)['cells']
     followup_config = assignments(source(followup_cells[36]))
-    # This is a training template, not a source of replacement accuracy scores.
+    # Keep the published five-horizon paper separate from the newly trained three-horizon run.
     assert followup_config['EVAL_H'] == [1, 3, 6]
-    assert not any(cell.get('outputs') for cell in followup_cells[32:])
+    assert all(followup_cells[i].get('outputs') for i in [39,40,41,42,44,45,47,48])
     assert 'shuffled_months[:9]' in source(followup_cells[18])
     commit = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', manifest['notebookPath']], cwd=ROOT, text=True).strip()
     return {
@@ -209,13 +209,13 @@ def build_report(verify_archive=False):
         'results':{'rows':metrics,'selectedGnn':selected,'selectedBaseline':baseline,'winnerByHorizon':[{'horizon':h,'model':min((r for r in metrics if r['subset']=='all' and r['horizon']==h),key=lambda r:r['mae'])['model']} for h in HORIZONS],'reportedPrecisionDecimals':3,'partialValidationRows':validation_rows,'paperDuplicateRowsRemoved':duplicates,'message':'Reported saved notebook results on held-out February and September 2025; not an independent rerun or current-demand accuracy measurement.'},
         'breakdowns':{'horizon':1,'borough':borough,'conditions':conditions,'improvedActiveZones':152,'activeZones':156,'medianActiveZoneChangeVsGruPercent':-7.2,'cellIndex':45},
         'deployment':{'model':metadata['model'],'inputHours':metadata['history_hours'],'horizons':metadata['horizons'],'zones':len(metadata['zones']),'contextFeatures':len(metadata['context_columns']),'metadataPath':'model/metadata.json','onnxSha256':digest((ROOT/'model/forecast.onnx').read_bytes()),'accuracyEstablished':False,'notebookReportsOnnxParity': 'ONNX parity verified on three held-out TLC forecast origins.' in stream(cells,50),'benchmarkWeightsCryptographicallyLinked':False,'message':'The selected notebook model and deployed export share the reported architecture, 168-hour input and five horizons. The uploaded notebook contains no weight-file hash linking its benchmark scores to the currently deployed ONNX bytes. Current-date estimates still lack observed current pickups.'},
-        'followup':{'status':'results_not_imported','path':followup_path,'sha256':digest(followup_bytes),
+        'followup':{'status':'results_imported','path':followup_path,'sha256':digest(followup_bytes),
                     'modelOutputCells':sum(bool(c.get('outputs')) for c in followup_cells[32:]),
                     'horizons':followup_config['EVAL_H'],'baseInputHours':followup_config['T_IN'],
                     'residualInputHours':followup_config['MIN_HISTORY'],'modelCount':18,
                     'splitMethod':'seeded_whole_month','trainingMonths':9,'validationMonths':1,'testMonths':2,
                     'splitSeed':42,'maximumEpochs':100,'residualHiddenWidth':64,
-                    'message':'The enhanced notebook code is available, but its executed results, cost measurements and trained artifacts have not been imported into this website. Its 1/3/6h protocol differs from the published five-horizon benchmark. Existing benchmark scores and ONNX weights are retained.'},
+                    'message':'The supplied trained 9/1/2 random-month notebook now powers the demand dashboard. Its 1/3/6h saved results are in data/random-months-results.json and its trained ONNX export is in model/random-months. The paper’s older five-horizon benchmark remains separate.'},
         'limitations':['Saved output snapshot supplied by the project owner; no independent retraining or raw-data recount was performed.','Nonchronological partitioning is a major forecasting limitation: training includes dates later than validation/test, so learned seasonal profiles and OD/correlation graphs can encode later-year patterns. This can yield optimistic future-demand estimates; the size and direction of the bias are not measured. Month-contained windows do not resolve this.','The selected GNN is not the lowest-MAE test model at every horizon or subset; distance + OD is lower at 12/24 hours, and event/holiday errors need separate review.','The notebook imputes suspected zero-count gaps using training profiles and excludes gap/DST target cells; metrics reflect those masks.','The selected graph model reduces saved all-zone MAE by only about 0.6–2.9% versus the seasonal residual control, with different hidden widths (64 versus 48); the gain cannot be attributed solely to graph structure. Additional graph construction, training and serving costs must be weighed against it.','Current-date profile-based estimates use a different input regime from the evaluated observed-history model. Their accuracy has not been established, and benchmark weights are not cryptographically linked to the deployed ONNX artifact.','All cell execution counters are cleared although outputs remain. Full-precision result CSVs, checkpoints and repeated-seed results are not attached.','The paper display repeats the seasonal residual row. Its duplicate values were cross-checked against the complete benchmark table.'],
         'archivePath':'data/research-archive.json'
     }

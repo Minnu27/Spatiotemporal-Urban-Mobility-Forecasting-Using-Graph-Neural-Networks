@@ -12,6 +12,7 @@ test.beforeEach(async({page})=>{
 test('Research presents the complete project paper, original figures and connected services',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await page.getByRole('button',{name:'Research',exact:true}).click();
  await expect(page.getByRole('heading',{name:paper.title,exact:true})).toBeVisible();
  const contents=page.getByRole('navigation',{name:'Research contents'});
@@ -48,6 +49,7 @@ test('Research presents the complete project paper, original figures and connect
 });
 test('two notebook views preserve their own result status and metrics',async({page})=>{
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await page.getByRole('button',{name:'Research',exact:true}).click();
  const region=page.getByRole('region',{name:'Follow-up validation'});
  await expect(region).toContainText('does not guarantee holiday balance');
@@ -77,6 +79,7 @@ test('historical evidence and estimate labels remain consistent across the appli
  await page.route('**/api/forecast',route=>route.fulfill({json:{mode:'estimate',model:'Website model',issuedAt:'2026-12-09T23:00:00Z',rows:[],historySource:'Historical weekly profile',message:'No current observed pickups.'}}));
  const failures:string[]=[];page.on('pageerror',error=>failures.push(error.message));
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  const status=page.getByRole('region',{name:'What the website is estimating'});
  await expect(status).toContainText('Current-date demand estimate');await expect(status).toContainText('No current observed pickups');
  const gallery=page.getByRole('region',{name:'Forecast horizons'});
@@ -104,6 +107,7 @@ test('unavailable demand status can be retried without hiding the historical acc
  let attempts=0;
  await page.route('**/api/forecast',route=>++attempts===1?route.fulfill({status:503,json:{error:'Fixture failure'}}):route.fulfill({json:{mode:'historical',model:'Replay fixture',issuedAt:'2025-02-07T23:00:00-05:00',rows:[],historySource:'Historical observations',message:'Replay fixture'}}));
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  const status=page.getByRole('region',{name:'What the website is estimating'});
  await expect(status).toContainText('Demand status could not be checked');
  await status.getByRole('button',{name:'Retry demand status'}).click();
@@ -123,6 +127,7 @@ test('departure choices appear in Trip costs and refresh the selected route, pri
   }});
  });
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Taxi demand forecast'})).toHaveCount(0);
  await expect(page.getByRole('group',{name:'Departure time'})).toHaveCount(0);
  await page.getByRole('button',{name:'Trip costs',exact:true}).click();
@@ -165,6 +170,7 @@ test('custom questions, follow-ups and transcript survive navigation until New c
   await route.fulfill({contentType:'application/x-ndjson',body:[{type:'delta',text:answer.slice(0,10)},{type:'done',reply:{answer,mode:'general',notice:'General conversation.',citations:[]}}].map(event=>JSON.stringify(event)+'\n').join('')});
  });
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  const question=page.getByRole('textbox',{name:'Ask UrbanFlow',exact:true});
  await question.fill('What is a graph neural network?');await question.press('Enter');
  const log=page.getByRole('log',{name:'Chat conversation'});
@@ -192,7 +198,8 @@ test('mobile layout fits viewport and navigation works',async({page})=>{
 
 test('Research filters actual five-horizon metrics and exposes event weaknesses',async({page})=>{
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
- await page.goto(baseUrl);await page.getByRole('button',{name:'Research',exact:true}).click();
+ await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();await page.getByRole('button',{name:'Research',exact:true}).click();
  await expect(page.getByRole('heading',{name:paper.title,exact:true})).toBeVisible();
  await page.getByRole('group',{name:'Research evaluation horizon'}).getByRole('button',{name:'+24h',exact:true}).click();
  await expect(page.locator('.research-selection')).toContainText('3.590');
@@ -215,6 +222,7 @@ test('opening planner carries the route into Trip costs, where departure control
  const requests:{pickup:number;dropoff:number;horizon:number}[]=[];
  await page.route('**/api/fare',route=>{requests.push(route.request().postDataJSON());return route.fulfill({status:503,json:{error:'Test routing service unavailable'}});});
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  const world=page.locator('.city-world');
  const rotation=()=>world.evaluate(node=>getComputedStyle(node).getPropertyValue('--city-rotation').trim());
  const original=await rotation();
@@ -241,6 +249,7 @@ test('opening planner carries the route into Trip costs, where departure control
 test('search works with the keyboard, selects actual zones and filters source reports',async({page})=>{
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[{id:'test-alert',source:'MTA',title:'Test service changes',description:'Test source report',kind:'subway',borough:'Network-wide',severity:'low',start:null,end:null,latitude:null,longitude:null,routes:['A'],url:'https://www.mta.info/alerts',fetchedAt:'2026-11-26T00:00:00Z'}],feeds:[],fetchedAt:'2026-11-26T00:00:00Z'}}));
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await page.getByRole('button',{name:'Search zones, reports, and pages'}).click();
  const dialog=page.getByRole('dialog',{name:'Search UrbanFlow'});
  const input=dialog.getByRole('textbox',{name:'Search UrbanFlow'});
@@ -261,6 +270,7 @@ test('quick planner prevents an identical route and keeps mobile controls within
  await page.route('**/api/alerts',route=>route.fulfill({json:{incidents:[],feeds:[],fetchedAt:''}}));
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await page.getByLabel('Drop-off zone',{exact:true}).selectOption('161');
  await expect(page.getByRole('button',{name:'See trip estimate',exact:true})).toBeDisabled();
  await expect(page.getByRole('alert').filter({hasText:'Choose a different drop-off zone'})).toBeVisible();
@@ -280,6 +290,7 @@ test('quick planner prevents an identical route and keeps mobile controls within
 test('forecast towers display the selected model and horizon benchmark', async ({page}) => {
 
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  const gallery = page.getByRole('region', {name:'Forecast horizons'});
  const model = 'GRU (no graph)';
  const score = research.results.rows.find(row => row.model === model && row.subset === 'all' && row.horizon === 12)!.mae.toFixed(3);
@@ -295,6 +306,7 @@ test('forecast towers display the selected model and horizon benchmark', async (
 
 test('route presets fill both zones and keep manual choices editable', async ({page}) => {
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  const shortcut=page.getByRole('button',{name:'Midtown → Brooklyn Heights'});
  await shortcut.click();
  await expect(page.getByLabel('Pickup zone',{exact:true})).toHaveValue('161');
@@ -313,6 +325,7 @@ test('Research traces directed connections and distinguishes feed results from d
           {source:'NYC DOT',state:'unavailable',fetchedAt:'2026-12-01T15:00:00Z'}]
  }}));
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await page.getByRole('button',{name:'Research',exact:true}).click();
  const region=page.getByRole('region',{name:'System architecture'});
  await region.getByRole('button',{name:'Inspect Forecast service'}).click();
@@ -338,6 +351,7 @@ test('Research traces directed connections and distinguishes feed results from d
 
 test('Research presents the paper architecture and experiment months', async ({page})=>{
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Inside the forecast'})).toHaveCount(0);
  await page.getByRole('button',{name:'Research',exact:true}).click();
  const architecture=page.getByRole('region',{name:'System architecture'});
@@ -356,6 +370,7 @@ test('follow-up findings show tradeoffs and holiday errors on desktop and mobile
  const evidence=forwardSnapshot as ForwardSnapshot;
  if(evidence.status!=='imported'||!evidence.run.runId.startsWith('t4-'))return;
  await page.goto(baseUrl);
+ await page.locator('#primary-sidebar').getByRole('button',{name:'Overview',exact:true}).click();
  await page.getByRole('button',{name:'Research',exact:true}).click();
  await page.getByText('Cross-experiment findings and accuracy–cost tradeoffs',{exact:true}).click();
  const response=page.getByRole('region',{name:'Comparative findings across experiments'});
